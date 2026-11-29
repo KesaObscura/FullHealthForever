@@ -1,5 +1,32 @@
 # Changelog
 
+**Full Health Forever 0.1.4**
+
+The look and the tools of the Forever family (as Full Mana Forever):
+- **Health bar like the mana bar**: a glassy green fill, a light empty part so the end is always
+  visible, a dark outline and shadow, smooth movement. It sits **under the icons** (or above them)
+  and its **length follows the icons** (or set it yourself). The text sits outside the bar.
+- **Icons like the mana icons**: bigger by default (48), a soft light from the top, the action
+  button frame, and the red glow pulses calmly.
+- **Unlocked frame shows everything lit**, so you see how it looks while you place it.
+- **The bar shows out of combat too** (as Full Mana Forever); potions, healthstones and defensives
+  still light up only in a fight. *Show only in combat* brings the old way back.
+- **Settings window like Full Mana Forever's**: opens at the right edge (it no longer covers the
+  frame), two columns, typed values (click a number), the lines your role does not use are
+  greyed out, the role shows what the group gave you ("Automatic (Tank)"), the language changes
+  at once.
+- New settings: *Above other frames*, *Icon spacing*, bar *Style* (with or without border),
+  *Bar length*, *Text size*; *Shadow* is one list (off, 1, 2, 3 or 5 seconds).
+- **Profiles...**: copy another character's settings, reset or delete with a question first, undo.
+- **Reset position** and **Reset size** ask first.
+- **What's new** window after an update (switch at the bottom of the settings; `/fhf news`).
+- `/fhf selftest`: tries every setting for a moment and lists errors, for bug reports.
+- `/fhf reset size`, `/fhf scale 50-200` (the whole frame).
+- The login line shows the build (`v0.1.4 (abc1234)`), so a bug report says which file you use.
+
+Removed: the *Hold* button in the settings (`/fhf hold` stays, best in a macro) and the *Size*
+stepper (now `/fhf scale`).
+
 **Full Health Forever 0.1.3**
 
 - New icon in the addon list: the red flask in the same style as Full Mana Forever and Last

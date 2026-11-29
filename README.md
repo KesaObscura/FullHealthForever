@@ -29,8 +29,10 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
   is not on them.
 - **Bandage** only while no mob is on you (damage stops it) and not within 60 s of the last one.
 - **`/fhf hold`** (handy in a macro): no lit icons until the end of the next fight.
-- Shown only in combat by default; solo / party / raid switches; ready icons can show dimmed;
-  shared or own profile per character; 9 languages.
+- **The look of the Forever family**: the bar and the icons look like Full Mana Forever's; unlock
+  the frame to see everything lit while you place it.
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*; ready icons can show
+  dimmed; shared or own profile per character (copy, reset, undo); 9 languages.
 
 ## Commands
 
@@ -41,6 +43,10 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
 | `/fhf unlock`, `/fhf lock` | Move the frame, then lock it (also with the button on the unlocked frame; a fight locks it too) |
 | `/fhf hold` | No lit icons until the end of the next fight |
 | `/fhf reset` | Frame back to its default place |
+| `/fhf reset size` | Sizes back to the defaults |
+| `/fhf scale 50-200` | Size of the whole frame in percent |
+| `/fhf news` | What's new in this version |
+| `/fhf selftest` | Tries every setting for a moment and lists errors (for bug reports; `stop` ends it) |
 | `/fhf profile own` / `shared` | Own profile for this character, or the shared one |
 | `/fhf status` | What the addon found (for bug reports) |
 

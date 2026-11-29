@@ -122,8 +122,12 @@ function methods:SetSize(w, h) self.w, self.h = w, h end
 function methods:GetWidth() return self.w or 0 end
 function methods:GetHeight() return self.h or 0 end
 function methods:SetWidth(w) self.w = w end
+function methods:SetHeight(h) self.h = h end
 function methods:SetTexture(t) self.texture = t end
 function methods:SetScale(s) self.scale = s end
+function methods:SetStatusBarTexture(t) self.statusTex = t end
+function methods:SetFont(file) self.fontFile = file end
+function methods:SetTextColor(r, g, b) self.color = { r, g, b } end
 
 -- what the player sees of a region: shown along the parent chain, alphas multiplied (secret
 -- alphas unwrapped, alpha-from-boolean resolved)
@@ -200,6 +204,13 @@ function M.reset(opts)
   _G.Enum = { LuaCurveType = { Step = 1 }, UnitIncomingHealClampMode = { MissingHealth = 0 },
     SpellBookSpellBank = { Player = 0 } }
   _G.CurveConstants = { ScaleTo100 = "S100" }
+  _G.wipe = function(t) for k in pairs(t) do t[k] = nil end return t end
+  -- timers run when a test asks (M.runTimers)
+  M.timers = {}
+  _G.C_Timer = { After = function(sec, fn) M.timers[#M.timers + 1] = { at = S.time + sec, fn = fn } end }
+  local handler = function(e) error(e, 0) end
+  _G.geterrorhandler = function() return handler end
+  _G.seterrorhandler = function(h) handler = h end
   -- the series' look: atlases and the game's window frame only when a test asks for them
   _G.C_Texture, _G.NineSliceUtil = nil, nil
   if opts.skin then
@@ -318,6 +329,16 @@ function M.login()
   M.fire("ADDON_LOADED", "FullHealthForever")
   M.fire("PLAYER_LOGIN")
   return ns
+end
+
+-- runs the timers that are due (and those they start), moving the clock
+function M.runTimers(maxSteps)
+  for _ = 1, maxSteps or 1000 do
+    local t = table.remove(M.timers, 1)
+    if not t then return end
+    if t.at > M.S.time then M.S.time = t.at end
+    t.fn()
+  end
 end
 
 function M.combat(on)

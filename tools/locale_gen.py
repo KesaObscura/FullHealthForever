@@ -7,16 +7,6 @@ def add(key, en, de, ru, es, fr, pt, ko, zhcn, zhtw):
     T[key] = dict(enUS=en, deDE=de, ruRU=ru, esES=es, frFR=fr, ptBR=pt, koKR=ko, zhCN=zhcn, zhTW=zhtw)
 
 add("addonName", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever")
-add("welcome",
- "Full Health Forever %s: /fhf lists the commands, /fhf config opens the settings.",
- "Full Health Forever %s: /fhf zeigt die Befehle, /fhf config öffnet die Einstellungen.",
- "Full Health Forever %s: /fhf — команды, /fhf config — настройки.",
- "Full Health Forever %s: /fhf muestra los comandos, /fhf config abre los ajustes.",
- "Full Health Forever %s : /fhf affiche les commandes, /fhf config ouvre les réglages.",
- "Full Health Forever %s: /fhf mostra os comandos, /fhf config abre as configurações.",
- "Full Health Forever %s: /fhf 명령어 목록, /fhf config 설정 열기.",
- "Full Health Forever %s：/fhf 查看命令，/fhf config 打开设置。",
- "Full Health Forever %s：/fhf 查看指令，/fhf config 開啟設定。")
 add("helpHead", "Full Health Forever %s - commands:", "Full Health Forever %s - Befehle:", "Full Health Forever %s — команды:", "Full Health Forever %s - comandos:", "Full Health Forever %s - commandes :", "Full Health Forever %s - comandos:", "Full Health Forever %s - 명령어:", "Full Health Forever %s - 命令：", "Full Health Forever %s - 指令：")
 add("helpConfig", "/fhf config - settings", "/fhf config - Einstellungen", "/fhf config — настройки", "/fhf config - ajustes", "/fhf config - réglages", "/fhf config - configurações", "/fhf config - 설정", "/fhf config - 设置", "/fhf config - 設定")
 add("helpLock",
@@ -126,7 +116,6 @@ add("profNone",
  "游戏尚未提供角色名称：请稍后再试。",
  "遊戲尚未提供角色名稱：請稍後再試。")
 add("profReset", "Profile back to the defaults.", "Profil auf die Standardwerte zurückgesetzt.", "Профиль сброшен к значениям по умолчанию.", "Perfil restablecido a los valores por defecto.", "Profil remis aux valeurs par défaut.", "Perfil voltou ao padrão.", "프로필이 기본값으로 돌아갔습니다.", "配置已恢复默认。", "設定檔已恢復預設。")
-add("langReload", "The language changes after /reload.", "Die Sprache wechselt nach /reload.", "Язык сменится после /reload.", "El idioma cambia después de /reload.", "La langue change après /reload.", "O idioma muda depois de /reload.", "언어는 /reload 후에 바뀝니다.", "语言将在 /reload 后切换。", "語言將在 /reload 後切換。")
 add("holdLabel", "HOLD", "PAUSE", "ПАУЗА", "PAUSA", "PAUSE", "PAUSA", "보류", "暂停", "暫停")
 add("aggroLabel", "AGGRO", "AGGRO", "АГРО", "AGGRO", "AGGRO", "AGGRO", "어그로", "仇恨", "仇恨")
 add("lostLabel", "LOOSE", "FREI", "СОРВАЛСЯ", "SUELTO", "LIBRE", "SOLTO", "놓침", "脱离", "脫離")
@@ -156,15 +145,15 @@ add("cmpSettings", "Settings", "Einstellungen", "Настройки", "Opciones"
 add("cmpMove", "Move the frame", "Rahmen verschieben", "Передвинуть рамку", "Mover el marco", "Déplacer le cadre", "Mover o quadro", "프레임 이동", "移动框体", "移動框架")
 add("optUnlock", "Unlock frame (test mode)", "Rahmen entsperren (Testmodus)", "Разблокировать рамку (режим теста)", "Desbloquear marco (modo prueba)", "Déverrouiller le cadre (mode test)", "Destravar quadro (modo teste)", "프레임 잠금 해제 (테스트 모드)", "解锁框体（测试模式）", "解鎖框架（測試模式）")
 add("tipUnlock",
- "Drag the frame. Everything that is switched on shows, whatever your health or bags. Switch it off when done; a fight locks it too.",
- "Zieh den Rahmen. Alles Eingeschaltete wird angezeigt, egal wie viel Gesundheit du hast oder was in den Taschen ist. Danach wieder ausschalten; ein Kampf sperrt ihn auch.",
- "Перетащи рамку. Показывается всё, что включено, независимо от здоровья и сумок. Когда закончишь, выключи; бой тоже её закрепит.",
- "Arrastra el marco. Se muestra todo lo activado, sea cual sea tu salud o tus bolsas. Desactívalo al terminar; un combate también lo fija.",
- "Fais glisser le cadre. Tout ce qui est activé s'affiche, quels que soient ta santé et tes sacs. Désactive-le ensuite ; un combat le verrouille aussi.",
- "Arraste o quadro. Tudo o que está ativado aparece, não importa sua vida ou suas bolsas. Desative ao terminar; um combate também o trava.",
- "프레임을 끌어 옮기세요. 켜 둔 것은 생명력이나 가방과 상관없이 모두 표시됩니다. 끝나면 끄세요. 전투가 시작되어도 잠깁니다.",
- "拖动框体。所有已开启的内容都会显示，不管生命和背包如何。完成后请关闭；战斗也会锁定它。",
- "拖動框架。所有已開啟的內容都會顯示，不管生命和背包如何。完成後請關閉；戰鬥也會鎖定它。")
+ "Drag the frame. Everything that is switched on shows and lights up, whatever your health or bags, so you see how it looks. Switch it off when done; a fight locks it too.",
+ "Zieh den Rahmen. Alles Eingeschaltete wird angezeigt und leuchtet, egal wie viel Gesundheit du hast oder was in den Taschen ist, damit du siehst, wie es aussieht. Danach wieder ausschalten; ein Kampf sperrt ihn auch.",
+ "Перетащи рамку. Всё, что включено, показывается и горит независимо от здоровья и сумок — видно, как это выглядит. Когда закончишь, выключи; бой тоже её закрепит.",
+ "Arrastra el marco. Todo lo activado se muestra e ilumina, sea cual sea tu salud o tus bolsas, para que veas cómo queda. Desactívalo al terminar; un combate también lo fija.",
+ "Fais glisser le cadre. Tout ce qui est activé s'affiche et s'allume, quels que soient ta santé et tes sacs, pour que tu voies le rendu. Désactive-le ensuite ; un combat le verrouille aussi.",
+ "Arraste o quadro. Tudo o que está ativado aparece e acende, não importa sua vida ou suas bolsas, para você ver como fica. Desative ao terminar; um combate também o trava.",
+ "프레임을 끌어 옮기세요. 켜 둔 것은 생명력이나 가방과 상관없이 모두 표시되고 켜져서 모습을 볼 수 있습니다. 끝나면 끄세요. 전투가 시작되어도 잠깁니다.",
+ "拖动框体。所有已开启的内容都会显示并亮起，不管生命和背包如何，方便你看效果。完成后请关闭；战斗也会锁定它。",
+ "拖動框架。所有已開啟的內容都會顯示並亮起，不管生命和背包如何，方便你看效果。完成後請關閉；戰鬥也會鎖定它。")
 add("btnLock", "Lock", "Sperren", "Закрепить", "Bloquear", "Verrouiller", "Travar", "잠금", "锁定", "鎖定")
 add("tipBtnLock",
  "Locks the frame: icons light up only when they should, and it can no longer be dragged.",
@@ -178,21 +167,20 @@ add("tipBtnLock",
  "鎖定框架：圖示只在需要時亮起，且不能再拖動。")
 add("btnSettings", "Settings", "Einstellungen", "Настройки", "Ajustes", "Réglages", "Configurações", "설정", "设置", "設定")
 add("tipBtnSettings", "Opens the settings window.", "Öffnet das Einstellungsfenster.", "Открывает окно настроек.", "Abre la ventana de ajustes.", "Ouvre la fenêtre des réglages.", "Abre a janela de configurações.", "설정 창을 엽니다.", "打开设置窗口。", "開啟設定視窗。")
-add("secGeneral", "General", "Allgemein", "Общее", "General", "Général", "Geral", "일반", "常规", "一般")
 add("secDanger", "When to light up", "Wann aufleuchten", "Когда загораться", "Cuándo iluminarse", "Quand s'allumer", "Quando acender", "켜지는 때", "何时亮起", "何時亮起")
 add("secIcons", "Icons", "Symbole", "Иконки", "Iconos", "Icônes", "Ícones", "아이콘", "图标", "圖示")
 add("secBar", "Health bar", "Gesundheitsleiste", "Полоса здоровья", "Barra de salud", "Barre de santé", "Barra de vida", "생명력 바", "生命条", "生命條")
 add("optOnlyCombat", "Show only in combat", "Nur im Kampf zeigen", "Показывать только в бою", "Mostrar solo en combate", "Afficher seulement en combat", "Mostrar só em combate", "전투 중에만 표시", "仅在战斗中显示", "僅在戰鬥中顯示")
 add("tipOnlyCombat",
- "Out of combat the bar and the icons are hidden. While the settings are open or the frame is unlocked, it always shows.",
- "Außerhalb des Kampfes sind Leiste und Symbole versteckt. Bei offenen Einstellungen oder entsperrtem Rahmen ist er immer sichtbar.",
- "Вне боя полоса и иконки скрыты. Пока открыты настройки или рамка откреплена, она видна всегда.",
- "Fuera de combate la barra y los iconos se ocultan. Con los ajustes abiertos o el marco desbloqueado se ve siempre.",
- "Hors combat, la barre et les icônes sont cachées. Réglages ouverts ou cadre déverrouillé : toujours visible.",
- "Fora de combate a barra e os ícones ficam ocultos. Com as configurações abertas ou o quadro destravado, aparece sempre.",
- "전투 밖에서는 바와 아이콘이 숨겨집니다. 설정이 열려 있거나 프레임 잠금이 풀려 있으면 항상 보입니다.",
- "战斗外隐藏生命条和图标。设置打开或框体解锁时始终显示。",
- "戰鬥外隱藏生命條和圖示。設定開啟或框架解鎖時始終顯示。")
+ "Out of combat the bar and the icons are hidden. While the settings are open or the frame is unlocked, it always shows. Off: the bar shows out of combat too; potions, healthstones and defensives still light up only in a fight.",
+ "Außerhalb des Kampfes sind Leiste und Symbole versteckt. Bei offenen Einstellungen oder entsperrtem Rahmen ist er immer sichtbar. Aus: die Leiste zeigt sich auch außerhalb des Kampfes; Tränke, Gesundheitssteine und Verteidigung leuchten trotzdem nur im Kampf.",
+ "Вне боя полоса и иконки скрыты. Пока открыты настройки или рамка откреплена, она видна всегда. Выключено: полоса видна и вне боя; зелья, камни здоровья и защитные всё равно загораются только в бою.",
+ "Fuera de combate la barra y los iconos se ocultan. Con los ajustes abiertos o el marco desbloqueado se ve siempre. Desactivado: la barra también se ve fuera de combate; pociones, piedras de salud y defensas solo se iluminan en combate.",
+ "Hors combat, la barre et les icônes sont cachées. Réglages ouverts ou cadre déverrouillé : toujours visible. Désactivé : la barre s'affiche aussi hors combat ; potions, pierres de soins et défenses ne s'allument qu'en combat.",
+ "Fora de combate a barra e os ícones ficam ocultos. Com as configurações abertas ou o quadro destravado, aparece sempre. Desligado: a barra aparece também fora de combate; poções, pedras de vida e defesas só acendem em combate.",
+ "전투 밖에서는 바와 아이콘이 숨겨집니다. 설정이 열려 있거나 프레임 잠금이 풀려 있으면 항상 보입니다. 끄면 전투 밖에서도 바가 보이며, 물약·생명석·방어 기술은 여전히 전투 중에만 켜집니다.",
+ "战斗外隐藏生命条和图标。设置打开或框体解锁时始终显示。关闭：战斗外也显示生命条；药水、治疗石和防御技能仍只在战斗中亮起。",
+ "戰鬥外隱藏生命條和圖示。設定開啟或框架解鎖時始終顯示。關閉：戰鬥外也顯示生命條；藥水、治療石和防禦技能仍只在戰鬥中亮起。")
 add("showSolo", "Solo", "Solo", "Соло", "Solo", "Solo", "Solo", "솔로", "单人", "單人")
 add("showParty", "In a party", "In der Gruppe", "В группе", "En grupo", "En groupe", "Em grupo", "파티", "小队中", "隊伍中")
 add("showRaid", "In a raid", "Im Schlachtzug", "В рейде", "En banda", "En raid", "Em raide", "공격대", "团队中", "團隊中")
@@ -206,8 +194,6 @@ add("tipShowIn",
  "프레임을 표시할 곳입니다. 끄면 그곳에서는 숨겨집니다.",
  "在何处显示框体。关闭：在该处隐藏。",
  "在何處顯示框架。關閉：在該處隱藏。")
-add("optScale", "Size", "Größe", "Размер", "Tamaño", "Taille", "Tamanho", "크기", "大小", "大小")
-add("tipScale", "Size of the whole frame: bar and icons.", "Größe des ganzen Rahmens: Leiste und Symbole.", "Размер всей рамки: полоса и иконки.", "Tamaño de todo el marco: barra e iconos.", "Taille de tout le cadre : barre et icônes.", "Tamanho do quadro inteiro: barra e ícones.", "프레임 전체 크기: 바와 아이콘.", "整个框体的大小：生命条和图标。", "整個框架的大小：生命條和圖示。")
 add("optLanguage", "Language", "Sprache", "Язык", "Idioma", "Langue", "Idioma", "언어", "语言", "語言")
 add("tipLanguage", "Language of the addon's texts. Changes after /reload.", "Sprache der Texte des Addons. Wechselt nach /reload.", "Язык текстов аддона. Сменится после /reload.", "Idioma de los textos del addon. Cambia después de /reload.", "Langue des textes de l'addon. Change après /reload.", "Idioma dos textos do addon. Muda depois de /reload.", "애드온 텍스트의 언어. /reload 후에 바뀝니다.", "插件文字的语言。/reload 后生效。", "插件文字的語言。/reload 後生效。")
 add("langAuto", "Game language", "Spielsprache", "Язык игры", "Idioma del juego", "Langue du jeu", "Idioma do jogo", "게임 언어", "游戏语言", "遊戲語言")
@@ -313,24 +299,18 @@ add("htPercent", "Percent", "Prozent", "Проценты", "Porcentaje", "Pource
 add("htValue", "Value", "Wert", "Значение", "Valor", "Valeur", "Valor", "수치", "数值", "數值")
 add("htBoth", "Both", "Beides", "Оба", "Ambos", "Les deux", "Ambos", "둘 다", "两者", "兩者")
 add("htOff", "Off", "Aus", "Нет", "Ninguno", "Aucun", "Nenhum", "끄기", "关闭", "關閉")
-add("optShadow", "Shadow: health a moment ago", "Schatten: Gesundheit von eben", "Тень: здоровье мгновение назад", "Sombra: salud de hace un momento", "Ombre : santé d'il y a un instant", "Sombra: vida de um instante atrás", "그림자: 조금 전 생명력", "阴影：片刻前的生命", "陰影：片刻前的生命")
+add("optShadow", "Shadow", "Schatten", "Тень", "Sombra", "Ombre", "Sombra", "그림자", "阴影", "陰影")
 add("tipShadow",
- "A dark red bar under your health shows where it was a moment ago: the bigger the gap, the faster you are losing health.",
- "Eine dunkelrote Leiste unter deiner Gesundheit zeigt, wo sie eben noch war: je größer die Lücke, desto schneller verlierst du Gesundheit.",
- "Тёмно-красная полоса под здоровьем показывает, где оно было мгновение назад: чем больше разрыв, тем быстрее ты теряешь здоровье.",
- "Una barra rojo oscuro bajo tu salud muestra dónde estaba hace un momento: cuanto mayor el hueco, más rápido pierdes salud.",
- "Une barre rouge foncé sous ta santé montre où elle était il y a un instant : plus l'écart est grand, plus tu perds de la santé vite.",
- "Uma barra vermelho-escura sob sua vida mostra onde ela estava um instante atrás: quanto maior a diferença, mais rápido você perde vida.",
- "생명력 아래의 짙은 빨간 바가 조금 전 생명력을 보여 줍니다. 차이가 클수록 빨리 잃고 있는 것입니다.",
- "生命条下的深红条显示片刻前的生命：差距越大，掉血越快。",
- "生命條下的深紅條顯示片刻前的生命：差距越大，掉血越快。")
-add("optShadowSec", "Shadow delay", "Schattenverzögerung", "Задержка тени", "Retraso de la sombra", "Retard de l'ombre", "Atraso da sombra", "그림자 지연", "阴影延迟", "陰影延遲")
-add("tipShadowSec", "How far back the shadow looks.", "Wie weit der Schatten zurückblickt.", "Насколько назад смотрит тень.", "Cuánto tiempo atrás mira la sombra.", "Jusqu'où l'ombre regarde en arrière.", "Até quanto tempo atrás a sombra olha.", "그림자가 얼마나 이전을 보여 주는지.", "阴影回看多久之前。", "陰影回看多久之前。")
-add("secondsFmt", "%.1f s", "%.1f s", "%.1f с", "%.1f s", "%.1f s", "%.1f s", "%.1f초", "%.1f 秒", "%.1f 秒")
-add("optBarWidth", "Bar width", "Leistenbreite", "Ширина полосы", "Ancho de la barra", "Largeur de la barre", "Largura da barra", "바 너비", "生命条宽度", "生命條寬度")
-add("tipBarWidth", "Width of the health bar.", "Breite der Gesundheitsleiste.", "Ширина полосы здоровья.", "Ancho de la barra de salud.", "Largeur de la barre de santé.", "Largura da barra de vida.", "생명력 바의 너비.", "生命条的宽度。", "生命條的寬度。")
-add("optBarHeight", "Bar height", "Leistenhöhe", "Высота полосы", "Alto de la barra", "Hauteur de la barre", "Altura da barra", "바 높이", "生命条高度", "生命條高度")
-add("tipBarHeight", "Height of the health bar.", "Höhe der Gesundheitsleiste.", "Высота полосы здоровья.", "Alto de la barra de salud.", "Hauteur de la barre de santé.", "Altura da barra de vida.", "생명력 바의 높이.", "生命条的高度。", "生命條的高度。")
+ "A dark red bar under your health shows where it was this many seconds ago: the bigger the gap, the faster you are losing health.",
+ "Eine dunkelrote Leiste unter deiner Gesundheit zeigt, wo sie vor so vielen Sekunden war: je größer die Lücke, desto schneller verlierst du Gesundheit.",
+ "Тёмно-красная полоса под здоровьем показывает, где оно было столько секунд назад: чем больше разрыв, тем быстрее ты теряешь здоровье.",
+ "Una barra rojo oscuro bajo tu salud muestra dónde estaba hace tantos segundos: cuanto mayor el hueco, más rápido pierdes salud.",
+ "Une barre rouge foncé sous ta santé montre où elle était il y a autant de secondes : plus l'écart est grand, plus tu perds de la santé vite.",
+ "Uma barra vermelho-escura sob sua vida mostra onde ela estava tantos segundos atrás: quanto maior a diferença, mais rápido você perde vida.",
+ "생명력 아래의 짙은 빨간 바가 그만큼 몇 초 전의 생명력을 보여 줍니다. 차이가 클수록 빨리 잃고 있는 것입니다.",
+ "生命条下的深红条显示这么多秒之前的生命：差距越大，掉血越快。",
+ "生命條下的深紅條顯示這麼多秒之前的生命：差距越大，掉血越快。")
+add("secondsFmt", "%d s", "%d s", "%d с", "%d s", "%d s", "%d s", "%d초", "%d 秒", "%d 秒")
 add("optThreat", "Aggro warning", "Aggro-Warnung", "Предупреждение об агро", "Aviso de amenaza", "Alerte de menace", "Aviso de aggro", "어그로 경고", "仇恨警告", "仇恨警告")
 add("tipThreat",
  "In a group: an icon left of the bar when a mob is on you (not for tanks). Tanks: when your target is not on you.",
@@ -355,33 +335,10 @@ add("tipProfile",
  "共用：所有角色使用的設定。專用：僅此角色使用的共用設定副本；切回共用後仍保留。")
 add("profSharedName", "Shared", "Gemeinsam", "Общий", "Compartido", "Partagé", "Compartilhado", "공용", "共享", "共用")
 add("profOwnName", "Own (this character)", "Eigenes (dieser Charakter)", "Свой (этот персонаж)", "Propio (este personaje)", "Propre (ce personnage)", "Próprio (este personagem)", "전용 (이 캐릭터)", "专用（此角色）", "專用（此角色）")
-add("btnResetProfile", "Reset profile", "Profil zurücksetzen", "Сбросить профиль", "Restablecer perfil", "Réinitialiser le profil", "Redefinir perfil", "프로필 초기화", "重置配置", "重置設定檔")
-add("tipResetProfile",
- "The profile in use back to the defaults. Click twice to confirm.",
- "Das benutzte Profil auf die Standardwerte zurücksetzen. Zum Bestätigen zweimal klicken.",
- "Вернуть текущий профиль к значениям по умолчанию. Нажми дважды для подтверждения.",
- "Devuelve el perfil en uso a los valores por defecto. Haz clic dos veces para confirmar.",
- "Remet le profil utilisé aux valeurs par défaut. Clique deux fois pour confirmer.",
- "Volta o perfil em uso ao padrão. Clique duas vezes para confirmar.",
- "사용 중인 프로필을 기본값으로 되돌립니다. 확인하려면 두 번 클릭하세요.",
- "将当前配置恢复默认。点击两次确认。",
- "將目前設定檔恢復預設。點擊兩次確認。")
-add("resetConfirm", "Click again", "Noch einmal klicken", "Нажми ещё раз", "Clic otra vez", "Clique encore", "Clique de novo", "한 번 더 클릭", "再点一次", "再點一次")
 add("btnResetPos", "Reset position", "Position zurücksetzen", "Сбросить позицию", "Restablecer posición", "Réinitialiser la position", "Redefinir posição", "위치 초기화", "重置位置", "重置位置")
 add("tipResetPos", "The frame back to its default place.", "Den Rahmen zurück an den Standardplatz.", "Вернуть рамку на место по умолчанию.", "Devuelve el marco a su sitio por defecto.", "Remet le cadre à sa place par défaut.", "Devolve o quadro ao lugar padrão.", "프레임을 기본 위치로 되돌립니다.", "框体回到默认位置。", "框架回到預設位置。")
 add("btnClose", "Close", "Schließen", "Закрыть", "Cerrar", "Fermer", "Fechar", "닫기", "关闭", "關閉")
 add("tipClose", "Close the settings (Esc also works).", "Einstellungen schließen (Esc geht auch).", "Закрыть настройки (можно и Esc).", "Cerrar los ajustes (Esc también sirve).", "Fermer les réglages (Échap marche aussi).", "Fechar as configurações (Esc também funciona).", "설정 닫기 (Esc 키도 됩니다).", "关闭设置（Esc 也可以）。", "關閉設定（Esc 也可以）。")
-add("btnHold", "Hold", "Pause", "Пауза", "Pausa", "Pause", "Pausa", "보류", "暂停", "暫停")
-add("tipHold",
- "No lit icons until the end of the next fight, for when you want to save a cooldown. Also /fhf hold (handy in a macro).",
- "Keine leuchtenden Symbole bis zum Ende des nächsten Kampfes, wenn du eine Abklingzeit sparen willst. Auch /fhf hold (praktisch als Makro).",
- "Никаких горящих иконок до конца следующего боя — когда хочешь приберечь кулдаун. Также /fhf hold (удобно в макросе).",
- "Ningún icono iluminado hasta el final del próximo combate, para guardar un tiempo de reutilización. También /fhf hold (útil en una macro).",
- "Aucune icône allumée jusqu'à la fin du prochain combat, pour garder un temps de recharge. Aussi /fhf hold (pratique en macro).",
- "Nenhum ícone aceso até o fim do próximo combate, para guardar uma recarga. Também /fhf hold (útil em uma macro).",
- "다음 전투가 끝날 때까지 아이콘이 켜지지 않습니다. 재사용 대기시간을 아끼고 싶을 때. /fhf hold 도 됩니다 (매크로로 쓰면 편함).",
- "下一场战斗结束前不亮任何图标，用于保留冷却。也可 /fhf hold（适合做成宏）。",
- "下一場戰鬥結束前不亮任何圖示，用於保留冷卻。也可 /fhf hold（適合做成巨集）。")
 add("btnOpen", "Open settings", "Einstellungen öffnen", "Открыть настройки", "Abrir ajustes", "Ouvrir les réglages", "Abrir configurações", "설정 열기", "打开设置", "開啟設定")
 add("tipOpen",
  "Opens the Full Health Forever settings window (also /fhf config).",
@@ -393,6 +350,148 @@ add("tipOpen",
  "Full Health Forever 설정 창을 엽니다 (/fhf config 도 됨).",
  "打开 Full Health Forever 设置窗口（也可 /fhf config）。",
  "開啟 Full Health Forever 設定視窗（也可 /fhf config）。")
+add("firstRun",
+ "Full Health Forever: your healthstone, potion, bandage or defensive lights up only in real danger. Move the frame: /fhf unlock. Settings: /fhf config",
+ "Full Health Forever: Gesundheitsstein, Trank, Verband oder Verteidigung leuchten nur bei echter Gefahr. Rahmen verschieben: /fhf unlock. Einstellungen: /fhf config",
+ "Full Health Forever: камень здоровья, зелье, бинт или защитная способность загораются только при настоящей опасности. Подвинуть рамку: /fhf unlock. Настройки: /fhf config",
+ "Full Health Forever: tu piedra de salud, poción, venda o defensa solo se ilumina ante un peligro real. Mover el marco: /fhf unlock. Ajustes: /fhf config",
+ "Full Health Forever : ta pierre de soins, ta potion, ton bandage ou ta défense ne s'allume qu'en cas de vrai danger. Déplacer le cadre : /fhf unlock. Réglages : /fhf config",
+ "Full Health Forever: sua pedra de vida, poção, bandagem ou defesa só acende em perigo real. Mover o quadro: /fhf unlock. Configurações: /fhf config",
+ "Full Health Forever: 생명석, 물약, 붕대, 방어 기술은 정말 위험할 때만 켜집니다. 프레임 이동: /fhf unlock. 설정: /fhf config",
+ "Full Health Forever：治疗石、药水、绷带或防御技能只在真正危险时亮起。移动框体：/fhf unlock。设置：/fhf config",
+ "Full Health Forever：治療石、藥水、繃帶或防禦技能只在真正危險時亮起。移動框架：/fhf unlock。設定：/fhf config")
+add("loaded", "v%s loaded. /fhf config opens the settings.", "v%s geladen. /fhf config öffnet die Einstellungen.", "v%s загружен. /fhf config — настройки.", "v%s cargado. /fhf config abre los ajustes.", "v%s chargé. /fhf config ouvre les réglages.", "v%s carregado. /fhf config abre as configurações.", "v%s 로드됨. /fhf config 로 설정을 엽니다.", "v%s 已加载。输入 /fhf config 打开设置。", "v%s 已載入。輸入 /fhf config 開啟設定。")
+add("helpSelftest",
+ "/fhf selftest - tries every setting for a moment and lists errors (for bug reports)",
+ "/fhf selftest - probiert jede Einstellung kurz aus und listet Fehler (für Fehlerberichte)",
+ "/fhf selftest — на мгновение пробует каждую настройку и выводит ошибки (для отчётов об ошибках)",
+ "/fhf selftest - prueba cada ajuste un momento y lista los errores (para informes de errores)",
+ "/fhf selftest - essaie chaque réglage un instant et liste les erreurs (pour les rapports de bug)",
+ "/fhf selftest - testa cada configuração por um instante e lista os erros (para relatórios de bugs)",
+ "/fhf selftest - 모든 설정을 잠깐씩 시험하고 오류를 보여 줍니다 (버그 신고용)",
+ "/fhf selftest - 逐一短暂试用每个设置并列出错误（用于报告问题）",
+ "/fhf selftest - 逐一短暫試用每個設定並列出錯誤（用於回報問題）")
+add("helpNews", "/fhf news - what's new in this version", "/fhf news - Neues in dieser Version", "/fhf news — что нового в этой версии", "/fhf news - novedades de esta versión", "/fhf news - nouveautés de cette version", "/fhf news - novidades desta versão", "/fhf news - 이 버전의 새 기능", "/fhf news - 本版本的新内容", "/fhf news - 本版本的新內容")
+add("sizeReset", "Sizes back to the defaults.", "Größen auf Standard zurückgesetzt.", "Размеры сброшены на стандартные.", "Tamaños restablecidos.", "Tailles réinitialisées.", "Tamanhos redefinidos.", "크기를 기본값으로 되돌렸습니다.", "大小已恢复默认。", "大小已恢復預設。")
+add("scaleNow",
+ "Frame size: %d %% (/fhf scale 50-200)",
+ "Rahmengröße: %d %% (/fhf scale 50-200)",
+ "Размер рамки: %d %% (/fhf scale 50-200)",
+ "Tamaño del marco: %d %% (/fhf scale 50-200)",
+ "Taille du cadre : %d %% (/fhf scale 50-200)",
+ "Tamanho do quadro: %d %% (/fhf scale 50-200)",
+ "프레임 크기: %d %% (/fhf scale 50-200)",
+ "框体大小：%d %%（/fhf scale 50-200）",
+ "框架大小：%d %%（/fhf scale 50-200）")
+add("secPlacement", "Placement", "Platzierung", "Размещение", "Colocación", "Placement", "Posicionamento", "위치와 이동", "摆放", "擺放")
+add("secShow", "When to show", "Wann anzeigen", "Когда показывать", "Cuándo mostrar", "Quand afficher", "Quando mostrar", "표시할 때", "何时显示", "何時顯示")
+add("optOnTop", "Above other frames", "Über anderen Fenstern", "Поверх других окон", "Sobre otras ventanas", "Au-dessus des autres fenêtres", "Acima de outras janelas", "다른 창 위에 표시", "显示在其他窗口之上", "顯示在其他視窗之上")
+add("tipOnTop",
+ "Draws the icons and the bar above other addons' frames, for example a unit frame you put the bar on. Off: the normal layer.",
+ "Zeichnet Symbole und Leiste über den Fenstern anderer Addons, zum Beispiel über einem Einheitenfenster, auf das du die Leiste legst. Aus: die normale Ebene.",
+ "Рисует иконки и полосу поверх окон других аддонов, например поверх рамки персонажа, на которую ты положил полосу. Выключено: обычный слой.",
+ "Dibuja los iconos y la barra sobre las ventanas de otros addons, por ejemplo un marco de unidad sobre el que pones la barra. Desactivado: la capa normal.",
+ "Dessine les icônes et la barre au-dessus des fenêtres d'autres addons, par exemple un cadre d'unité sur lequel tu poses la barre. Désactivé : la couche normale.",
+ "Desenha os ícones e a barra acima das janelas de outros addons, por exemplo um quadro de unidade onde você põe a barra. Desligado: a camada normal.",
+ "아이콘과 바를 다른 애드온의 창 위에 그립니다. 예: 바를 올려 둔 유닛 프레임. 끄면 보통 레이어입니다.",
+ "将图标和生命条显示在其他插件窗口之上，例如你放置生命条的单位框体。关闭：普通层级。",
+ "將圖示和生命條顯示在其他插件視窗之上，例如你放置生命條的單位框架。關閉：普通層級。")
+add("optIconGap", "Icon spacing", "Symbolabstand", "Отступ между иконками", "Separación de iconos", "Espacement des icônes", "Espaço entre ícones", "아이콘 간격", "图标间距", "圖示間距")
+add("tipIconGap", "Space between the icons.", "Abstand zwischen den Symbolen.", "Расстояние между иконками.", "Espacio entre los iconos.", "Espace entre les icônes.", "Espaço entre os ícones.", "아이콘 사이 간격.", "图标之间的间距。", "圖示之間的間距。")
+add("optBarPos", "Position", "Position", "Положение", "Posición", "Position", "Posição", "위치", "位置", "位置")
+add("tipBarPos", "Where the health bar sits next to the icons.", "Wo die Gesundheitsleiste neben den Symbolen sitzt.", "С какой стороны от иконок стоит полоса здоровья.", "Dónde se coloca la barra de salud junto a los iconos.", "Où se place la barre de santé à côté des icônes.", "Onde a barra de vida fica ao lado dos ícones.", "아이콘 옆 생명력 바의 위치.", "生命条在图标旁的位置。", "生命條在圖示旁的位置。")
+add("barBelow", "Below the icons", "Unter den Symbolen", "Под иконками", "Debajo de los iconos", "Sous les icônes", "Abaixo dos ícones", "아이콘 아래", "图标下方", "圖示下方")
+add("barAbove", "Above the icons", "Über den Symbolen", "Над иконками", "Encima de los iconos", "Au-dessus des icônes", "Acima dos ícones", "아이콘 위", "图标上方", "圖示上方")
+add("optBarStyle", "Style", "Stil", "Стиль", "Estilo", "Style", "Estilo", "스타일", "样式", "樣式")
+add("tipBarStyle", "Full bar: with a dark outline and shadow. No border: the bar alone, for example over a unit frame.", "Volle Leiste: mit dunklem Rahmen und Schatten. Ohne Rahmen: nur die Leiste, zum Beispiel über einem Einheitenfenster.", "Полная: с тёмной рамкой и тенью. Без рамки: только полоса, например поверх рамки персонажа.", "Barra completa: con borde oscuro y sombra. Sin borde: solo la barra, por ejemplo sobre un marco de unidad.", "Barre complète : avec bordure sombre et ombre. Sans bordure : la barre seule, par exemple sur un cadre d'unité.", "Barra completa: com borda escura e sombra. Sem borda: só a barra, por exemplo sobre um quadro de unidade.", "전체 바: 어두운 테두리와 그림자 포함. 테두리 없음: 바만, 예를 들어 유닛 프레임 위에.", "完整生命条：带深色边框和阴影。无边框：只有生命条，例如放在单位框体上。", "完整生命條：帶深色邊框和陰影。無邊框：只有生命條，例如放在單位框架上。")
+add("bsFull", "Full bar", "Volle Leiste", "Полная полоса", "Barra completa", "Barre complète", "Barra completa", "전체 바", "完整生命条", "完整生命條")
+add("bsPlain", "Full bar, no border", "Volle Leiste ohne Rahmen", "Полная без рамки", "Barra completa sin borde", "Barre complète sans bordure", "Barra completa sem borda", "전체 바(테두리 없음)", "完整生命条（无边框）", "完整生命條（無邊框）")
+add("optBarThick", "Bar thickness", "Leistendicke", "Толщина полосы", "Grosor de la barra", "Épaisseur de la barre", "Espessura da barra", "바 두께", "生命条粗细", "生命條粗細")
+add("tipBarThick", "Thickness of the health bar.", "Dicke der Gesundheitsleiste.", "Толщина полосы здоровья.", "Grosor de la barra de salud.", "Épaisseur de la barre de santé.", "Espessura da barra de vida.", "생명력 바 두께.", "生命条的粗细。", "生命條的粗細。")
+add("optBarLen", "Bar length", "Leistenlänge", "Длина полосы", "Longitud de la barra", "Longueur de la barre", "Comprimento da barra", "바 길이", "生命条长度", "生命條長度")
+add("tipBarLen",
+ "auto: room for every icon that can appear (at least 3 icons). From auto, ► starts at that length; below the icon size it goes back to auto.",
+ "auto: Platz für jedes Symbol, das erscheinen kann (mindestens 3 Symbole). Aus auto beginnt ► bei dieser Länge; unter der Symbolgröße geht es zurück auf auto.",
+ "авто: место под все иконки, которые могут появиться (не меньше 3 иконок). Из «авто» кнопка ► начинает с этой длины; меньше размера иконки — снова «авто».",
+ "auto: espacio para cada icono que puede aparecer (al menos 3 iconos). Desde auto, ► empieza en esa longitud; por debajo del tamaño de un icono vuelve a auto.",
+ "auto : de la place pour chaque icône qui peut apparaître (au moins 3 icônes). Depuis auto, ► part de cette longueur ; sous la taille d'une icône, retour à auto.",
+ "auto: espaço para cada ícone que pode aparecer (pelo menos 3 ícones). A partir de auto, ► começa nesse comprimento; abaixo do tamanho de um ícone volta a auto.",
+ "자동: 나타날 수 있는 모든 아이콘만큼(최소 3개). 자동에서 ►는 그 길이부터 시작하고, 아이콘 크기보다 작아지면 다시 자동입니다.",
+ "自动：为可能出现的每个图标留出空间（至少 3 个）。从自动开始，► 从该长度起步；小于图标大小则回到自动。",
+ "自動：為可能出現的每個圖示留出空間（至少 3 個）。從自動開始，► 從該長度起步；小於圖示大小則回到自動。")
+add("lenAuto", "auto", "auto", "авто", "auto", "auto", "auto", "자동", "自动", "自動")
+add("optTextSize", "Text size", "Textgröße", "Размер текста", "Tamaño del texto", "Taille du texte", "Tamanho do texto", "글자 크기", "文字大小", "文字大小")
+add("tipTextSize", "Size of the health text at the bar.", "Größe des Gesundheitstexts an der Leiste.", "Размер текста здоровья у полосы.", "Tamaño del texto de salud junto a la barra.", "Taille du texte de santé à côté de la barre.", "Tamanho do texto de vida junto à barra.", "바 옆 생명력 텍스트의 크기.", "生命条旁生命文字的大小。", "生命條旁生命文字的大小。")
+add("shadowOff", "Off", "Aus", "Выключена", "Desactivada", "Désactivée", "Desligada", "끔", "关闭", "關閉")
+add("optShowIn", "Show", "Anzeigen", "Показывать", "Mostrar", "Afficher", "Mostrar", "표시", "显示", "顯示")
+add("roleAutoIs", "Automatic (%s)", "Automatisch (%s)", "Автоматически (%s)", "Automático (%s)", "Automatique (%s)", "Automático (%s)", "자동 (%s)", "自动（%s）", "自動（%s）")
+add("tipTypeValue", "Click the number to type a value: Enter applies it, Esc cancels.", "Klick auf die Zahl, um einen Wert einzutippen: Enter übernimmt ihn, Esc bricht ab.", "Кликни по числу, чтобы ввести значение: Enter применяет, Esc отменяет.", "Haz clic en el número para escribir un valor: Intro lo aplica, Esc cancela.", "Clique sur le nombre pour saisir une valeur : Entrée l'applique, Échap annule.", "Clique no número para digitar um valor: Enter aplica, Esc cancela.", "숫자를 클릭해 값을 입력하세요. Enter는 적용, Esc는 취소.", "点击数字可输入数值：回车确认，Esc 取消。", "點擊數字可輸入數值：Enter 確認，Esc 取消。")
+add("yes", "Yes", "Ja", "Да", "Sí", "Oui", "Sim", "예", "是", "是")
+add("no", "No", "Nein", "Нет", "No", "Non", "Não", "아니요", "否", "否")
+add("tipNo", "Changes nothing.", "Ändert nichts.", "Ничего не меняет.", "No cambia nada.", "Ne change rien.", "Não muda nada.", "아무것도 바꾸지 않습니다.", "不做任何更改。", "不做任何變更。")
+add("confirmResetPos", "Move the frame back to its default place?", "Den Rahmen an seinen Standardplatz zurücksetzen?", "Вернуть рамку на место по умолчанию?", "¿Devolver el marco a su lugar predeterminado?", "Remettre le cadre à sa place par défaut ?", "Devolver o quadro ao lugar padrão?", "프레임을 기본 위치로 되돌릴까요?", "将框体移回默认位置？", "將框架移回預設位置？")
+add("confirmResetSize", "Set icon size, spacing, bar size and text size back to the defaults?", "Symbolgröße, Abstand, Leistengröße und Textgröße auf die Standardwerte zurücksetzen?", "Вернуть размер и отступ иконок, размер полосы и текста по умолчанию?", "¿Restablecer el tamaño y la separación de los iconos, el tamaño de la barra y del texto?", "Remettre la taille et l'espacement des icônes, la taille de la barre et du texte par défaut ?", "Redefinir tamanho e espaço dos ícones, tamanho da barra e do texto para o padrão?", "아이콘 크기와 간격, 바 크기, 글자 크기를 기본값으로 되돌릴까요?", "将图标大小、间距、生命条和文字大小恢复默认？", "將圖示大小、間距、生命條和文字大小恢復預設？")
+add("btnResetSize", "Reset size", "Größe zurücksetzen", "Сбросить размер", "Restablecer tamaño", "Réinitialiser la taille", "Redefinir tamanho", "크기 초기화", "重置大小", "重設大小")
+add("tipResetSize", "Icon size, icon spacing, bar thickness, bar length and text size go back to the defaults. Position and the rest stay.", "Symbolgröße, Symbolabstand, Leistendicke, Leistenlänge und Textgröße zurück auf Standard. Position und alles andere bleiben.", "Размер иконок, отступ, толщина и длина полосы и размер текста возвращаются к стандартным. Положение и остальное не меняются.", "El tamaño y la separación de los iconos, el grosor y la longitud de la barra y el tamaño del texto vuelven a los valores por defecto. La posición y lo demás se quedan.", "Taille et espacement des icônes, épaisseur et longueur de la barre et taille du texte reviennent par défaut. La position et le reste ne changent pas.", "Tamanho e espaço dos ícones, espessura e comprimento da barra e tamanho do texto voltam ao padrão. Posição e o resto ficam.", "아이콘 크기와 간격, 바 두께와 길이, 글자 크기가 기본값으로 돌아갑니다. 위치와 나머지는 그대로입니다.", "图标大小、间距、生命条粗细和长度以及文字大小恢复默认。位置和其他设置不变。", "圖示大小、間距、生命條粗細和長度以及文字大小恢復預設。位置和其他設定不變。")
+add("optProfiles", "Profiles...", "Profile...", "Профили...", "Perfiles...", "Profils...", "Perfis...", "프로필...", "配置...", "設定檔...")
+add("tipProfiles", "Copy the settings of another character, reset the profile in use, or delete the settings of characters you no longer play.", "Einstellungen eines anderen Charakters kopieren, das aktive Profil zurücksetzen oder die Einstellungen von Charakteren löschen, die du nicht mehr spielst.", "Скопировать настройки другого персонажа, сбросить текущий профиль или удалить настройки персонажей, за которых ты больше не играешь.", "Copia los ajustes de otro personaje, restablece el perfil en uso o borra los ajustes de personajes que ya no juegas.", "Copie les réglages d'un autre personnage, réinitialise le profil utilisé ou supprime les réglages de personnages que tu ne joues plus.", "Copie as configurações de outro personagem, redefina o perfil em uso ou apague as de personagens que você não joga mais.", "다른 캐릭터의 설정을 복사하거나, 사용 중인 프로필을 초기화하거나, 더 이상 하지 않는 캐릭터의 설정을 삭제합니다.", "复制其他角色的设置、重置当前配置，或删除不再玩的角色的设置。", "複製其他角色的設定、重設目前設定檔，或刪除不再玩的角色的設定。")
+add("profTitle", "Profiles", "Profile", "Профили", "Perfiles", "Profils", "Perfis", "프로필", "配置", "設定檔")
+add("profUses", "Settings in use: %s", "Verwendete Einstellungen: %s", "Используемые настройки: %s", "Ajustes en uso: %s", "Réglages utilisés : %s", "Configurações em uso: %s", "사용 중인 설정: %s", "正在使用的设置：%s", "正在使用的設定：%s")
+add("profCopyFrom", "Copy settings from", "Einstellungen kopieren von", "Скопировать настройки у", "Copiar ajustes de", "Copier les réglages de", "Copiar configurações de", "설정 복사 원본", "从以下复制设置", "從以下複製設定")
+add("profNoOthers", "No other character has its own settings yet.", "Noch kein anderer Charakter hat eigene Einstellungen.", "Своих настроек пока нет ни у одного другого персонажа.", "Ningún otro personaje tiene ajustes propios todavía.", "Aucun autre personnage n'a encore de réglages propres.", "Nenhum outro personagem tem configurações próprias ainda.", "아직 자신만의 설정이 있는 다른 캐릭터가 없습니다.", "还没有其他角色拥有独立设置。", "還沒有其他角色擁有獨立設定。")
+add("profDelete", "Delete", "Löschen", "Удалить", "Borrar", "Supprimer", "Apagar", "삭제", "删除", "刪除")
+add("profCopy", "Copy", "Kopieren", "Копировать", "Copiar", "Copier", "Copiar", "복사", "复制", "複製")
+add("tipProfDelete", "Deletes this character's own settings. At its next login it uses the shared settings.", "Löscht die eigenen Einstellungen dieses Charakters. Beim nächsten Login nutzt er die gemeinsamen.", "Удаляет свои настройки этого персонажа. При следующем входе он будет на общих.", "Borra los ajustes propios de este personaje. En su próximo inicio de sesión usará los compartidos.", "Supprime les réglages propres de ce personnage. À sa prochaine connexion, il utilise les réglages communs.", "Apaga as configurações próprias deste personagem. No próximo login ele usa as compartilhadas.", "이 캐릭터만의 설정을 삭제합니다. 다음 접속 때 공용 설정을 씁니다.", "删除该角色的独立设置。下次登录时它会使用共享设置。", "刪除該角色的獨立設定。下次登入時它會使用共用設定。")
+add("tipProfCopy", "This character gets its own settings as a copy of these. Its current own settings are replaced; Undo brings them back.", "Dieser Charakter bekommt eigene Einstellungen als Kopie von diesen. Seine bisherigen eigenen Einstellungen werden ersetzt; Rückgängig holt sie zurück.", "Этот персонаж получает свои настройки — копию этих. Его прежние свои настройки заменяются; «Отменить» вернёт их.", "Este personaje recibe ajustes propios como copia de estos. Sus ajustes propios actuales se reemplazan; Deshacer los recupera.", "Ce personnage reçoit des réglages propres, copie de ceux-ci. Ses réglages propres actuels sont remplacés ; Annuler les rétablit.", "Este personagem recebe configurações próprias como cópia destas. As atuais são substituídas; Desfazer as traz de volta.", "이 캐릭터가 이 설정을 복사해 자신만의 설정으로 씁니다. 지금 설정은 바뀌며 되돌리기로 복구할 수 있습니다.", "该角色获得这些设置的副本作为独立设置。其当前独立设置会被替换；撤销可恢复。", "該角色獲得這些設定的副本作為獨立設定。其目前獨立設定會被取代；復原可恢復。")
+add("btnProfReset", "Reset to defaults", "Auf Standard zurücksetzen", "Сбросить на стандартные", "Valores por defecto", "Valeurs par défaut", "Restaurar padrão", "기본값으로 초기화", "恢复默认设置", "恢復預設設定")
+add("tipProfReset", "Puts every setting of the profile in use back to the defaults. The language stays.", "Setzt alle Einstellungen des aktiven Profils auf die Standardwerte zurück. Die Sprache bleibt.", "Возвращает все настройки текущего профиля к стандартным. Язык остаётся.", "Devuelve todos los ajustes del perfil en uso a los valores por defecto. El idioma se queda.", "Remet tous les réglages du profil utilisé par défaut. La langue reste.", "Volta todas as configurações do perfil em uso ao padrão. O idioma fica.", "사용 중인 프로필의 모든 설정을 기본값으로 되돌립니다. 언어는 그대로입니다.", "将当前配置的所有设置恢复默认。语言不变。", "將目前設定檔的所有設定恢復預設。語言不變。")
+add("profUndo", "Undo", "Rückgängig", "Отменить", "Deshacer", "Annuler", "Desfazer", "되돌리기", "撤销", "復原")
+add("tipProfUndo", "Takes back the last copy, reset or delete. Works until you log out or reload.", "Nimmt das letzte Kopieren, Zurücksetzen oder Löschen zurück. Geht bis zum Ausloggen oder Neuladen.", "Отменяет последнее копирование, сброс или удаление. Работает до выхода из игры или /reload.", "Deshace la última copia, restablecimiento o borrado. Funciona hasta que cierres sesión o recargues.", "Annule la dernière copie, réinitialisation ou suppression. Possible jusqu'à la déconnexion ou au rechargement.", "Desfaz a última cópia, redefinição ou exclusão. Funciona até você sair ou recarregar.", "마지막 복사, 초기화, 삭제를 되돌립니다. 접속 종료나 재시작 전까지 가능합니다.", "撤销上一次复制、重置或删除。在退出或重载前有效。", "復原上一次複製、重設或刪除。在登出或重載前有效。")
+add("profConfirmReset", "Reset this character's own settings to the defaults?", "Die eigenen Einstellungen dieses Charakters auf die Standardwerte zurücksetzen?", "Сбросить свои настройки этого персонажа к стандартным?", "¿Restablecer los ajustes propios de este personaje a los valores por defecto?", "Remettre les réglages propres de ce personnage aux valeurs par défaut ?", "Redefinir as configurações próprias deste personagem para o padrão?", "이 캐릭터만의 설정을 기본값으로 초기화할까요?", "将该角色的独立设置恢复默认？", "將該角色的獨立設定恢復預設？")
+add("profConfirmResetShared", "Reset the shared settings to the defaults? This changes every character that uses them.", "Die gemeinsamen Einstellungen auf die Standardwerte zurücksetzen? Das ändert jeden Charakter, der sie nutzt.", "Сбросить общие настройки к стандартным? Это изменит всех персонажей, которые их используют.", "¿Restablecer los ajustes compartidos? Esto cambia a todos los personajes que los usan.", "Remettre les réglages communs par défaut ? Cela change chaque personnage qui les utilise.", "Redefinir as configurações compartilhadas? Isso muda todos os personagens que as usam.", "공용 설정을 기본값으로 초기화할까요? 공용 설정을 쓰는 모든 캐릭터가 바뀝니다.", "将共享设置恢复默认？这会改变所有使用它的角色。", "將共用設定恢復預設？這會改變所有使用它的角色。")
+add("profConfirmDelete", "Delete the own settings of %s?", "Die eigenen Einstellungen von %s löschen?", "Удалить свои настройки %s?", "¿Borrar los ajustes propios de %s?", "Supprimer les réglages propres de %s ?", "Apagar as configurações próprias de %s?", "%s의 자신만의 설정을 삭제할까요?", "删除 %s 的独立设置？", "刪除 %s 的獨立設定？")
+add("profConfirmCopy", "Replace this character's settings with those of %s?", "Die Einstellungen dieses Charakters durch die von %s ersetzen?", "Заменить настройки этого персонажа настройками %s?", "¿Reemplazar los ajustes de este personaje por los de %s?", "Remplacer les réglages de ce personnage par ceux de %s ?", "Substituir as configurações deste personagem pelas de %s?", "이 캐릭터의 설정을 %s의 설정으로 바꿀까요?", "用 %s 的设置替换该角色的设置？", "用 %s 的設定取代該角色的設定？")
+add("profInfo", "level %d, %s", "Stufe %d, %s", "уровень %d, %s", "nivel %d, %s", "niveau %d, %s", "nível %d, %s", "레벨 %d, %s", "等级 %d，%s", "等級 %d，%s")
+add("seenToday", "today", "heute", "сегодня", "hoy", "aujourd'hui", "hoje", "오늘", "今天", "今天")
+add("seenDays", "%d days ago", "vor %d Tagen", "%d дн. назад", "hace %d días", "il y a %d jours", "há %d dias", "%d일 전", "%d 天前", "%d 天前")
+add("optShowNews", "Show what's new after an update", "Neues nach einem Update zeigen", "Показывать новое после обновления", "Mostrar novedades tras una actualización", "Afficher les nouveautés après une mise à jour", "Mostrar novidades após uma atualização", "업데이트 후 새 기능 보기", "更新后显示新内容", "更新後顯示新內容")
+add("tipShowNews", "After an update with something new, a short window lists it once, out of combat. /fhf news shows it again.", "Nach einem Update mit Neuem zeigt ein kurzes Fenster es einmal, außerhalb des Kampfes. /fhf news zeigt es erneut.", "После обновления с новыми функциями один раз, вне боя, открывается короткое окно о них. /fhf news покажет его снова.", "Tras una actualización con novedades, una ventana corta las muestra una vez, fuera de combate. /fhf news la vuelve a mostrar.", "Après une mise à jour avec du nouveau, une petite fenêtre le montre une fois, hors combat. /fhf news la rouvre.", "Após uma atualização com novidades, uma janela curta as mostra uma vez, fora de combate. /fhf news mostra de novo.", "새 기능이 있는 업데이트 후 전투 밖에서 한 번 짧은 창으로 알려 줍니다. /fhf news 로 다시 볼 수 있습니다.", "有新内容的更新后，会在战斗外显示一次简短窗口。/fhf news 可再次查看。", "有新內容的更新後，會在戰鬥外顯示一次簡短視窗。/fhf news 可再次查看。")
+add("newsTitle", "Full Health Forever %s: what's new", "Full Health Forever %s: Neu", "Full Health Forever %s: что нового", "Full Health Forever %s: novedades", "Full Health Forever %s : nouveautés", "Full Health Forever %s: novidades", "Full Health Forever %s: 새 기능", "Full Health Forever %s：新内容", "Full Health Forever %s：新內容")
+add("newsSettings", "Open settings", "Einstellungen öffnen", "Открыть настройки", "Abrir ajustes", "Ouvrir les réglages", "Abrir configurações", "설정 열기", "打开设置", "開啟設定")
+add("tipNewsSettings", "Opens the settings, where the new options are.", "Öffnet die Einstellungen mit den neuen Optionen.", "Открывает настройки, где новые пункты.", "Abre los ajustes, donde están las nuevas opciones.", "Ouvre les réglages, où se trouvent les nouvelles options.", "Abre as configurações, onde estão as novas opções.", "새 옵션이 있는 설정을 엽니다.", "打开设置，新选项在那里。", "開啟設定，新選項在那裡。")
+add("newsOk", "OK", "OK", "ОК", "Aceptar", "OK", "OK", "확인", "确定", "確定")
+add("tipNewsOk", "Closes this window. It does not come back for this version.", "Schließt dieses Fenster. Für diese Version kommt es nicht wieder.", "Закрывает окно. Для этой версии оно больше не появится.", "Cierra esta ventana. No vuelve a salir en esta versión.", "Ferme cette fenêtre. Elle ne revient pas pour cette version.", "Fecha esta janela. Ela não volta nesta versão.", "이 창을 닫습니다. 이 버전에서는 다시 나오지 않습니다.", "关闭此窗口。此版本不会再出现。", "關閉此視窗。此版本不會再出現。")
+add("newsNone", "Nothing new to show for this version.", "Für diese Version gibt es nichts Neues zu zeigen.", "Для этой версии нового нечего показать.", "No hay novedades que mostrar en esta versión.", "Rien de nouveau à afficher pour cette version.", "Nada novo para mostrar nesta versão.", "이 버전에는 보여 줄 새 기능이 없습니다.", "此版本没有可显示的新内容。", "此版本沒有可顯示的新內容。")
+add("news014a",
+ "The look of the Forever family: the bar and the icons now look like Full Mana Forever's mana bar, with the bar under the icons and its length following them.",
+ "Der Look der Forever-Familie: Leiste und Symbole sehen jetzt aus wie die Manaleiste von Full Mana Forever, die Leiste unter den Symbolen, ihre Länge passt sich ihnen an.",
+ "Вид семьи Forever: полоса и иконки теперь как полоса маны Full Mana Forever, полоса под иконками, её длина подстраивается под них.",
+ "El aspecto de la familia Forever: la barra y los iconos ahora se ven como la barra de maná de Full Mana Forever, con la barra bajo los iconos y su longitud ajustada a ellos.",
+ "Le style de la famille Forever : la barre et les icônes ressemblent maintenant à la barre de mana de Full Mana Forever, la barre sous les icônes, sa longueur suit les icônes.",
+ "O visual da família Forever: a barra e os ícones agora parecem a barra de mana do Full Mana Forever, com a barra sob os ícones e o comprimento acompanhando-os.",
+ "Forever 패밀리의 모습: 바와 아이콘이 이제 Full Mana Forever의 마나 바처럼 보이며, 바는 아이콘 아래에 있고 길이는 아이콘에 맞춰집니다.",
+ "Forever 系列的外观：生命条和图标现在与 Full Mana Forever 的法力条一致，生命条在图标下方，长度随图标变化。",
+ "Forever 系列的外觀：生命條和圖示現在與 Full Mana Forever 的法力條一致，生命條在圖示下方，長度隨圖示變化。")
+add("news014b",
+ "Unlock the frame to see everything lit up, and place it. The bar now shows out of combat too (Show only in combat brings the old way back).",
+ "Entsperre den Rahmen, um alles leuchtend zu sehen und ihn zu platzieren. Die Leiste zeigt sich jetzt auch außerhalb des Kampfes (Nur im Kampf zeigen bringt das alte Verhalten zurück).",
+ "Разблокируй рамку, чтобы увидеть всё горящим и поставить её на место. Полоса теперь видна и вне боя («Показывать только в бою» вернёт как было).",
+ "Desbloquea el marco para ver todo iluminado y colocarlo. La barra ahora también se ve fuera de combate (Mostrar solo en combate devuelve lo anterior).",
+ "Déverrouille le cadre pour tout voir allumé et le placer. La barre s'affiche maintenant aussi hors combat (Afficher seulement en combat rétablit l'ancien fonctionnement).",
+ "Destrave o quadro para ver tudo aceso e posicioná-lo. A barra agora aparece também fora de combate (Mostrar só em combate volta ao jeito antigo).",
+ "프레임 잠금을 풀면 모든 것이 켜진 모습을 보고 위치를 정할 수 있습니다. 이제 바는 전투 밖에서도 보입니다 (전투 중에만 표시로 예전처럼 할 수 있음).",
+ "解锁框体即可看到全部亮起的样子并摆放位置。生命条现在战斗外也显示（“仅在战斗中显示”可恢复旧方式）。",
+ "解鎖框架即可看到全部亮起的樣子並擺放位置。生命條現在戰鬥外也顯示（「僅在戰鬥中顯示」可恢復舊方式）。")
+add("news014c",
+ "New settings: Above other frames, icon spacing, bar style and text size; profiles window, Reset size and typed values (click a number).",
+ "Neue Einstellungen: Über anderen Fenstern, Symbolabstand, Leistenstil und Textgröße; Profilfenster, Größe zurücksetzen und eingetippte Werte (Klick auf eine Zahl).",
+ "Новые настройки: «Поверх других окон», отступ иконок, стиль полосы и размер текста; окно профилей, «Сбросить размер» и ввод чисел (клик по числу).",
+ "Nuevos ajustes: Sobre otras ventanas, separación de iconos, estilo de la barra y tamaño del texto; ventana de perfiles, Restablecer tamaño y valores escritos (clic en un número).",
+ "Nouveaux réglages : Au-dessus des autres fenêtres, espacement des icônes, style de la barre et taille du texte ; fenêtre des profils, Réinitialiser la taille et valeurs saisies (clic sur un nombre).",
+ "Novas configurações: Acima de outras janelas, espaço entre ícones, estilo da barra e tamanho do texto; janela de perfis, Redefinir tamanho e valores digitados (clique num número).",
+ "새 설정: 다른 창 위에 표시, 아이콘 간격, 바 스타일, 글자 크기. 프로필 창, 크기 초기화, 숫자 직접 입력 (숫자 클릭).",
+ "新设置：显示在其他窗口之上、图标间距、生命条样式和文字大小；配置窗口、重置大小和直接输入数值（点击数字）。",
+ "新設定：顯示在其他視窗之上、圖示間距、生命條樣式和文字大小；設定檔視窗、重設大小和直接輸入數值（點擊數字）。")
 
 LANGS = ["enUS", "deDE", "ruRU", "esES", "frFR", "ptBR", "koKR", "zhCN", "zhTW"]
 def q(s):

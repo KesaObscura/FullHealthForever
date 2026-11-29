@@ -35,17 +35,20 @@ local function fight(S, hp, threat, incoming)
   M.tick(0.2)
 end
 
-test("login: frame built, icons in the dps order, hidden out of combat", function()
+test("login: frame built, icons in the dps order, shown out of combat as in the series", function()
   local ns, S = setup()
   local H = ns.HUD
   ok(H.frame, "frame")
   local groups = {}
   for _, e in ipairs(ns.state.entries) do groups[#groups + 1] = e.group end
   eq(table.concat(groups, " "), "stone potion defensive bandage", "dps order")
-  eq(H.frame:IsShown(), false, "only in combat by default")
+  eq(H.frame:IsShown(), true, "the bar shows out of combat by default")
+  ns.DB().onlyCombat = true
+  ns.UpdateVisibility()
+  eq(H.frame:IsShown(), false, "only in combat: hidden")
   M.combat(true)
   eq(H.frame:IsShown(), true, "shown in combat")
-  ok(chatHas("Full Health Forever 0.1.3"), "welcome once")
+  ok(chatHas("only in real danger"), "first login: a short tip")
 end)
 
 test("danger: below the line with a mob on you lights the potion; above it does not", function()
@@ -285,14 +288,16 @@ test("unlocked like the series: buttons, placeholders for empty groups, kept by 
   ns.HUD.frame.GetTop = function() return 500 end
   ns.HUD.frame.scripts.OnDragStop(ns.HUD.frame)
   eq(ns.DB().point[1], "TOPLEFT"); eq(ns.DB().point[3], "BOTTOMLEFT"); eq(ns.DB().point[4], 300)
-  M.S.hpPct = 0.1
+  M.S.hpPct = 0.9
   M.tick(0.2)
   local ph = ns.HUD.slots[1]
   eq(ph.entry.kind, "placeholder")
-  eq(M.seen(ph.bright), 0, "a placeholder never lights")
-  eq(M.seen(ns.HUD.slots[2].bright), 0, "out of combat a potion never lights")
+  eq(M.seen(ph.bright), 1, "unlocked out of combat: everything lit, to see how it looks")
+  eq(M.seen(ns.HUD.slots[2].bright), 1, "the potion too, at full health")
   M.combat(true)
   eq(groups(), "potion:item", "a fight locks it: placeholders gone")
+  M.tick(0.2)
+  eq(M.seen(ns.HUD.slots[1].bright), 0, "locked in a fight at 90 %: dark again")
   M.combat(false)
   SlashCmdList.FULLHEALTHFOREVER("unlock")
   ns.HUD.lockBtn.scripts.OnClick(ns.HUD.lockBtn)

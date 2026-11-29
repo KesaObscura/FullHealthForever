@@ -5,7 +5,11 @@ local L = ns.L
 local E = ns.Engine
 local H = ns.HUD
 
-ns.VERSION = "0.1.3"
+ns.VERSION = "0.1.4"
+-- the commit a zip was built from: git fills it in when it packs the zip (export-subst)
+local build = "$Format:%h$"
+ns.BUILD = build:find("^%$") == nil and build ~= "" and build or nil
+function ns.VersionText() return ns.BUILD and (ns.VERSION .. " (" .. ns.BUILD .. ")") or ns.VERSION end
 ns.BUG_URL = "https://github.com/KesaObscura/FullHealthForever/issues"
 
 -- profile defaults
@@ -14,15 +18,25 @@ ns.DEFAULTS = {
   thrAggro = 0.35, thrNoAggro = 0.25, thrTank = 0.30,
   groups = { stone = true, potion = true, bandage = true, defensive = true },
   calmIcons = true,
-  shadow = true, shadowSec = 2,
+  shadowSec = 2,          -- the shadow: health this many seconds ago; 0 = off
   healthText = "percent",
+  textScale = 1,          -- size of the health text
   threatIcon = true,
-  onlyCombat = true,
+  onlyCombat = false,     -- as the series: the bar shows out of combat too
   showSolo = true, showParty = true, showRaid = true,
-  iconSize = 40, barWidth = 200, barHeight = 16, scale = 1,
+  iconSize = 48, iconGap = 6,
+  barLength = 0,          -- 0 = auto: room for every icon that can appear (at least 3)
+  barThickness = 16,
+  barPosition = "below",  -- "below" / "above" the icons
+  barBorder = true,       -- the dark outline and shadow around the bar
+  onTop = false,          -- drawn above other addons' frames
+  scale = 1,              -- the whole frame (/fhf scale)
+  showNews = true,        -- a short "what's new" window after an update
   locked = true,
   point = false, -- false: the default place
 }
+-- sizes that "Reset size" puts back
+local SIZE_KEYS = { "iconSize", "iconGap", "barLength", "barThickness", "textScale", "scale" }
 ns.GROUPS = { "stone", "potion", "bandage", "defensive" }
 local ACCOUNT_DEFAULTS = { language = "auto", dbVersion = 1 }
 
@@ -59,13 +73,28 @@ function ns.DB() return db end
 function ns.Acct() return acct end
 
 -- the profile in use (after login and after every profile change)
+-- settings of 0.1.0-0.1.3: the shadow switch, the bar width and height
+local function Migrate(t)
+  if t.shadow == false then t.shadowSec = 0 end
+  if type(t.barWidth) == "number" and t.barWidth ~= 200 and t.barLength == nil then t.barLength = t.barWidth end
+  if type(t.barHeight) == "number" and t.barThickness == nil then t.barThickness = t.barHeight end
+  t.shadow, t.barWidth, t.barHeight = nil, nil, nil
+  -- 0.1.4 (the series' look): the old default sizes and "only in combat" move to the new ones
+  if t.dbv == nil and next(t) ~= nil then
+    if t.iconSize == 40 then t.iconSize = 48 end
+    if t.onlyCombat == true then t.onlyCombat = false end
+  end
+  t.dbv = 2
+end
+
 function ns.ApplyProfile()
   db = ns.Profiles.ActiveTable()
+  Migrate(db)
   CopyDefaults(db, ns.DEFAULTS)
   ns.Relayout()
   ns.ApplyPosition()
   H.SetUnlocked(not db.locked)
-  if ns.RefreshOptions then ns.RefreshOptions() end
+  if ns.OnProfileChanged then ns.OnProfileChanged() end
 end
 
 -- the icons --------------------------------------------------------------------------------
@@ -119,12 +148,25 @@ function ns.Entries(role)
   return out
 end
 
+-- icons that can appear: one per item group switched on, one per own defensive (bags and
+-- lit icons never change it, so the bar stays still)
+function ns.IconSlots()
+  local n = 0
+  for _, g in ipairs(ns.GROUPS) do
+    if db.groups[g] and g ~= "defensive" then n = n + 1 end
+  end
+  for _, e in ipairs(st.entries or {}) do
+    if e.kind == "spell" then n = n + 1 end
+  end
+  return n
+end
+
 function ns.Relayout()
   if not db then return end
   local ok = pcall(function()
     st.role = E.Role(db.role)
     st.entries = ns.Entries(st.role)
-    H.Layout(db, st.entries)
+    H.Layout(db, st.entries, ns.IconSlots())
   end)
   if not ok then H.Dark() end
   ns.UpdateVisibility()
@@ -156,6 +198,11 @@ end
 function ns.ResetPosition()
   db.point = false
   ns.ApplyPosition()
+end
+
+function ns.ResetSize()
+  for _, k in ipairs(SIZE_KEYS) do db[k] = ns.DEFAULTS[k] end
+  ns.Relayout()
 end
 
 function ns.SetLocked(on)
@@ -201,6 +248,7 @@ end
 function ns.Tick(now)
   if not db or not H.frame then return end
   st.now = now
+  st.unlocked = not db.locked
   st.inGroup = (IsInGroup and IsInGroup()) and true or false
   st.mobOnMe = E.MobOnMe()
   st.tankLost = st.role == "tank" and TankLost() or false
@@ -220,7 +268,8 @@ local function SafeTick(now)
   local ok, err = pcall(ns.Tick, now)
   if not ok then
     H.Dark()
-    if acct and acct.debug then ns.Print("tick error: %s", tostring(err)) end
+    if ns.selfTestNote then ns.selfTestNote(tostring(err))
+    elseif acct and acct.debug then ns.Print("tick error: %s", tostring(err)) end
   end
   return ok
 end
@@ -238,6 +287,163 @@ local function EndHold()
     st.hold, st.holdArmed = false, false
     ns.Print(L.holdOff)
   end
+end
+
+-- self-test (/fhf selftest): every setting in turn, each for a moment, its errors collected;
+-- the settings are put back at the end, also after a /reload in between ---------------------
+do
+local selfTest
+local SELFTEST_WAIT = 0.3 -- seconds per setting: a few updates
+-- settings the self-test leaves alone, with the reason; every other setting must be in its steps
+-- (a test checks it: a new setting goes into SelfTestSteps or, with a reason, here)
+ns.SELFTEST_SKIP = {
+  point = "frame position", locked = "unlocking shows the test frame", groups = "groups table",
+  dbv = "settings version",
+}
+local function SelfTestSteps()
+  local steps = {}
+  local function add(key, ...)
+    for _, v in ipairs({ ... }) do steps[#steps + 1] = { { key, v } } end
+  end
+  for _, k in ipairs({ "calmIcons", "threatIcon", "onlyCombat", "showSolo", "showParty", "showRaid",
+    "barBorder", "onTop", "showNews" }) do
+    add(k, not db[k])
+  end
+  add("role", "auto", "tank", "healer", "dps")
+  add("thrAggro", 0.1, 0.8)
+  add("thrNoAggro", 0.1, 0.8)
+  add("thrTank", 0.1, 0.8)
+  add("shadowSec", 0, 0.5, 5)
+  add("healthText", "percent", "value", "both", "off")
+  add("textScale", 0.5, 2)
+  add("iconSize", 24, 96)
+  add("iconGap", 0, 24)
+  add("barLength", 0, 80, 400)
+  add("barThickness", 4, 40)
+  add("barPosition", "below", "above")
+  add("scale", 0.5, 2)
+  for _, g in ipairs(ns.GROUPS) do
+    local off = {}
+    for _, h in ipairs(ns.GROUPS) do off[h] = h ~= g end
+    steps[#steps + 1] = { { "groups", off } }
+  end
+  -- a few settings that work together
+  steps[#steps + 1] = { { "barPosition", "above" }, { "barBorder", false }, { "onTop", true } }
+  steps[#steps + 1] = { { "role", "tank" }, { "iconSize", 96 }, { "barLength", 80 } }
+  steps[#steps + 1] = { { "shadowSec", 5 }, { "healthText", "both" }, { "textScale", 2 } }
+  return steps
+end
+local function Restore(backup)
+  for k, v in pairs(backup) do
+    if v == "__nil" then db[k] = nil else db[k] = ns.Profiles.DeepCopy(v) end
+  end
+  db.selftestBackup = nil
+  pcall(ns.Relayout)
+  if ns.RefreshOptions then pcall(ns.RefreshOptions) end
+end
+local function Label(step)
+  local parts = {}
+  for _, p in ipairs(step) do
+    local v = p[2]
+    if type(v) == "table" then
+      local on = {}
+      for _, g in ipairs(ns.GROUPS) do if v[g] then on[#on + 1] = g end end
+      v = table.concat(on, "+")
+    end
+    parts[#parts + 1] = p[1] .. "=" .. tostring(v)
+  end
+  return table.concat(parts, " ")
+end
+local function Finish(stopped)
+  local t = selfTest
+  selfTest = nil
+  ns.selfTestNote = nil
+  if t.oldHandler then pcall(seterrorhandler, t.oldHandler) end
+  Restore(t.backup)
+  ns.Print("self-test %s: %d of %d settings in %.0f s (%s), your settings are back. %s",
+    stopped and "stopped" or "done", t.i, #t.steps, GetTime() - t.start, t.fight and "in combat" or "out of combat",
+    #t.list == 0 and "|cff44ff44No errors.|r" or ("|cffff4444" .. #t.list .. " error(s):|r"))
+  for _, e in ipairs(t.list) do ns.Print("|cffff4444%s|r", e) end
+  if #t.list > 0 then ns.Print(L.bugReport, ns.BUG_URL) end
+end
+local function Next()
+  local t = selfTest
+  if not t then return end
+  if t.i >= #t.steps then Finish(false) return end
+  t.i = t.i + 1
+  local step = t.steps[t.i]
+  t.label = Label(step)
+  for k, v in pairs(t.backup) do
+    if v == "__nil" then db[k] = nil else db[k] = ns.Profiles.DeepCopy(v) end
+  end
+  for _, p in ipairs(step) do db[p[1]] = ns.Profiles.DeepCopy(p[2]) end
+  local ok, err = pcall(function()
+    st.role = E.Role(db.role)
+    st.entries = ns.Entries(st.role)
+    H.Layout(db, st.entries, ns.IconSlots())
+  end)
+  if not ok then t.Note(tostring(err)) end
+  ns.UpdateVisibility()
+  SafeTick(GetTime())
+  if ns.RefreshOptions then
+    ok, err = pcall(ns.RefreshOptions)
+    if not ok then t.Note(tostring(err)) end
+  end
+  if t.i % 10 == 0 then ns.Print("self-test: %d of %d", t.i, #t.steps) end
+  C_Timer.After(SELFTEST_WAIT, Next)
+end
+-- for the tests: every setting the steps touch
+function ns.SelfTestKeys()
+  local keys = {}
+  for _, step in ipairs(SelfTestSteps()) do
+    for _, p in ipairs(step) do keys[p[1]] = true end
+  end
+  return keys
+end
+function ns.SelfTest(arg)
+  if arg == "stop" then
+    if selfTest then Finish(true) end
+    return
+  end
+  if selfTest or not (db and H.frame and C_Timer and C_Timer.After) then return end
+  local steps = SelfTestSteps()
+  local backup = {}
+  for _, step in ipairs(steps) do
+    for _, p in ipairs(step) do
+      if backup[p[1]] == nil then
+        local v = db[p[1]]
+        if v == nil then backup[p[1]] = "__nil" else backup[p[1]] = ns.Profiles.DeepCopy(v) end
+      end
+    end
+  end
+  db.selftestBackup = backup -- put back at the next login if the test does not finish
+  local t = { steps = steps, i = 0, backup = backup, list = {}, seen = {}, start = GetTime(), fight = st.inCombat }
+  function t.Note(msg)
+    local line = tostring(t.label) .. ": " .. tostring(msg)
+    if not t.seen[line] then t.seen[line] = true; t.list[#t.list + 1] = line end
+  end
+  selfTest = t
+  ns.selfTestNote = t.Note
+  -- errors outside the addon's own protection (frame scripts) are noted too
+  local okH, old = pcall(geterrorhandler)
+  if okH and old and seterrorhandler then
+    t.oldHandler = old
+    pcall(seterrorhandler, function(e)
+      if selfTest then selfTest.Note(e) end
+      return old(e)
+    end)
+  end
+  ns.Print("self-test: %d settings, about %.0f s. Your settings come back at the end. /fhf selftest stop ends it.",
+    #steps, #steps * SELFTEST_WAIT)
+  Next()
+end
+-- a self-test cut off by a /reload or logout: the settings it changed come back
+function ns.SelfTestRecover()
+  local backup = db and db.selftestBackup
+  if type(backup) ~= "table" then db.selftestBackup = nil return end
+  Restore(backup)
+  ns.Print("self-test was cut off: your settings are back.")
+end
 end
 
 -- events -------------------------------------------------------------------------------------
@@ -270,10 +476,20 @@ local function OnEvent(_, event, a1, a2, a3)
     ns.ApplyProfile()
     if ns.InitOptions then pcall(ns.InitOptions) end
     st.inCombat = InCombatLockdown and InCombatLockdown() or false
-    if acct.seenVersion ~= ns.VERSION then
-      acct.seenVersion = ns.VERSION
-      ns.Print(L.welcome, ns.VERSION)
+    if st.inCombat and not db.locked then ns.SetLocked(true) end -- a reload in combat
+    ns.SelfTestRecover()
+    -- a short tip on the very first login, afterwards one line only when the version or the
+    -- test build changes; a new version may bring a short "what's new" window
+    if acct.seenVersion == nil then
+      ns.Print(L.firstRun)
+    elseif acct.seenVersion ~= ns.VERSION or (ns.BUILD and acct.seenBuild ~= ns.BUILD) then
+      ns.Print(L.loaded, ns.VersionText())
+      if acct.seenVersion ~= ns.VERSION and ns.ShowNews and C_Timer and C_Timer.After then
+        -- a few seconds later: the game closes open windows when the loading screen ends
+        C_Timer.After(5, function() pcall(ns.ShowNews, ns.VERSION) end)
+      end
     end
+    acct.seenVersion, acct.seenBuild = ns.VERSION, ns.BUILD
   elseif not db then
     return
   elseif event == "PLAYER_REGEN_DISABLED" then
@@ -332,8 +548,9 @@ end)
 -- commands -----------------------------------------------------------------------------------
 
 local function Help()
-  ns.Print(L.helpHead, ns.VERSION)
-  for _, k in ipairs({ "helpConfig", "helpLock", "helpHold", "helpReset", "helpProfile", "helpStatus" }) do
+  ns.Print(L.helpHead, ns.VersionText())
+  for _, k in ipairs({ "helpConfig", "helpLock", "helpHold", "helpReset", "helpProfile", "helpStatus",
+    "helpSelftest", "helpNews" }) do
     ns.Print(L[k])
   end
   ns.Print(L.bugReport, ns.BUG_URL)
@@ -341,7 +558,7 @@ end
 
 -- technical lines for bug reports: English on purpose, no names
 local function Status()
-  ns.Print("v%s role=%s line=%d%% mobOnMe=%s hold=%s combat=%s danger=%s", ns.VERSION, tostring(st.role),
+  ns.Print("v%s role=%s line=%d%% mobOnMe=%s hold=%s combat=%s danger=%s", ns.VersionText(), tostring(st.role),
     math.floor((st.line or 0) * 100 + 0.5), tostring(st.mobOnMe), tostring(st.hold), tostring(st.inCombat),
     tostring(H.dangerOk))
   local parts = {}
@@ -367,9 +584,24 @@ SlashCmdList.FULLHEALTHFOREVER = function(msg)
     ns.Print(L.unlocked)
   elseif cmd == "hold" then
     ns.Hold()
+  elseif cmd == "reset" and rest == "size" then
+    ns.ResetSize()
+    if ns.RefreshOptions then ns.RefreshOptions() end
+    ns.Print(L.sizeReset)
   elseif cmd == "reset" then
     ns.ResetPosition()
     ns.Print(L.posReset)
+  elseif cmd == "scale" then
+    local n = tonumber(rest)
+    if n and n >= 50 and n <= 200 then
+      db.scale = math.floor(n + 0.5) / 100
+      ns.Relayout()
+    end
+    ns.Print(L.scaleNow, math.floor((db.scale or 1) * 100 + 0.5))
+  elseif cmd == "selftest" then
+    ns.SelfTest(rest)
+  elseif cmd == "news" then
+    if not (ns.ShowNews and ns.ShowNews(ns.VERSION, true)) then ns.Print(L.newsNone) end
   elseif cmd == "profile" then
     if rest == "own" or rest == "shared" then
       if ns.Profiles.Use(rest) then

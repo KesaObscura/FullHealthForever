@@ -52,13 +52,23 @@ test("the window changes the profile: check, stepper, dropdown, reset asks first
   end
   eq(ns.DB().role, "tank", "role picked")
   eq(ns.state.role, "tank", "applied at once")
-  -- reset: first click arms, second resets
-  local reset = win.resetProf
-  reset.scripts.OnClick(reset)
+  -- reset size asks first: "No" changes nothing, "Yes" resets
+  ns.DB().iconSize = 80
+  win.resetSize.scripts.OnClick(win.resetSize)
+  eq(win.ask:IsShown(), true, "the question")
+  eq(ns.DB().iconSize, 80, "not yet")
+  win.askYes.scripts.OnClick(win.askYes)
+  eq(ns.DB().iconSize, 48, "reset")
+  eq(win.ask:IsShown(), false)
+  -- the profile reset lives in the profiles window, behind a question
+  local pw = ns.ProfilesWindow()
+  ns.ToggleProfiles(true)
+  eq(win.shade:IsShown(), true, "settings dimmed under the profiles window")
+  pw.reset.scripts.OnClick(pw.reset)
   eq(ns.DB().role, "tank", "not yet")
-  eq(reset.text, "Click again")
-  reset.scripts.OnClick(reset)
+  pw.yes.scripts.OnClick(pw.yes)
   eq(ns.DB().role, "auto", "reset")
+  pw:Hide()
   win:Hide()
   eq(ns.optionsOpen, false)
 end)

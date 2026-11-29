@@ -1,6 +1,6 @@
--- Full Health Forever - what is on the screen: the health bar (health, heals in flight, shields,
--- the shadow of a moment ago, a text) and the icon row (grey, ready, lit), the aggro icon, the
--- drag handle.
+-- Full Health Forever - what is on the screen: the icon row (grey, ready, lit), the health bar
+-- (health, heals in flight, shields, the shadow of a moment ago) with its text, the aggro icon,
+-- the unlocked frame. The look is the series' (Full Mana Forever's mana bar and icons).
 
 local _, ns = ...
 local L = ns.L
@@ -8,24 +8,54 @@ local E = ns.Engine
 local H = {}
 ns.HUD = H
 
-local BAR_TEX = "Interface\\TargetingFrame\\UI-StatusBar"
+local FLAT = "Interface\\Buttons\\WHITE8X8"
 local GLOW_TEX = "Interface\\Buttons\\UI-ActionButton-Border"
 local THREAT_TEX = "Interface\\Icons\\Ability_Warrior_Challange"
 
-local function Font(fs, size)
-  local obj = _G.GameFontHighlightOutline or _G.GameFontHighlight
-  if obj then fs:SetFontObject(obj) end
-  if size and fs.GetFont and fs.SetFont then
-    pcall(function()
-      local file, _, flags = fs:GetFont()
-      if file then fs:SetFont(file, size, flags) end
-    end)
+-- health colours: light on top, darker below (as the mana bar's blue)
+H.COLOR = { top = { 0.36, 0.88, 0.36 }, bottom = { 0.08, 0.50, 0.14 } }
+
+-- outlined text. The game's own outlined font objects keep the whole font family (Latin,
+-- Cyrillic, Korean, Chinese); a font file set by hand would keep only that one file, so text
+-- with letters (lettersToo) is never switched to a single file. Size comes from frame scale.
+local OUTLINED = {
+  GameFontHighlightSmall = "SystemFont_Shadow_Small_Outline",
+  GameFontNormalSmall = "SystemFont_Shadow_Small_Outline",
+}
+local function OutlineFont(fs, template, lettersToo)
+  fs:SetFontObject(_G[template] or template)
+  local obj = _G[OUTLINED[template] or ""] or _G[template .. "Outline"]
+  if obj then fs:SetFontObject(obj) return end
+  if lettersToo then return end
+  pcall(function()
+    local file, cur = fs:GetFont()
+    if file then fs:SetFont(file, cur, "OUTLINE") end
+  end)
+end
+H.OutlineFont = OutlineFont
+
+-- 1 px frame around a region, drawn just outside it
+local function Border(owner, region, layer, r, g, b, a, out)
+  out = out or 1
+  local t = {}
+  local function edge(p1, p2, x1, y1, x2, y2, w, h)
+    local e = owner:CreateTexture(nil, layer, nil, 7)
+    e:SetColorTexture(r, g, b, a)
+    e:SetPoint(p1, region, p1, x1, y1)
+    e:SetPoint(p2, region, p2, x2, y2)
+    if w then e:SetWidth(w) else e:SetHeight(h) end
+    t[#t + 1] = e
   end
+  edge("TOPLEFT", "TOPRIGHT", -out, out, out, out, nil, 1)
+  edge("BOTTOMLEFT", "BOTTOMRIGHT", -out, -out, out, -out, nil, 1)
+  edge("TOPLEFT", "BOTTOMLEFT", -out, out, -out, -out, 1, nil)
+  edge("TOPRIGHT", "BOTTOMRIGHT", out, out, out, -out, 1, nil)
+  return t
 end
 
 local function StatusBar(parent, r, g, b, a)
   local s = CreateFrame("StatusBar", nil, parent)
-  s:SetStatusBarTexture(BAR_TEX)
+  s:SetStatusBarTexture(FLAT)
   s:SetStatusBarColor(r, g, b, a or 1)
   s:SetMinMaxValues(0, 1)
   s:SetValue(0)
@@ -44,45 +74,86 @@ local function Tip(frame, title, text)
 end
 H.Tip = Tip
 
+-- a slow, calm pulse (as the series' ready glow)
+local function Pulse(tex)
+  local ok, ag = pcall(tex.CreateAnimationGroup, tex)
+  if not (ok and ag) then return end
+  ag:SetLooping("BOUNCE")
+  local a = ag:CreateAnimation("Alpha")
+  if not a then return end
+  a:SetFromAlpha(1)
+  a:SetToAlpha(0.6)
+  a:SetDuration(0.9)
+  ag:Play()
+end
+
+local function PaintBar()
+  local c = H.COLOR
+  local tex = H.health:GetStatusBarTexture()
+  local ok = tex and pcall(function()
+    tex:SetGradient("VERTICAL", CreateColor(c.bottom[1], c.bottom[2], c.bottom[3], 1),
+      CreateColor(c.top[1], c.top[2], c.top[3], 1))
+  end)
+  if not ok then H.health:SetStatusBarColor(c.top[1], c.top[2], c.top[3], 1) end
+end
+
 function H.Build()
   if H.frame then return H.frame end
   local f = CreateFrame("Frame", "FullHealthForeverFrame", UIParent)
   f:SetMovable(true)
   f:SetClampedToScreen(true)
   f:SetFrameStrata("MEDIUM")
+  if f.SetDontSavePosition then f:SetDontSavePosition(true) end
   H.frame = f
 
-  -- the bar
+  -- the bar: the empty part is clearly lighter than the world behind it, so its end is always
+  -- visible; a dark outline and shadow around it, a glass highlight over the top half
   local bar = CreateFrame("Frame", nil, f)
   H.bar = bar
-  local bg = bar:CreateTexture(nil, "BACKGROUND")
-  bg:SetAllPoints()
-  bg:SetColorTexture(0, 0, 0, 0.55)
-  H.shadow = StatusBar(bar, 0.62, 0.12, 0.10, 0.9)
+  bar.bg = bar:CreateTexture(nil, "BACKGROUND")
+  bar.bg:SetAllPoints()
+  bar.bg:SetColorTexture(0.26, 0.28, 0.34, 0.92)
+  bar.drop = bar:CreateTexture(nil, "BACKGROUND", nil, -7)
+  bar.drop:SetPoint("TOPLEFT", -3, 3)
+  bar.drop:SetPoint("BOTTOMRIGHT", 3, -3)
+  bar.drop:SetColorTexture(0, 0, 0, 0.45)
+  -- the shadow: where the health was a moment ago, dark red behind the fill
+  H.shadow = StatusBar(bar, 0.62, 0.14, 0.12, 0.95)
   H.shadow:SetAllPoints()
-  H.health = StatusBar(bar, 0.16, 0.74, 0.26)
+  H.health = StatusBar(bar, 0.36, 0.88, 0.36)
   H.health:SetAllPoints()
   H.health:SetFrameLevel(H.shadow:GetFrameLevel() + 1)
+  PaintBar()
+  -- heals in flight (light blue-green) and shields (white) right after the health
   local clip = CreateFrame("Frame", nil, bar)
   clip:SetAllPoints()
   if clip.SetClipsChildren then clip:SetClipsChildren(true) end
   clip:SetFrameLevel(H.health:GetFrameLevel() + 1)
-  H.incoming = StatusBar(clip, 0.45, 1, 0.55, 0.55)
-  H.absorb = StatusBar(clip, 1, 0.92, 0.55, 0.55)
-  local text = CreateFrame("Frame", nil, bar)
-  text:SetAllPoints()
-  text:SetFrameLevel(clip:GetFrameLevel() + 1)
-  H.text = text:CreateFontString(nil, "OVERLAY")
-  Font(H.text)
-  H.text:SetPoint("CENTER")
+  H.incoming = StatusBar(clip, 0.55, 1, 0.95, 0.6)
+  H.absorb = StatusBar(clip, 1, 1, 1, 0.5)
+  local top = CreateFrame("Frame", nil, bar)
+  top:SetAllPoints()
+  top:SetFrameLevel(clip:GetFrameLevel() + 2)
+  bar.top = top
+  bar.gloss = top:CreateTexture(nil, "ARTWORK")
+  bar.gloss:SetColorTexture(1, 1, 1, 0.10)
+  bar.gloss:SetPoint("TOPLEFT")
+  bar.gloss:SetPoint("TOPRIGHT")
+  bar.border = Border(top, bar, "OVERLAY", 0, 0, 0, 1, 1)
+  -- the text outside the bar, on the side away from the icons; its size by frame scale
+  H.textBox = CreateFrame("Frame", nil, f)
+  H.textBox:SetSize(120, 14)
+  H.text = H.textBox:CreateFontString(nil, "OVERLAY")
+  OutlineFont(H.text, "GameFontHighlightSmall")
 
   -- aggro warning left of the bar
   H.threat = CreateFrame("Frame", nil, f)
   H.threat.icon = H.threat:CreateTexture(nil, "ARTWORK")
   H.threat.icon:SetAllPoints()
   H.threat.icon:SetTexture(THREAT_TEX)
+  H.threat.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
   H.threat.label = H.threat:CreateFontString(nil, "OVERLAY")
-  Font(H.threat.label, 10)
+  OutlineFont(H.threat.label, "GameFontHighlightSmall", true)
   H.threat.label:SetPoint("TOP", H.threat, "BOTTOM", 0, -1)
   H.threat:Hide()
 
@@ -92,8 +163,12 @@ function H.Build()
   H.dangerA:SetAllPoints(H.row)
   H.dangerB = CreateFrame("Frame", nil, H.dangerA)
   H.dangerB:SetAllPoints(H.row)
-  H.hold = H.row:CreateFontString(nil, "OVERLAY")
-  Font(H.hold, 14)
+  local holdTop = CreateFrame("Frame", nil, H.row)
+  holdTop:SetAllPoints(H.row)
+  holdTop:SetFrameLevel(H.dangerB:GetFrameLevel() + 8)
+  H.hold = holdTop:CreateFontString(nil, "OVERLAY")
+  OutlineFont(H.hold, "GameFontNormal", true)
+  H.hold:SetTextColor(1, 1, 1)
   H.hold:SetPoint("CENTER", H.row, "CENTER")
   H.hold:SetText(L.holdLabel)
   H.hold:Hide()
@@ -110,7 +185,6 @@ function H.Build()
   H.unlockEdge:SetAllPoints(H.unlockBg)
   if ns.Skin then ns.Skin.Edge(H.unlockEdge, a, 0.9, "BACKGROUND") end
   H.label = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-  H.label:SetPoint("BOTTOM", f, "TOP", 0, 6)
   H.label:SetText(L.addonName)
   local function FrameButton(text, tipTitle, tipText, onClick)
     local b = CreateFrame("Button", nil, f)
@@ -144,25 +218,17 @@ function H.Build()
   return f
 end
 
--- a slot: base, calm, bright (see the top of the file)
+-- a slot: base (grey), calm (ready, no danger), bright (inside the danger frames, with a glow)
 local function Slot(i)
   local s = H.slots[i]
   if s then return s end
   s = CreateFrame("Frame", nil, H.row)
+  s.drop = s:CreateTexture(nil, "BACKGROUND", nil, -7)
+  s.drop:SetPoint("TOPLEFT", -3, 3)
+  s.drop:SetPoint("BOTTOMRIGHT", 3, -3)
+  s.drop:SetColorTexture(0, 0, 0, 0.45)
   s.base = s:CreateTexture(nil, "BACKGROUND")
   s.base:SetAllPoints()
-  -- the frame of the game's action buttons around every icon (as in the series), a thin dark
-  -- edge without it
-  local border = CreateFrame("Frame", nil, s)
-  border:SetAllPoints(s)
-  border:SetFrameLevel(H.dangerB:GetFrameLevel() + 4)
-  s.border = border:CreateTexture(nil, "OVERLAY")
-  if ns.Skin and ns.Skin.Atlas(s.border, "UI-HUD-ActionBar-IconFrame") then
-    s.border:SetPoint("TOPLEFT", s, "TOPLEFT", -2, 2)
-    s.border:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 3, -3)
-  elseif ns.Skin then
-    ns.Skin.Edge(border, { 0, 0, 0 }, 0.9, "OVERLAY")
-  end
   if s.base.SetDesaturated then s.base:SetDesaturated(true) end
   s.base:SetAlpha(0.35)
   s.calmReady = CreateFrame("Frame", nil, s)
@@ -178,16 +244,38 @@ local function Slot(i)
   s.brightGame:SetAllPoints(s)
   s.bright = s.brightGame:CreateTexture(nil, "ARTWORK")
   s.bright:SetAllPoints()
+  -- the ready glow, red for danger, with the series' calm pulse
   s.glow = s.brightGame:CreateTexture(nil, "OVERLAY")
   s.glow:SetTexture(GLOW_TEX)
   if s.glow.SetBlendMode then s.glow:SetBlendMode("ADD") end
   s.glow:SetVertexColor(1, 0.25, 0.2)
   s.glow:SetPoint("CENTER", s, "CENTER")
+  Pulse(s.glow)
+  -- over every layer: soft light from the top, the frame of the game's action buttons, the count
+  local over = CreateFrame("Frame", nil, s)
+  over:SetAllPoints(s)
+  over:SetFrameLevel(H.dangerB:GetFrameLevel() + 4)
+  s.shine = over:CreateTexture(nil, "ARTWORK", nil, 2)
+  s.shine:SetPoint("TOPLEFT")
+  s.shine:SetPoint("TOPRIGHT")
+  s.shine:SetColorTexture(1, 1, 1, 1)
+  if not pcall(s.shine.SetGradient, s.shine, "VERTICAL", CreateColor(1, 1, 1, 0), CreateColor(1, 1, 1, 0.14)) then
+    s.shine:Hide() -- no hard line without a gradient
+  end
+  s.border = over:CreateTexture(nil, "OVERLAY", nil, 1)
+  if ns.Skin and ns.Skin.Atlas(s.border, "UI-HUD-ActionBar-IconFrame") then
+    s.border:SetPoint("TOPLEFT", s, "TOPLEFT", -1, 1)
+    s.border:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 2, -2)
+  else
+    s.border:Hide()
+    Border(over, s, "OVERLAY", 0, 0, 0, 1, 1)
+    Border(over, s, "OVERLAY", 1, 1, 1, 0.12, 0)
+  end
   local countHolder = CreateFrame("Frame", nil, s)
   countHolder:SetAllPoints(s)
   countHolder:SetFrameLevel(H.dangerB:GetFrameLevel() + 5)
-  s.count = countHolder:CreateFontString(nil, "OVERLAY")
-  Font(s.count, 11)
+  s.count = countHolder:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+  OutlineFont(s.count, "NumberFontNormal")
   s.count:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", -2, 2)
   H.slots[i] = s
   return s
@@ -208,27 +296,30 @@ local function Icon(entry)
   return E.Call(C_Spell and C_Spell.GetSpellTexture, entry.id) or "Interface\\Icons\\INV_Misc_QuestionMark"
 end
 
--- places everything; entries: { kind = "item" | "spell" | "placeholder", id, name, group }
-function H.Layout(db, entries)
+-- the auto bar length: room for every icon that can appear (at least 3), as the mana bar
+function H.Span(db, slots)
+  local size, gap = db.iconSize, db.iconGap
+  return slots > 0 and size * slots + gap * (slots - 1) or 0
+end
+function H.BarLength(db, slots)
+  if db.barLength and db.barLength > 0 then return db.barLength end
+  return H.Span(db, math.max(slots or 0, 3))
+end
+
+-- places everything; entries: { kind = "item" | "spell" | "placeholder", id, name, group };
+-- slots: icons that can appear (for the auto bar length)
+function H.Layout(db, entries, slots)
   H.Build()
-  local size, gap = db.iconSize, 4
-  local w, h = db.barWidth, db.barHeight
-  H.bar:SetSize(w, h)
-  H.bar:ClearAllPoints()
-  H.bar:SetPoint("TOPLEFT", H.frame, "TOPLEFT", 0, 0)
-  for _, s in ipairs({ H.incoming, H.absorb }) do s:SetSize(w, h) end
-  H.incoming:ClearAllPoints()
-  H.incoming:SetPoint("TOPLEFT", H.health:GetStatusBarTexture(), "TOPRIGHT")
-  H.absorb:ClearAllPoints()
-  H.absorb:SetPoint("TOPLEFT", H.incoming:GetStatusBarTexture(), "TOPRIGHT")
-  H.threat:SetSize(h + 4, h + 4)
-  H.threat:ClearAllPoints()
-  H.threat:SetPoint("RIGHT", H.bar, "LEFT", -4, 0)
+  local size, gap = db.iconSize, db.iconGap
+  local len, thick = H.BarLength(db, slots), db.barThickness
   local n = #entries
   local rowW = math.max(0, n * size + (n - 1) * gap)
+  local above = db.barPosition == "above"
+  local f, bar = H.frame, H.bar
+
+  -- icons
   H.row:SetSize(math.max(rowW, 1), size)
   H.row:ClearAllPoints()
-  H.row:SetPoint("TOPLEFT", H.bar, "BOTTOMLEFT", 0, -6)
   for i, entry in ipairs(entries) do
     local s = Slot(i)
     s.entry = entry
@@ -238,9 +329,10 @@ function H.Layout(db, entries)
     local tex = Icon(entry)
     for _, t in ipairs({ s.base, s.calm, s.bright }) do
       t:SetTexture(tex)
-      t:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+      t:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     end
-    s.glow:SetSize(size * 1.75, size * 1.75)
+    s.glow:SetSize(size * 1.9, size * 1.9)
+    s.shine:SetHeight(size * 0.6)
     s:Show()
     s.brightReady:Show()
   end
@@ -250,8 +342,46 @@ function H.Layout(db, entries)
     H.slots[i].brightReady:Hide()
   end
   H.entries = entries
-  H.frame:SetSize(math.max(w, rowW), h + 6 + (n > 0 and size or 0))
-  H.frame:SetScale(db.scale)
+
+  -- bar under (or over) the icons; the text outside it, on the side away from the icons
+  bar:SetSize(len, thick)
+  bar:ClearAllPoints()
+  H.textBox:ClearAllPoints()
+  H.text:ClearAllPoints()
+  H.label:ClearAllPoints()
+  local iconsH = n > 0 and size or 0
+  if above then
+    bar:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
+    H.row:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -6)
+    H.textBox:SetPoint("BOTTOM", bar, "TOP", 0, 3)
+    H.text:SetPoint("BOTTOM", H.textBox, "BOTTOM", 0, 0)
+    H.label:SetPoint("BOTTOM", H.textBox, "TOP", 0, 6)
+  else
+    H.row:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
+    bar:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -(iconsH > 0 and iconsH + 6 or 0))
+    H.textBox:SetPoint("TOP", bar, "BOTTOM", 0, -3)
+    H.text:SetPoint("TOP", H.textBox, "TOP", 0, 0)
+    H.label:SetPoint("BOTTOM", f, "TOP", 0, 8)
+  end
+  H.textBox:SetScale(db.textScale or 1)
+  for _, s in ipairs({ H.incoming, H.absorb }) do s:SetSize(len, thick) end
+  H.incoming:ClearAllPoints()
+  H.incoming:SetPoint("TOPLEFT", H.health:GetStatusBarTexture(), "TOPRIGHT")
+  H.absorb:ClearAllPoints()
+  H.absorb:SetPoint("TOPLEFT", H.incoming:GetStatusBarTexture(), "TOPRIGHT")
+  bar.gloss:SetHeight(math.max(1, thick * 0.45))
+  local edged = db.barBorder ~= false
+  bar.drop:SetShown(edged)
+  for _, e in ipairs(bar.border) do e:SetShown(edged) end
+  H.threat:SetSize(thick + 4, thick + 4)
+  H.threat:ClearAllPoints()
+  H.threat:SetPoint("RIGHT", bar, "LEFT", -4, 0)
+
+  f:SetSize(math.max(len, rowW, 1), thick + (iconsH > 0 and iconsH + 6 or 0))
+  f:SetScale(db.scale or 1)
+  -- above unit frames of other addons on request
+  local strata = db.onTop and "HIGH" or "MEDIUM"
+  f:SetFrameStrata(strata)
 end
 
 -- ring of old health values (secret): drawn as the shadow
@@ -262,22 +392,29 @@ local function Fmt(fs, fmt, ...)
   if not ok or not pcall(fs.SetText, fs, s) then pcall(fs.SetText, fs, "") end
 end
 
+-- the game eases the fill to the new value where it can
+local function SetEased(sb, v)
+  local ease = Enum and Enum.StatusBarInterpolation and Enum.StatusBarInterpolation.ExponentialEaseOut
+  if not (ease and pcall(sb.SetValue, sb, v, ease)) then pcall(sb.SetValue, sb, v) end
+end
+
 -- per tick: bar values, danger, readiness. st = { line, inCombat, now, hold, mobOnMe, tankLost,
--- inGroup, role }
+-- inGroup, role, unlocked }
 function H.Update(db, st)
   local p = "player"
   local max = E.Call(UnitHealthMax, p)
   if type(max) ~= "number" or E.IsSecret(max) or max <= 0 then max = 1 end
   local hp = E.Call(UnitHealth, p)
   for _, s in ipairs({ H.health, H.shadow, H.incoming, H.absorb }) do pcall(s.SetMinMaxValues, s, 0, max) end
-  if type(hp) ~= "nil" then pcall(H.health.SetValue, H.health, hp) end
-  -- shadow: the value of shadowSec seconds ago (ticks of 0.1 s)
-  local want = math.max(1, math.floor((db.shadowSec or 2) * 10 + 0.5))
+  if type(hp) ~= "nil" then SetEased(H.health, hp) end
+  -- shadow: the value of shadowSec seconds ago (ticks of 0.1 s); 0 = off
+  local sec = db.shadowSec or 0
+  local want = math.max(1, math.floor(sec * 10 + 0.5))
   if want ~= ringMax then ring, ringPos, ringMax = {}, 1, want end
   local old = ring[ringPos]
   ring[ringPos] = hp
   ringPos = ringPos % ringMax + 1
-  if db.shadow and type(old) ~= "nil" then
+  if sec > 0 and type(old) ~= "nil" then
     pcall(H.shadow.SetValue, H.shadow, old)
     H.shadow:Show()
   else
@@ -298,14 +435,17 @@ function H.Update(db, st)
     H.text:SetText("")
   end
 
+  -- unlocked out of combat: everything that is switched on shows lit (a fight locks the frame)
+  local preview = st.unlocked and not st.inCombat
+
   -- aggro: someone else's mob on me (party / raid, not tank), or a tank whose target is loose
   local showThreat = false
-  if db.threatIcon and st.inCombat then
+  if db.threatIcon and (st.inCombat or preview) then
     if st.role == "tank" then
-      showThreat = st.tankLost
+      showThreat = preview or st.tankLost
       H.threat.label:SetText(L.lostLabel)
     else
-      showThreat = st.inGroup and st.mobOnMe
+      showThreat = preview or (st.inGroup and st.mobOnMe)
       H.threat.label:SetText(L.aggroLabel)
     end
   end
@@ -314,15 +454,19 @@ function H.Update(db, st)
   -- danger
   local okDanger = E.ApplyDanger(H.dangerA, H.dangerB, st.line)
   H.dangerOk = okDanger
-  H.dangerA:SetShown(not st.hold)
-  H.hold:SetShown(st.hold and true or false)
+  if preview then
+    H.dangerA:SetAlpha(1)
+    H.dangerB:SetAlpha(1)
+  end
+  H.dangerA:SetShown(not st.hold or preview)
+  H.hold:SetShown((st.hold and not preview) and true or false)
 
   for _, s in ipairs(H.slots) do
     local e = s.entry
     if e then
       local ready
       if e.kind == "placeholder" then
-        -- unlocked, nothing of this group there: grey, never lit
+        -- unlocked, nothing of this group there: grey, lit only in the preview
         ready = false
         s.count:SetText("")
       elseif e.kind == "item" then
@@ -349,8 +493,14 @@ function H.Update(db, st)
       -- out of combat only a bandage may light up: after a fight you eat, a potion, a
       -- healthstone or a defensive would be wasted
       local mayLight = ready and (st.inCombat or e.group == "bandage")
-      s.brightReady:SetAlpha(mayLight and 1 or 0)
-      s.calmReady:SetAlpha((ready and db.calmIcons) and 1 or 0)
+      if preview then
+        s.brightGame:SetAlpha(1)
+        s.brightReady:SetAlpha(1)
+        s.calmReady:SetAlpha(0)
+      else
+        s.brightReady:SetAlpha(mayLight and 1 or 0)
+        s.calmReady:SetAlpha((ready and db.calmIcons) and 1 or 0)
+      end
     end
   end
 end
@@ -367,6 +517,20 @@ function H.SetUnlocked(on)
   on = on and true or false
   H.frame:EnableMouse(on)
   for _, r in ipairs({ H.unlockBg, H.unlockEdge, H.label, H.lockBtn, H.cfgBtn }) do r:SetShown(on) end
+end
+
+-- texts made once, in the language picked now
+function H.OnLanguageChanged()
+  if not H.frame then return end
+  H.label:SetText(L.addonName)
+  H.hold:SetText(L.holdLabel)
+  for _, b in ipairs({ { H.lockBtn, L.btnLock, L.tipBtnLock }, { H.cfgBtn, L.btnSettings, L.tipBtnSettings } }) do
+    b[1]:SetText(b[2])
+    local fs = b[1]:GetFontString()
+    b[1]:SetWidth(math.max(60, math.ceil((fs and fs:GetStringWidth() or 0) + 16)))
+    Tip(b[1], b[2], b[3])
+  end
+  Tip(H.frame, L.addonName, L.dragTip)
 end
 
 -- a fresh shadow after the frame was hidden (old values would draw a false gap)

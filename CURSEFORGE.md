@@ -14,14 +14,17 @@
 - **Aggro warning.** In a group an icon shows when a mob is on you; tanks see when their target is not on them.
 - **Bandages** light up only while no mob is on you (damage stops a bandage) and not within 60 s of the last one.
 - **Hold:** `/fhf hold` (best in a macro) keeps every icon dark until the end of the next fight, for when you want to save a cooldown.
-- Shown only in combat by default, solo / party / raid switches, ready icons dimmed or hidden, shared or own profile per character, **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
+- **The look of the Forever family:** the bar and the icons look like Full Mana Forever's, the bar under or over the icons, its length following them. Unlock the frame to see everything lit while you place it.
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*, ready icons dimmed or hidden, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
 
 ## Commands
 
 - `/fhf` help, `/fhf config` settings (also in Esc > Options > AddOns)
 - `/fhf unlock` / `/fhf lock` move the frame (also: right-click in the addon menu at the minimap; a fight locks it)
 - `/fhf hold` no lit icons until the end of the next fight
-- `/fhf reset` frame back to its place, `/fhf profile own | shared`, `/fhf status` (for bug reports)
+- `/fhf reset` frame back to its place, `/fhf reset size` sizes back, `/fhf scale 50-200` size of the whole frame
+- `/fhf profile own | shared`, `/fhf news` what's new
+- `/fhf status` and `/fhf selftest` (tries every setting and lists errors): for bug reports
 
 ## Tested so far
 
