@@ -77,6 +77,13 @@ function E.Role(setting)
   return "dps"
 end
 
+-- in a group that gave the player no role (auto then uses the damage dealer lines)
+function E.NoGroupRole()
+  if not (IsInGroup and Call(IsInGroup) == true) then return false end
+  local r = Call(UnitGroupRolesAssigned, "player")
+  return not IsSecret(r) and (r == "NONE" or r == nil)
+end
+
 -- the health line for the role and the aggro: tank one line; others higher while a mob is on them
 function E.Line(db, role, mobOnMe)
   if role == "tank" then return db.thrTank end

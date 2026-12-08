@@ -630,7 +630,8 @@ Build = function()
   LabeledDD(L.optRole, PAD + 4, roles, function()
     local r = DB().role
     if r == "auto" then
-      return L.roleAutoIs:format(L[ROLE_TEXT[ns.state.role or "dps"]] or L.roleDps)
+      -- in a group that gave you no role: said so (the damage dealer lines are used)
+      return (ns.state.roleNone and L.roleAutoNone or L.roleAutoIs):format(L[ROLE_TEXT[ns.state.role or "dps"]] or L.roleDps)
     end
     return L[ROLE_TEXT[r] or "roleAuto"]
   end, function(v) DB().role = v end, L.tipRole)
@@ -1005,9 +1006,42 @@ end
 -- version; a switch in the settings turns it off -------------------------------------------------
 
 -- version -> locale keys of its lines; the newest first
+-- popup: shown on its own after an update (else only with /fhf news)
 ns.NEWS = {
-  ["0.1.4"] = { "news014a", "news014b", "news014c" },
+  ["0.1.4"] = { "news014a", "news014b", "news014c", popup = true },
 }
+
+local function VersionParts(v)
+  local a, b, c = tostring(v or ""):match("^(%d+)%.(%d+)%.?(%d*)")
+  return tonumber(a) or 0, tonumber(b) or 0, tonumber(c) or 0
+end
+local function NotNewer(v, than)
+  local a1, b1, c1 = VersionParts(v)
+  local a2, b2, c2 = VersionParts(than)
+  if a1 ~= a2 then return a1 < a2 end
+  if b1 ~= b2 then return b1 < b2 end
+  return c1 <= c2
+end
+-- the news of this version, or else of the newest version before it
+function ns.NewsVersion(version)
+  if not ns.NEWS then return nil end
+  if ns.NEWS[version] then return version end
+  local best
+  for v in pairs(ns.NEWS) do
+    if NotNewer(v, version) and (not best or NotNewer(best, v)) then best = v end
+  end
+  return best
+end
+-- after an update from seen to version: the news to show, or nil when the player saw them already
+-- (someone updating from 0.1.3 to 0.1.5 gets the news of 0.1.4)
+function ns.NewsAfterUpdate(seen, version)
+  local best
+  for v, n in pairs(ns.NEWS or {}) do
+    if n.popup and NotNewer(v, version) and not (seen and NotNewer(v, seen))
+      and (not best or NotNewer(best, v)) then best = v end
+  end
+  return best
+end
 local NW = 420
 local function BuildNews(version)
   nwin = CreateFrame("Frame", "FullHealthForeverNews", UIParent)
@@ -1055,18 +1089,28 @@ local function BuildNews(version)
 end
 
 -- shows the news of this version now, or after the fight; true when there is something to show
+-- on its own only news marked popup; /fhf news (force) the news of this version
 function ns.ShowNews(version, force)
-  if not (ns.NEWS and ns.NEWS[version]) then return false end
+  version = force and ns.NewsVersion(version) or (ns.NEWS and ns.NEWS[version] and ns.NEWS[version].popup and version)
+  if not version then return false end
   local db = ns.DB()
   if not force and db and db.showNews == false then return false end
   if InCombatLockdown() then
     local f = CreateFrame("Frame")
     f:RegisterEvent("PLAYER_REGEN_ENABLED")
-    f:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); ns.ShowNews(version, force) end)
+    f:SetScript("OnEvent", function(self) self:UnregisterAllEvents(); pcall(ns.ShowNews, version, force) end)
     return true
   end
-  if nwin then nwin:Hide(); nwin = nil end -- built anew: the language may have changed
-  BuildNews(version)
+  -- built once per version and language
+  local acct = ns.Acct and ns.Acct()
+  local key = version .. (acct and acct.language or "")
+  if not nwin or nwin.key ~= key then
+    if nwin then nwin:Hide() end
+    BuildNews(version)
+    nwin.key = key
+  end
+  -- waiting news count as seen only once the window really shows (not while it waits for a fight)
+  if not force and acct and acct.newsPending == version then acct.newsPending = nil end
   nwin:Show()
   nwin:Raise()
   return true

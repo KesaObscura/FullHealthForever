@@ -8,7 +8,16 @@ def add(key, en, de, ru, es, fr, pt, ko, zhcn, zhtw):
 
 add("addonName", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever", "Full Health Forever")
 add("helpHead", "Full Health Forever %s - commands:", "Full Health Forever %s - Befehle:", "Full Health Forever %s — команды:", "Full Health Forever %s - comandos:", "Full Health Forever %s - commandes :", "Full Health Forever %s - comandos:", "Full Health Forever %s - 명령어:", "Full Health Forever %s - 命令：", "Full Health Forever %s - 指令：")
-add("helpConfig", "/fhf config - settings", "/fhf config - Einstellungen", "/fhf config — настройки", "/fhf config - ajustes", "/fhf config - réglages", "/fhf config - configurações", "/fhf config - 설정", "/fhf config - 设置", "/fhf config - 設定")
+add("helpConfig",
+ "/fhf - settings",
+ "/fhf - Einstellungen",
+ "/fhf — настройки",
+ "/fhf - ajustes",
+ "/fhf - réglages",
+ "/fhf - configurações",
+ "/fhf - 설정",
+ "/fhf - 设置",
+ "/fhf - 設定")
 add("helpLock",
  "/fhf unlock, /fhf lock - move the frame, then lock it",
  "/fhf unlock, /fhf lock - Rahmen verschieben, dann sperren",
@@ -20,25 +29,25 @@ add("helpLock",
  "/fhf unlock、/fhf lock - 移动框体，然后锁定",
  "/fhf unlock、/fhf lock - 移動框架，然後鎖定")
 add("helpHold",
- "/fhf hold - no hints until the end of the next fight (handy in a macro)",
- "/fhf hold - keine Hinweise bis zum Ende des nächsten Kampfes (praktisch als Makro)",
- "/fhf hold — без подсказок до конца следующего боя (удобно в макросе)",
- "/fhf hold - sin avisos hasta el final del próximo combate (útil en una macro)",
- "/fhf hold - aucun signal jusqu'à la fin du prochain combat (pratique en macro)",
- "/fhf hold - sem avisos até o fim do próximo combate (útil em uma macro)",
- "/fhf hold - 다음 전투가 끝날 때까지 알림 없음 (매크로로 쓰면 편함)",
- "/fhf hold - 下一场战斗结束前不提示（适合做成宏）",
- "/fhf hold - 下一場戰鬥結束前不提示（適合做成巨集）")
+ "/fhf hold - no hints until the end of the next fight; again: hints back at once (handy in a macro)",
+ "/fhf hold - keine Hinweise bis zum Ende des nächsten Kampfes; noch einmal: sofort zurück (praktisch als Makro)",
+ "/fhf hold — без подсказок до конца следующего боя; ещё раз — подсказки сразу вернутся (удобно в макросе)",
+ "/fhf hold - sin avisos hasta el final del próximo combate; otra vez: vuelven al momento (útil en una macro)",
+ "/fhf hold - aucun signal jusqu'à la fin du prochain combat ; encore une fois : retour immédiat (pratique en macro)",
+ "/fhf hold - sem avisos até o fim do próximo combate; de novo: voltam na hora (útil em uma macro)",
+ "/fhf hold - 다음 전투가 끝날 때까지 알림 없음, 한 번 더 입력하면 바로 다시 켜짐 (매크로로 쓰면 편함)",
+ "/fhf hold - 下一场战斗结束前不提示；再输入一次立即恢复（适合做成宏）",
+ "/fhf hold - 下一場戰鬥結束前不提示；再輸入一次立即恢復（適合做成巨集）")
 add("helpReset",
- "/fhf reset - frame back to its default place",
- "/fhf reset - Rahmen zurück an den Standardplatz",
- "/fhf reset — вернуть рамку на место по умолчанию",
- "/fhf reset - devolver el marco a su sitio por defecto",
- "/fhf reset - remettre le cadre à sa place par défaut",
- "/fhf reset - devolver o quadro ao lugar padrão",
- "/fhf reset - 프레임을 기본 위치로",
- "/fhf reset - 框体回到默认位置",
- "/fhf reset - 框架回到預設位置")
+ "/fhf reset - frame back to its default place; /fhf reset size - default sizes; /fhf scale 50-200 - size of the whole frame",
+ "/fhf reset - Rahmen an den Standardplatz; /fhf reset size - Standardgrößen; /fhf scale 50-200 - Größe des ganzen Rahmens",
+ "/fhf reset — рамку на место по умолчанию; /fhf reset size — размеры по умолчанию; /fhf scale 50-200 — размер всей рамки",
+ "/fhf reset - marco a su sitio por defecto; /fhf reset size - tamaños por defecto; /fhf scale 50-200 - tamaño de todo el marco",
+ "/fhf reset - cadre à sa place par défaut ; /fhf reset size - tailles par défaut ; /fhf scale 50-200 - taille de tout le cadre",
+ "/fhf reset - quadro ao lugar padrão; /fhf reset size - tamanhos padrão; /fhf scale 50-200 - tamanho do quadro inteiro",
+ "/fhf reset - 프레임을 기본 위치로, /fhf reset size - 기본 크기로, /fhf scale 50-200 - 프레임 전체 크기",
+ "/fhf reset - 框体回到默认位置；/fhf reset size - 默认大小；/fhf scale 50-200 - 整个框体的大小",
+ "/fhf reset - 框架回到預設位置；/fhf reset size - 預設大小；/fhf scale 50-200 - 整個框架的大小")
 add("helpProfile",
  "/fhf profile own | shared - own profile for this character or the shared one",
  "/fhf profile own | shared - eigenes Profil für diesen Charakter oder das gemeinsame",
@@ -118,7 +127,16 @@ add("profNone",
 add("profReset", "Profile back to the defaults.", "Profil auf die Standardwerte zurückgesetzt.", "Профиль сброшен к значениям по умолчанию.", "Perfil restablecido a los valores por defecto.", "Profil remis aux valeurs par défaut.", "Perfil voltou ao padrão.", "프로필이 기본값으로 돌아갔습니다.", "配置已恢复默认。", "設定檔已恢復預設。")
 add("holdLabel", "HOLD", "PAUSE", "ПАУЗА", "PAUSA", "PAUSE", "PAUSA", "보류", "暂停", "暫停")
 add("aggroLabel", "AGGRO", "AGGRO", "АГРО", "AGGRO", "AGGRO", "AGGRO", "어그로", "仇恨", "仇恨")
-add("lostLabel", "LOOSE", "FREI", "СОРВАЛСЯ", "SUELTO", "LIBRE", "SOLTO", "놓침", "脱离", "脫離")
+add("lostLabel",
+ "LOST",
+ "WEG",
+ "УШЁЛ",
+ "PERDIDO",
+ "PERDU",
+ "PERDIDO",
+ "놓침",
+ "丢失",
+ "丟失")
 add("dragTip",
  "Drag to move the frame. Lock it with the button above or in the settings.",
  "Ziehen verschiebt den Rahmen. Sperren mit der Schaltfläche darüber oder in den Einstellungen.",
@@ -142,6 +160,36 @@ add("tipDragWindow",
 add("cmpLeft", "Left-click", "Linksklick", "Левый клик", "Clic izquierdo", "Clic gauche", "Clique esquerdo", "왼쪽 클릭", "左键", "左鍵")
 add("cmpRight", "Right-click", "Rechtsklick", "Правый клик", "Clic derecho", "Clic droit", "Clique direito", "오른쪽 클릭", "右键", "右鍵")
 add("cmpSettings", "Settings", "Einstellungen", "Настройки", "Opciones", "Options", "Opções", "설정", "设置", "設定")
+add("roleAutoNone",
+ "Automatic (no role: %s)",
+ "Automatisch (keine Rolle: %s)",
+ "Авто (нет роли: %s)",
+ "Automático (sin rol: %s)",
+ "Automatique (sans rôle : %s)",
+ "Automático (sem função: %s)",
+ "자동 (역할 없음: %s)",
+ "自动（无职责：%s）",
+ "自動（無職責：%s）")
+add("roleNoneHint",
+ "You have no role in this group: the damage dealer lines are used. Pick your role in the group, or in /fhf.",
+ "Du hast keine Rolle in dieser Gruppe: es gelten die Linien für Schadensverursacher. Wähle deine Rolle in der Gruppe oder in /fhf.",
+ "У тебя нет роли в этой группе: работают линии бойца. Выбери роль в группе или в /fhf.",
+ "No tienes rol en este grupo: se usan las líneas de daño. Elige tu rol en el grupo o en /fhf.",
+ "Tu n'as pas de rôle dans ce groupe : les lignes des dégâts sont utilisées. Choisis ton rôle dans le groupe ou dans /fhf.",
+ "Você não tem função neste grupo: valem as linhas de dano. Escolha sua função no grupo ou em /fhf.",
+ "이 파티에서 역할이 없습니다: 공격 담당 기준선을 씁니다. 파티에서 역할을 고르거나 /fhf 에서 고르세요.",
+ "你在这个队伍中没有职责：使用伤害输出的线。请在队伍中或 /fhf 里选择职责。",
+ "你在這個隊伍中沒有職責：使用傷害輸出的線。請在隊伍中或 /fhf 裡選擇職責。")
+add("cmpLock",
+ "Lock the frame",
+ "Rahmen sperren",
+ "Закрепить рамку",
+ "Fijar el marco",
+ "Verrouiller le cadre",
+ "Travar o quadro",
+ "프레임 잠금",
+ "锁定框体",
+ "鎖定框架")
 add("cmpMove", "Move the frame", "Rahmen verschieben", "Передвинуть рамку", "Mover el marco", "Déplacer le cadre", "Mover o quadro", "프레임 이동", "移动框体", "移動框架")
 add("optUnlock", "Unlock frame (test mode)", "Rahmen entsperren (Testmodus)", "Разблокировать рамку (режим теста)", "Desbloquear marco (modo prueba)", "Déverrouiller le cadre (mode test)", "Destravar quadro (modo teste)", "프레임 잠금 해제 (테스트 모드)", "解锁框体（测试模式）", "解鎖框架（測試模式）")
 add("tipUnlock",
@@ -195,7 +243,16 @@ add("tipShowIn",
  "在何处显示框体。关闭：在该处隐藏。",
  "在何處顯示框架。關閉：在該處隱藏。")
 add("optLanguage", "Language", "Sprache", "Язык", "Idioma", "Langue", "Idioma", "언어", "语言", "語言")
-add("tipLanguage", "Language of the addon's texts. Changes after /reload.", "Sprache der Texte des Addons. Wechselt nach /reload.", "Язык текстов аддона. Сменится после /reload.", "Idioma de los textos del addon. Cambia después de /reload.", "Langue des textes de l'addon. Change après /reload.", "Idioma dos textos do addon. Muda depois de /reload.", "애드온 텍스트의 언어. /reload 후에 바뀝니다.", "插件文字的语言。/reload 后生效。", "插件文字的語言。/reload 後生效。")
+add("tipLanguage",
+ "Language of the addon's texts. Changes at once.",
+ "Sprache der Texte des Addons. Wechselt sofort.",
+ "Язык текстов аддона. Меняется сразу.",
+ "Idioma de los textos del addon. Cambia al momento.",
+ "Langue des textes de l'addon. Change tout de suite.",
+ "Idioma dos textos do addon. Muda na hora.",
+ "애드온 텍스트의 언어. 바로 바뀝니다.",
+ "插件文字的语言。立即生效。",
+ "插件文字的語言。立即生效。")
 add("langAuto", "Game language", "Spielsprache", "Язык игры", "Idioma del juego", "Langue du jeu", "Idioma do jogo", "게임 언어", "游戏语言", "遊戲語言")
 add("optRole", "Role", "Rolle", "Роль", "Rol", "Rôle", "Função", "역할", "职责", "職責")
 add("tipRole",
@@ -236,15 +293,15 @@ add("tipThrNoAggro",
  "沒有怪打你時的線：更低，因為此刻沒人在打你。")
 add("optThrTank", "Line, tank", "Linie, Tank", "Линия, танк", "Línea, tanque", "Ligne, tank", "Linha, tanque", "기준선, 방어 담당", "线：坦克", "線：坦克")
 add("tipThrTank",
- "The line for tanks: healers keep a tank low on purpose, so it is lower and the same with or without aggro.",
- "Die Linie für Tanks: Heiler halten einen Tank absichtlich niedrig, daher ist sie tiefer und mit oder ohne Aggro gleich.",
- "Линия для танков: хилеры нарочно держат танка низко, поэтому она ниже и одна и та же с агро и без.",
- "La línea para tanques: los sanadores mantienen bajo al tanque a propósito, así que es más baja e igual con o sin amenaza.",
- "La ligne des tanks : les soigneurs gardent un tank bas exprès, elle est donc plus basse et la même avec ou sans menace.",
- "A linha para tanques: curadores deixam o tanque baixo de propósito, então ela é mais baixa e igual com ou sem aggro.",
- "방어 담당용 기준선: 치유 담당은 일부러 방어 담당의 생명력을 낮게 유지하므로 더 낮고, 어그로와 상관없이 같습니다.",
- "坦克用的线：治疗会故意让坦克血量偏低，所以这条线更低，有没有仇恨都一样。",
- "坦克用的線：治療會故意讓坦克血量偏低，所以這條線更低，有沒有仇恨都一樣。")
+ "The line for tanks: lower, and the same with or without aggro (a tank is hit all the time).",
+ "Die Linie für Tanks: tiefer und mit oder ohne Aggro gleich (ein Tank wird ständig getroffen).",
+ "Линия для танков: ниже, и одна и та же с агро и без (танка бьют всё время).",
+ "La línea para tanques: más baja e igual con o sin amenaza (a un tanque le pegan todo el rato).",
+ "La ligne des tanks : plus basse, et la même avec ou sans menace (un tank est frappé tout le temps).",
+ "A linha para tanques: mais baixa e igual com ou sem aggro (o tanque apanha o tempo todo).",
+ "방어 담당용 기준선: 더 낮고, 어그로와 상관없이 같습니다 (방어 담당은 계속 맞으니까요).",
+ "坦克用的线：更低，有没有仇恨都一样（坦克一直在挨打）。",
+ "坦克用的線：更低，有沒有仇恨都一樣（坦克一直在挨打）。")
 add("optCalm", "Show ready icons dimmed", "Bereite Symbole gedimmt zeigen", "Показывать готовые иконки приглушённо", "Mostrar iconos listos atenuados", "Afficher les icônes prêtes atténuées", "Mostrar ícones prontos esmaecidos", "준비된 아이콘을 흐리게 표시", "淡显已就绪的图标", "淡顯已就緒的圖示")
 add("tipCalm",
  "Without danger, ready icons show dimmed, so you see what you have. Off: only the grey row and the lit icons.",
@@ -351,16 +408,25 @@ add("tipOpen",
  "打开 Full Health Forever 设置窗口（也可 /fhf config）。",
  "開啟 Full Health Forever 設定視窗（也可 /fhf config）。")
 add("firstRun",
- "Full Health Forever: your healthstone, potion, bandage or defensive lights up only in real danger. Move the frame: /fhf unlock. Settings: /fhf config",
- "Full Health Forever: Gesundheitsstein, Trank, Verband oder Verteidigung leuchten nur bei echter Gefahr. Rahmen verschieben: /fhf unlock. Einstellungen: /fhf config",
- "Full Health Forever: камень здоровья, зелье, бинт или защитная способность загораются только при настоящей опасности. Подвинуть рамку: /fhf unlock. Настройки: /fhf config",
- "Full Health Forever: tu piedra de salud, poción, venda o defensa solo se ilumina ante un peligro real. Mover el marco: /fhf unlock. Ajustes: /fhf config",
- "Full Health Forever : ta pierre de soins, ta potion, ton bandage ou ta défense ne s'allume qu'en cas de vrai danger. Déplacer le cadre : /fhf unlock. Réglages : /fhf config",
- "Full Health Forever: sua pedra de vida, poção, bandagem ou defesa só acende em perigo real. Mover o quadro: /fhf unlock. Configurações: /fhf config",
- "Full Health Forever: 생명석, 물약, 붕대, 방어 기술은 정말 위험할 때만 켜집니다. 프레임 이동: /fhf unlock. 설정: /fhf config",
- "Full Health Forever：治疗石、药水、绷带或防御技能只在真正危险时亮起。移动框体：/fhf unlock。设置：/fhf config",
- "Full Health Forever：治療石、藥水、繃帶或防禦技能只在真正危險時亮起。移動框架：/fhf unlock。設定：/fhf config")
-add("loaded", "v%s loaded. /fhf config opens the settings.", "v%s geladen. /fhf config öffnet die Einstellungen.", "v%s загружен. /fhf config — настройки.", "v%s cargado. /fhf config abre los ajustes.", "v%s chargé. /fhf config ouvre les réglages.", "v%s carregado. /fhf config abre as configurações.", "v%s 로드됨. /fhf config 로 설정을 엽니다.", "v%s 已加载。输入 /fhf config 打开设置。", "v%s 已載入。輸入 /fhf config 開啟設定。")
+ "Full Health Forever: your healthstone, potion, bandage or defensive lights up only in real danger. Move the frame: /fhf unlock. Settings: /fhf",
+ "Full Health Forever: Gesundheitsstein, Trank, Verband oder Verteidigung leuchten nur bei echter Gefahr. Rahmen verschieben: /fhf unlock. Einstellungen: /fhf",
+ "Full Health Forever: камень здоровья, зелье, бинт или защитная способность загораются только при настоящей опасности. Подвинуть рамку: /fhf unlock. Настройки: /fhf",
+ "Full Health Forever: tu piedra de salud, poción, venda o defensa solo se ilumina ante un peligro real. Mover el marco: /fhf unlock. Ajustes: /fhf",
+ "Full Health Forever : ta pierre de soins, ta potion, ton bandage ou ta défense ne s'allume qu'en cas de vrai danger. Déplacer le cadre : /fhf unlock. Réglages : /fhf",
+ "Full Health Forever: sua pedra de vida, poção, atadura ou defesa só acende em perigo real. Mover o quadro: /fhf unlock. Configurações: /fhf",
+ "Full Health Forever: 생명석, 물약, 붕대, 방어 기술은 정말 위험할 때만 켜집니다. 프레임 이동: /fhf unlock. 설정: /fhf",
+ "Full Health Forever：治疗石、药水、绷带或防御技能只在真正危险时亮起。移动框体：/fhf unlock。设置：/fhf",
+ "Full Health Forever：治療石、藥水、繃帶或防禦技能只在真正危險時亮起。移動框架：/fhf unlock。設定：/fhf")
+add("loaded",
+ "v%s loaded. /fhf opens the settings.",
+ "v%s geladen. /fhf öffnet die Einstellungen.",
+ "v%s загружен. /fhf — настройки.",
+ "v%s cargado. /fhf abre los ajustes.",
+ "v%s chargé. /fhf ouvre les réglages.",
+ "v%s carregado. /fhf abre as configurações.",
+ "v%s 로드됨. /fhf 로 설정을 엽니다.",
+ "v%s 已加载。输入 /fhf 打开设置。",
+ "v%s 已載入。輸入 /fhf 開啟設定。")
 add("helpSelftest",
  "/fhf selftest - tries every setting for a moment and lists errors (for bug reports)",
  "/fhf selftest - probiert jede Einstellung kurz aus und listet Fehler (für Fehlerberichte)",

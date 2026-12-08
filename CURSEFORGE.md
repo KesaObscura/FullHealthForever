@@ -1,4 +1,4 @@
-**Don't die in World of Warcraft: Forever (WoW Forever, Classic+).** Your healthstone, healing potion, bandage or defensive spell lights up **only in real danger**: when your health is low **and the heals in flight will not fix it**. From the maker of [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever).
+**Don't die in World of Warcraft: Forever (WoW Forever, Classic+).** Your healthstone, healing potion, bandage or defensive spell lights up **only in real danger**: when your health is low **and the heals being cast on you will not fix it**. From the maker of [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever).
 
 ![Full Mana Forever and Full Health Forever](https://raw.githubusercontent.com/KesaObscura/FullHealthForever/main/docs/images/full-forever-family.png)
 
@@ -19,9 +19,9 @@
 
 ## Commands
 
-- `/fhf` help, `/fhf config` settings (also in Esc > Options > AddOns)
+- `/fhf` settings (also in Esc > Options > AddOns), `/fhf help` the commands
 - `/fhf unlock` / `/fhf lock` move the frame (also: right-click in the addon menu at the minimap; a fight locks it)
-- `/fhf hold` no lit icons until the end of the next fight
+- `/fhf hold` no lit icons until the end of the next fight (again: back at once)
 - `/fhf reset` frame back to its place, `/fhf reset size` sizes back, `/fhf scale 50-200` size of the whole frame
 - `/fhf profile own | shared`, `/fhf news` what's new
 - `/fhf status` and `/fhf selftest` (tries every setting and lists errors): for bug reports

@@ -349,7 +349,8 @@ function H.Layout(db, entries, slots)
   H.textBox:ClearAllPoints()
   H.text:ClearAllPoints()
   H.label:ClearAllPoints()
-  local iconsH = n > 0 and size or 0
+  -- the row keeps its height when no icon is there: the bar never jumps when icons come or go
+  local iconsH = size
   if above then
     bar:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
     H.row:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -6)
@@ -420,10 +421,11 @@ function H.Update(db, st)
   else
     H.shadow:Hide()
   end
+  -- no answer: nothing on the way (an old value never stays on the bar)
   local inc = E.Call(UnitGetIncomingHeals, p)
-  if type(inc) ~= "nil" then pcall(H.incoming.SetValue, H.incoming, inc) end
+  if type(inc) == "nil" or not pcall(H.incoming.SetValue, H.incoming, inc) then H.incoming:SetValue(0) end
   local abs = E.Call(UnitGetTotalAbsorbs, p)
-  if type(abs) ~= "nil" then pcall(H.absorb.SetValue, H.absorb, abs) end
+  if type(abs) == "nil" or not pcall(H.absorb.SetValue, H.absorb, abs) then H.absorb:SetValue(0) end
   local s100 = CurveConstants and CurveConstants.ScaleTo100
   if db.healthText == "percent" and s100 then
     Fmt(H.text, "%.0f%%", E.Call(UnitHealthPercent, p, false, s100))

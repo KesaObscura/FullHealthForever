@@ -14,8 +14,8 @@ P.SHARED = SHARED
 
 -- keys of the saved variables that are not part of a profile
 P.ACCOUNT = {
-  dbVersion = true, seenVersion = true, language = true, debug = true,
-  profiles = true, chars = true, optPoint = true,
+  dbVersion = true, seenVersion = true, seenBuild = true, newsPending = true, language = true,
+  debug = true, profiles = true, chars = true, optPoint = true,
 }
 
 local root  -- FullHealthForeverDB

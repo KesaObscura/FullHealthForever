@@ -1,5 +1,27 @@
 # Changelog
 
+**Full Health Forever 0.1.5**
+
+Fixes and the same commands as Full Mana Forever:
+- **A potion or healthstone above your level is no longer shown**: the strongest one you can use
+  lights up instead.
+- **A defensive still on cooldown after a /reload or login** no longer shows as ready.
+- **No role in a group**: the settings say "Automatic (no role: Damage)" and one chat line tells
+  you once; tanks and healers, pick your role in the group or in the settings.
+- **The bar keeps its place** when every icon goes away and comes back (also the default place
+  now grows to the right and down from the first icon).
+- **A /reload during a fight** shows the frame at once, also with *Show only in combat*.
+- **A fight that starts while you drag the frame** locks it where it is.
+- **A profile picked during a fight** never unlocks the frame; a profile picked during
+  `/fhf selftest` ends the test first and both profiles keep their settings.
+- Heals and shields never stay on the bar when the game gives no value.
+- **What's new** is not lost by a quick /reload right after an update.
+- **Commands as Full Mana Forever**: `/fhf` opens the settings (`/fhf help` lists the commands),
+  a second `/fhf hold` brings the hints back at once, chat lines start with "FHF:".
+- The tank's aggro label reads **LOST** (it said LOOSE), the language tooltip says it changes at
+  once, greyed-out settings are easier to read, the minimap menu says "Lock the frame" while the
+  frame is unlocked.
+
 **Full Health Forever 0.1.4**
 
 The look and the tools of the Forever family (as Full Mana Forever):

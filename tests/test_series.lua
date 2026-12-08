@@ -117,7 +117,7 @@ test("new version: one line with the build, the what's-new window a moment later
   FullHealthForeverDB = { seenVersion = "0.1.3" }
   M.fire("ADDON_LOADED", "FullHealthForever")
   M.fire("PLAYER_LOGIN")
-  ok(chatHas("v0.1.4 loaded"), "version line")
+  ok(chatHas("v" .. ns.VERSION .. " loaded"), "version line")
   M.runTimers()
   local nw = ns.NewsWindow()
   ok(nw and nw:IsShown(), "what's new shown")
@@ -126,7 +126,7 @@ test("new version: one line with the build, the what's-new window a moment later
   -- the same version again: nothing
   M.reset()
   ns = M.load()
-  FullHealthForeverDB = { seenVersion = "0.1.4" }
+  FullHealthForeverDB = { seenVersion = ns.VERSION }
   M.fire("ADDON_LOADED", "FullHealthForever")
   M.fire("PLAYER_LOGIN")
   eq(#M.timers, 0, "no window")

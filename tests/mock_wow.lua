@@ -125,6 +125,8 @@ function methods:SetWidth(w) self.w = w end
 function methods:SetHeight(h) self.h = h end
 function methods:SetTexture(t) self.texture = t end
 function methods:SetScale(s) self.scale = s end
+function methods:StartMoving() self.moving = true end
+function methods:StopMovingOrSizing() self.moving = false end
 function methods:SetStatusBarTexture(t) self.statusTex = t end
 function methods:SetFont(file) self.fontFile = file end
 function methods:SetTextColor(r, g, b) self.color = { r, g, b } end
@@ -184,7 +186,7 @@ function M.reset(opts)
   _G.UnitClass = function() return "Class", S.class end
   _G.UnitName = function() return "Testname", "Testsurname" end
   _G.GetRealmName = function() return "Test Realm" end
-  _G.UnitLevel = function() return 30 end
+  _G.UnitLevel = function() return S.level or 30 end
   _G.UnitIsDeadOrGhost = function() return S.dead end
   _G.UIParent = new("Frame")
   _G.CreateFrame = function(kind, name, parent) return new(kind, parent, name) end
@@ -257,6 +259,11 @@ function M.reset(opts)
     GetItemSpell = function(id) local it = S.items[id]; if it and it.spell then return "Use", it.spell end end,
     IsUsableItem = function(id) local it = S.items[id]; return not (it and it.unusable) end,
     GetItemIconByID = function(id) return "icon" .. id end,
+    -- name, ..., the level the item needs (5th value after the name); unknown items: nothing
+    GetItemInfo = function(id)
+      local it = S.items[id]
+      if it then return "Item" .. id, "link", 1, 1, it.minLevel or 0 end
+    end,
   }
   _G.C_Container = { GetItemCooldown = function(id)
     local it = S.items[id]

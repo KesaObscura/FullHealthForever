@@ -5,7 +5,7 @@ local L = ns.L
 local E = ns.Engine
 local H = ns.HUD
 
-ns.VERSION = "0.1.4"
+ns.VERSION = "0.1.5"
 -- the commit a zip was built from: git fills it in when it packs the zip (export-subst)
 local build = "$Format:%h$"
 ns.BUILD = build:find("^%$") == nil and build ~= "" and build or nil
@@ -44,10 +44,15 @@ local acct, db
 ns.state = { hold = false, holdArmed = false, bandagedUntil = nil, inCombat = false }
 local st = ns.state
 
+-- chat lines start with the short name in the addon's colour (as the series: "FMF: ")
+local PREFIX = "|cffe0333dFHF|r: "
 function ns.Print(fmt, ...)
-  local ok, text = pcall(string.format, fmt, ...)
-  if not ok then text = tostring(fmt) end
-  print("|cffe8484cFull Health Forever|r " .. text)
+  local text = fmt
+  if select("#", ...) > 0 then
+    local ok, t = pcall(string.format, fmt, ...)
+    text = ok and t or tostring(fmt)
+  end
+  print(PREFIX .. tostring(text))
 end
 
 local function DeepCopy(t)
@@ -88,9 +93,13 @@ local function Migrate(t)
 end
 
 function ns.ApplyProfile()
+  -- a running self-test puts its settings back into the profile it started in first
+  if ns.SelfTest then ns.SelfTest("stop") end
   db = ns.Profiles.ActiveTable()
   Migrate(db)
   CopyDefaults(db, ns.DEFAULTS)
+  -- a profile picked during a fight never unlocks the frame (unlocked shows every icon lit)
+  if not db.locked and InCombatLockdown and InCombatLockdown() then db.locked = true end
   ns.Relayout()
   ns.ApplyPosition()
   H.SetUnlocked(not db.locked)
@@ -110,6 +119,34 @@ local function Usable(id)
   return usable ~= false
 end
 
+-- the level an item needs (0 = none); nil while the game has not loaded the item yet
+local reqLevel, reqAsked = {}, {}
+function ns.RequiredLevel(id)
+  local v = reqLevel[id]
+  if v ~= nil then return v end
+  local info = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+  if not info then reqLevel[id] = 0 return 0 end
+  local ok, name, _, _, _, minLevel = pcall(info, id)
+  if ok and name and type(minLevel) == "number" and not E.IsSecret(minLevel) then
+    reqLevel[id] = minLevel
+    return minLevel
+  end
+  if not reqAsked[id] and C_Item and C_Item.RequestLoadItemDataByID then
+    reqAsked[id] = true
+    pcall(C_Item.RequestLoadItemDataByID, id)
+  end
+end
+function ns.ResetLevels() reqLevel, reqAsked = {}, {} end -- for the tests
+
+-- a potion or healthstone above the character's level is skipped (the next one down is shown)
+local function LevelOk(id)
+  local ok, lvl = pcall(UnitLevel, "player")
+  if not ok or type(lvl) ~= "number" or E.IsSecret(lvl) or lvl <= 0 then return true end
+  local need = ns.RequiredLevel(id)
+  return not (need and need > lvl)
+end
+local function BandageOk(id) return LevelOk(id) and Usable(id) end
+
 -- order by role (healer: potion last; tank: own defensives first); bandage always last
 local ORDER = {
   tank = { "defensive", "stone", "potion", "bandage" },
@@ -124,7 +161,7 @@ function ns.Entries(role)
     if db.groups[g] then
       if g == "stone" or g == "potion" or g == "bandage" then
         local list = (g == "stone" and ns.STONES) or (g == "potion" and ns.POTIONS) or ns.BANDAGES
-        local id = E.Strongest(list, g == "bandage" and Usable or nil)
+        local id = E.Strongest(list, g == "bandage" and BandageOk or LevelOk)
         if id then
           out[#out + 1] = { kind = "item", id = id, group = g }
         elseif not db.locked then
@@ -165,11 +202,26 @@ function ns.Relayout()
   if not db then return end
   local ok = pcall(function()
     st.role = E.Role(db.role)
+    st.roleNone = db.role == "auto" and E.NoGroupRole() or false
+    if st.roleNone and not st.roleHintShown then
+      st.roleHintShown = true -- once per session
+      ns.Print(L.roleNoneHint)
+    end
     st.entries = ns.Entries(st.role)
     H.Layout(db, st.entries, ns.IconSlots())
+    -- out of combat the game's cooldowns are readable: own timers follow them (also right after
+    -- a login or /reload, when no own cast was seen yet)
+    if not st.inCombat then ns.SyncSpells() end
   end)
   if not ok then H.Dark() end
   ns.UpdateVisibility()
+end
+
+function ns.SyncSpells()
+  local now = GetTime()
+  for _, e in ipairs(st.entries or {}) do
+    if e.kind == "spell" then E.SyncSpell(e.name, e.id, now) end
+  end
 end
 
 -- position ---------------------------------------------------------------------------------
@@ -183,6 +235,13 @@ function ns.ApplyPosition()
     f:SetPoint(p[1], UIParent, p[3] or p[1], p[4], p[5])
   else
     f:SetPoint("CENTER", UIParent, "CENTER", 0, -180)
+    -- then held by its top left corner (as a dropped frame): a longer bar or bigger icons grow
+    -- to the right and down, the first icon stays
+    local l, t = f:GetLeft(), f:GetTop()
+    if l and t then
+      f:ClearAllPoints()
+      f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", l, t)
+    end
   end
 end
 
@@ -276,17 +335,19 @@ end
 ns.SafeTick = SafeTick
 
 -- hold: no bright icons until the end of the next fight (a fight already running counts)
-function ns.Hold()
-  st.hold = true
-  st.holdArmed = st.inCombat
-  ns.Print(L.holdOn)
-end
-
+-- a second /fhf hold brings the hints back at once (as the series)
 local function EndHold()
   if st.hold then
     st.hold, st.holdArmed = false, false
     ns.Print(L.holdOff)
   end
+end
+
+function ns.Hold()
+  if st.hold then return EndHold() end
+  st.hold = true
+  st.holdArmed = st.inCombat
+  ns.Print(L.holdOn)
 end
 
 -- self-test (/fhf selftest): every setting in turn, each for a moment, its errors collected;
@@ -471,12 +532,12 @@ local function OnEvent(_, event, a1, a2, a3)
   end
   if not acct then return end
   if event == "PLAYER_LOGIN" then
+    -- a reload in combat: the fight is known before anything is placed or shown
+    st.inCombat = InCombatLockdown and InCombatLockdown() or false
     ns.Profiles.Init(acct)
     H.Build()
     ns.ApplyProfile()
     if ns.InitOptions then pcall(ns.InitOptions) end
-    st.inCombat = InCombatLockdown and InCombatLockdown() or false
-    if st.inCombat and not db.locked then ns.SetLocked(true) end -- a reload in combat
     ns.SelfTestRecover()
     -- a short tip on the very first login, afterwards one line only when the version or the
     -- test build changes; a new version may bring a short "what's new" window
@@ -484,10 +545,18 @@ local function OnEvent(_, event, a1, a2, a3)
       ns.Print(L.firstRun)
     elseif acct.seenVersion ~= ns.VERSION or (ns.BUILD and acct.seenBuild ~= ns.BUILD) then
       ns.Print(L.loaded, ns.VersionText())
-      if acct.seenVersion ~= ns.VERSION and ns.ShowNews and C_Timer and C_Timer.After then
-        -- a few seconds later: the game closes open windows when the loading screen ends
-        C_Timer.After(5, function() pcall(ns.ShowNews, ns.VERSION) end)
+      -- a new version: the newest news the player has not seen yet (none: nothing)
+      if acct.seenVersion ~= ns.VERSION and ns.NewsAfterUpdate then
+        acct.newsPending = ns.NewsAfterUpdate(acct.seenVersion, ns.VERSION) or acct.newsPending
       end
+    end
+    -- news wait until they were shown: a quick /reload or a long loading screen does not lose
+    -- them (a few seconds later: the game closes open windows when the loading screen ends)
+    if acct.newsPending and ns.ShowNews and C_Timer and C_Timer.After then
+      C_Timer.After(5, function()
+        local okN, shown = pcall(ns.ShowNews, acct.newsPending)
+        if okN and not shown then acct.newsPending = nil end
+      end)
     end
     acct.seenVersion, acct.seenBuild = ns.VERSION, ns.BUILD
   elseif not db then
@@ -495,6 +564,8 @@ local function OnEvent(_, event, a1, a2, a3)
   elseif event == "PLAYER_REGEN_DISABLED" then
     st.inCombat = true
     if not db.locked then
+      H.frame:StopMovingOrSizing() -- dragged right now: it stays where it is
+      ns.SavePosition()
       ns.SetLocked(true)
       ns.Print(L.autoLocked)
     end
@@ -504,11 +575,8 @@ local function OnEvent(_, event, a1, a2, a3)
     st.inCombat = false
     if st.hold and st.holdArmed then EndHold() end
     ns.UpdateVisibility()
-    ns.Relayout() -- items used up, spell book changes waited for the end of the fight
-    -- out of combat the game's cooldowns are readable again: own timers follow them
-    for _, e in ipairs(st.entries or {}) do
-      if e.kind == "spell" then E.SyncSpell(e.name, e.id, GetTime()) end
-    end
+    ns.Relayout() -- items used up, spell book changes waited for the end of the fight; own
+    -- timers follow the game's cooldowns again
   elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
     if a1 ~= "player" or E.IsSecret(a3) or type(a3) ~= "number" then return end
     E.OnOwnCast(a3, GetTime())
@@ -572,9 +640,9 @@ end
 SLASH_FULLHEALTHFOREVER1 = "/fhf"
 SlashCmdList.FULLHEALTHFOREVER = function(msg)
   local cmd, rest = (msg or ""):lower():match("^%s*(%S*)%s*(.-)%s*$")
-  if cmd == "" or cmd == "help" then return Help() end
+  if cmd == "help" then return Help() end
   if not db then return end
-  if cmd == "config" or cmd == "options" then
+  if cmd == "" or cmd == "config" or cmd == "options" then
     if ns.ToggleOptions then ns.ToggleOptions() end
   elseif cmd == "lock" then
     ns.SetLocked(true)
@@ -639,7 +707,7 @@ function FullHealthForever_OnCompartmentEnter(_, frame)
   GameTooltip:SetOwner(frame or UIParent, "ANCHOR_LEFT")
   GameTooltip:AddDoubleLine(L.addonName, "v" .. ns.VERSION, a[1], a[2], a[3], 1, 0.82, 0)
   GameTooltip:AddDoubleLine(L.cmpLeft, L.cmpSettings, 1, 0.82, 0, 1, 1, 1)
-  GameTooltip:AddDoubleLine(L.cmpRight, L.cmpMove, 1, 0.82, 0, 1, 1, 1)
+  GameTooltip:AddDoubleLine(L.cmpRight, (db and not db.locked) and L.cmpLock or L.cmpMove, 1, 0.82, 0, 1, 1, 1)
   GameTooltip:Show()
 end
 
