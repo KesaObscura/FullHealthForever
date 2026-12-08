@@ -14,6 +14,8 @@ Fixes and the same commands as Full Mana Forever:
 - **A fight that starts while you drag the frame** locks it where it is.
 - **A profile picked during a fight** never unlocks the frame; a profile picked during
   `/fhf selftest` ends the test first and both profiles keep their settings.
+- `/fhf selftest` works as in Full Mana Forever: it lists only this addon's errors, not those of
+  other addons.
 - Heals and shields never stay on the bar when the game gives no value.
 - **What's new** is not lost by a quick /reload right after an update.
 - **Commands as Full Mana Forever**: `/fhf` opens the settings (`/fhf help` lists the commands),

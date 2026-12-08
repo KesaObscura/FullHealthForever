@@ -46,7 +46,7 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
 | `/fhf reset size` | Sizes back to the defaults |
 | `/fhf scale 50-200` | Size of the whole frame in percent |
 | `/fhf news` | What's new in this version |
-| `/fhf selftest` | Tries every setting for a moment and lists errors (for bug reports; `stop` ends it) |
+| `/fhf selftest` | Tries every setting for a moment and lists any error of this addon (about 15 s; your settings come back at the end; `stop` ends it), for bug reports |
 | `/fhf profile own` / `shared` | Own profile for this character, or the shared one |
 | `/fhf status` | What the addon found (for bug reports) |
 

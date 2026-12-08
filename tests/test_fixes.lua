@@ -174,3 +174,20 @@ test("commands as the series: /fhf opens the settings, a second /fhf hold ends t
   eq(ns.state.hold, false, "back at once")
   ok(chatHas("Hints are back."))
 end)
+
+test("/fhf selftest as Full Mana Forever: only this addon's errors, another addon's handler stays", function()
+  local ns = setup()
+  SlashCmdList.FULLHEALTHFOREVER("selftest")
+  local h = geterrorhandler()
+  pcall(h, "Interface/AddOns/OtherAddon/x.lua:1: boom")
+  pcall(h, "Interface/AddOns/FullHealthForever/HUD.lua:1: ours")
+  local other = function() end
+  seterrorhandler(other) -- another addon takes over during the run
+  M.runTimers()
+  ok(chatHas("1 error(s)"), "one error: ours")
+  ok(chatHas("HUD.lua:1: ours"))
+  ok(not chatHas("OtherAddon"), "the other addon's error is not listed")
+  eq(geterrorhandler(), other, "the other addon's handler stays")
+  -- about 20 s, as Full Mana Forever's
+  ok(chatHas("self-test: "), "start line")
+end)

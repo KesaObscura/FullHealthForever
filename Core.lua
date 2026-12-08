@@ -419,7 +419,12 @@ local function Finish(stopped)
   local t = selfTest
   selfTest = nil
   ns.selfTestNote = nil
-  if t.oldHandler then pcall(seterrorhandler, t.oldHandler) end
+  -- the old handler comes back only while ours is still in place: a handler another addon set
+  -- during the run stays
+  if t.oldHandler then
+    local okC, cur = pcall(geterrorhandler)
+    if okC and cur == t.ourHandler then pcall(seterrorhandler, t.oldHandler) end
+  end
   Restore(t.backup)
   ns.Print("self-test %s: %d of %d settings in %.0f s (%s), your settings are back. %s",
     stopped and "stopped" or "done", t.i, #t.steps, GetTime() - t.start, t.fight and "in combat" or "out of combat",
@@ -489,10 +494,12 @@ function ns.SelfTest(arg)
   local okH, old = pcall(geterrorhandler)
   if okH and old and seterrorhandler then
     t.oldHandler = old
-    pcall(seterrorhandler, function(e)
-      if selfTest then selfTest.Note(e) end
+    t.ourHandler = function(e)
+      -- only this addon's errors: other addons' errors (a raid is full of them) are not ours
+      if selfTest and type(e) == "string" and e:find("FullHealthForever", 1, true) then selfTest.Note(e) end
       return old(e)
-    end)
+    end
+    pcall(seterrorhandler, t.ourHandler)
   end
   ns.Print("self-test: %d settings, about %.0f s. Your settings come back at the end. /fhf selftest stop ends it.",
     #steps, #steps * SELFTEST_WAIT)

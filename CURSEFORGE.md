@@ -24,7 +24,7 @@
 - `/fhf hold` no lit icons until the end of the next fight (again: back at once)
 - `/fhf reset` frame back to its place, `/fhf reset size` sizes back, `/fhf scale 50-200` size of the whole frame
 - `/fhf profile own | shared`, `/fhf news` what's new
-- `/fhf status` and `/fhf selftest` (tries every setting and lists errors): for bug reports
+- `/fhf status` and `/fhf selftest` (tries every setting for a moment and lists any error, about 15 s; your settings come back at the end): for bug reports
 
 ## Tested so far
 
