@@ -1109,8 +1109,7 @@ local function BuildNews(version)
     nwin.lines[#nwin.lines + 1] = line
     y = y - math.max(18, line:GetStringHeight() or 18) - 8
   end
-  y = y - 4
-  -- "Don't show again": the same switch as at the bottom of the settings
+  -- "Do not show again": the same switch as at the bottom of the settings (as the series)
   local again = Check(nwin, L.newsDontShow, function() return ns.DB() and ns.DB().showNews == false end,
     function(v) if ns.DB() then ns.DB().showNews = not v end end, L.tipNewsDontShow)
   again:SetPoint("TOPLEFT", nwin, "TOPLEFT", PAD, y)
