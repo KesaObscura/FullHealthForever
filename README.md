@@ -64,7 +64,7 @@ English, Deutsch, Русский, Español, Français, Português (Brasil), 한�
 
 ## Tests
 
-`lua5.1 tests/run.lua` (headless, with a WoW API mock; health is secret there). GitHub runs them
+`lua5.1 tests/run.lua` (headless, with a WoW API mock). GitHub runs them
 on every pull request.
 
 ## License

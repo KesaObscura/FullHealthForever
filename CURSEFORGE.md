@@ -29,7 +29,7 @@
 
 ## Tested so far
 
-- Priest, level 21: solo, in a group and in a 5-player dungeon (test builds 0.0.2 to 0.0.4).
+- Priest, level 21: solo, in a group and in a 5-player dungeon.
 - Not tested yet: other classes, raids, battlegrounds. Tell us how it works for you.
 
 Found a bug? [GitHub issues](https://github.com/KesaObscura/FullHealthForever/issues) or a comment here.

@@ -7,7 +7,7 @@ local function setup()
   return ns
 end
 
--- every frame that reacts to a click (OnClick, or a drag handle) needs a tooltip (owner rule)
+-- every frame that reacts to a click (OnClick, or a drag handle) needs a tooltip
 test("every clickable control in the settings, the game's panel and the drag handle has a tooltip", function()
   local ns = setup()
   ns.ToggleOptions(true)

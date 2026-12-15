@@ -39,7 +39,7 @@ Fixes and the same commands as Full Mana Forever:
   `/fhf selftest` ends the test first and both profiles keep their settings.
 - `/fhf selftest` works as in Full Mana Forever: it lists only this addon's errors, not those of
   other addons.
-- Heals and shields never stay on the bar when the game gives no value.
+- Heals and shields no longer stay on the bar after they end.
 - **What's new** is not lost by a quick /reload right after an update.
 - **Commands as Full Mana Forever**: `/fhf` opens the settings (`/fhf help` lists the commands),
   a second `/fhf hold` brings the hints back at once, chat lines start with "FHF:".

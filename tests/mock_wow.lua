@@ -236,7 +236,7 @@ function M.reset(opts)
   local calcMethods = {
     SetIncomingHealOverflowPercent = function(c, o) c.overflow = o end,
     SetIncomingHealClampMode = function(c, m) c.mode = m end,
-    -- clamped as seen in game (probe 0.0.3): only with a heal in flight that passes the line
+    -- clamped: only with a heal in flight that passes the line
     GetIncomingHeals = function(c)
       local inc = S.incoming or 0
       return M.secret(inc), M.secret(0), M.secret(inc),
@@ -245,7 +245,7 @@ function M.reset(opts)
   }
   _G.CreateUnitHealPredictionCalculator = function() return setmetatable({}, { __index = calcMethods }) end
 
-  -- threat and roles (readable in combat in game)
+  -- threat and roles (nil out of combat)
   _G.UnitThreatSituation = function(_, mob)
     if not S.combat then return nil end
     if mob then return S.targetThreat end

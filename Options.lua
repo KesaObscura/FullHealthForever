@@ -1,6 +1,5 @@
 -- Full Health Forever - settings window, profiles window, "what's new" window. The series'
--- windows (Full Mana Forever): plain frames, no Blizzard templates (templates change between
--- client versions). Every control that can be clicked has a tooltip, also while greyed out.
+-- windows (Full Mana Forever): plain frames, no Blizzard templates. Every control that can be clicked has a tooltip, also while greyed out.
 
 local _, ns = ...
 local L = ns.L

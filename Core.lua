@@ -574,8 +574,8 @@ local function OnEvent(_, event, a1, a2, a3)
         acct.newsPending = ns.NewsAfterUpdate(acct.seenVersion, ns.VERSION) or acct.newsPending
       end
     end
-    -- news wait until they were shown: a quick /reload or a long loading screen does not lose
-    -- them (a few seconds later: the game closes open windows when the loading screen ends)
+    -- news wait until they were shown (a quick /reload does not lose them); shown a few seconds
+    -- after the login
     if acct.newsPending and ns.ShowNews and C_Timer and C_Timer.After then
       C_Timer.After(5, function()
         local okN, shown = pcall(ns.ShowNews, acct.newsPending)
