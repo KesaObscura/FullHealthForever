@@ -35,17 +35,20 @@ local function fight(S, hp, threat, incoming)
   M.tick(0.2)
 end
 
-test("login: frame built, icons in the dps order, hidden out of combat", function()
+test("login: frame built, icons in the dps order, shown out of combat as in the series", function()
   local ns, S = setup()
   local H = ns.HUD
   ok(H.frame, "frame")
   local groups = {}
   for _, e in ipairs(ns.state.entries) do groups[#groups + 1] = e.group end
   eq(table.concat(groups, " "), "stone potion defensive bandage", "dps order")
-  eq(H.frame:IsShown(), false, "only in combat by default")
+  eq(H.frame:IsShown(), true, "the bar shows out of combat by default")
+  ns.DB().onlyCombat = true
+  ns.UpdateVisibility()
+  eq(H.frame:IsShown(), false, "only in combat: hidden")
   M.combat(true)
   eq(H.frame:IsShown(), true, "shown in combat")
-  ok(chatHas("Full Health Forever 0.1.3"), "welcome once")
+  ok(chatHas("only in real danger"), "first login: a short tip")
 end)
 
 test("danger: below the line with a mob on you lights the potion; above it does not", function()
@@ -56,7 +59,10 @@ test("danger: below the line with a mob on you lights the potion; above it does 
   eq(bright(ns, "stone"), 1, "healthstone too")
   fight(S, 0.40, 3)
   eq(bright(ns, "potion"), 0, "40 % > 35 %: dark")
-  eq(calm(ns, "potion"), 0.6, "ready icon shown dimmed")
+  eq(calm(ns, "potion"), 0, "as the series: no icon without danger")
+  ns.DB().calmIcons = true
+  M.tick(0.2)
+  eq(calm(ns, "potion"), 0.6, "ready icon shown dimmed when asked for")
 end)
 
 test("danger: a heal in flight that lifts you above the line keeps the icons dark", function()
@@ -217,13 +223,20 @@ test("the bar gets secrets only: health, shadow of the past, heals in flight", f
   eq(M.plain(H.health.value), 500)
   eq(M.plain(H.shadow.value), 800, "shadow 2 s ago")
   ok(M.isSecret(H.incoming.value), "incoming secret")
+  eq(H.text:GetText(), "500 / 1000", "numbers as the mana bar")
+  ns.DB().healthText = "percent"
+  M.tick(0.1)
   eq(H.text:GetText(), "50%", "percent text from the game")
+  ns.DB().healthText = "both"
+  M.tick(0.1)
+  eq(H.text:GetText(), "50%   500 / 1000", "both as the mana bar")
 end)
 
 test("commands: help, status without names, profile own and shared", function()
   local ns = setup()
-  SlashCmdList.FULLHEALTHFOREVER("")
+  SlashCmdList.FULLHEALTHFOREVER("help")
   ok(chatHas("/fhf hold"), "help")
+  ok(chatHas("^|cffe0333dFHF|r: "), "short name in front, as the series")
   SlashCmdList.FULLHEALTHFOREVER("status")
   ok(chatHas("role=dps"), "status")
   ok(chatHas("icons: stone:item:5509 potion:item:858"), "icons in status")
@@ -285,14 +298,16 @@ test("unlocked like the series: buttons, placeholders for empty groups, kept by 
   ns.HUD.frame.GetTop = function() return 500 end
   ns.HUD.frame.scripts.OnDragStop(ns.HUD.frame)
   eq(ns.DB().point[1], "TOPLEFT"); eq(ns.DB().point[3], "BOTTOMLEFT"); eq(ns.DB().point[4], 300)
-  M.S.hpPct = 0.1
+  M.S.hpPct = 0.9
   M.tick(0.2)
   local ph = ns.HUD.slots[1]
   eq(ph.entry.kind, "placeholder")
-  eq(M.seen(ph.bright), 0, "a placeholder never lights")
-  eq(M.seen(ns.HUD.slots[2].bright), 0, "out of combat a potion never lights")
+  eq(M.seen(ph.bright), 1, "unlocked out of combat: everything lit, to see how it looks")
+  eq(M.seen(ns.HUD.slots[2].bright), 1, "the potion too, at full health")
   M.combat(true)
   eq(groups(), "potion:item", "a fight locks it: placeholders gone")
+  M.tick(0.2)
+  eq(M.seen(ns.HUD.slots[1].bright), 0, "locked in a fight at 90 %: dark again")
   M.combat(false)
   SlashCmdList.FULLHEALTHFOREVER("unlock")
   ns.HUD.lockBtn.scripts.OnClick(ns.HUD.lockBtn)

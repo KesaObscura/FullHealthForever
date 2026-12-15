@@ -122,8 +122,14 @@ function methods:SetSize(w, h) self.w, self.h = w, h end
 function methods:GetWidth() return self.w or 0 end
 function methods:GetHeight() return self.h or 0 end
 function methods:SetWidth(w) self.w = w end
+function methods:SetHeight(h) self.h = h end
 function methods:SetTexture(t) self.texture = t end
 function methods:SetScale(s) self.scale = s end
+function methods:StartMoving() self.moving = true end
+function methods:StopMovingOrSizing() self.moving = false end
+function methods:SetStatusBarTexture(t) self.statusTex = t end
+function methods:SetFont(file) self.fontFile = file end
+function methods:SetTextColor(r, g, b) self.color = { r, g, b } end
 
 -- what the player sees of a region: shown along the parent chain, alphas multiplied (secret
 -- alphas unwrapped, alpha-from-boolean resolved)
@@ -180,7 +186,7 @@ function M.reset(opts)
   _G.UnitClass = function() return "Class", S.class end
   _G.UnitName = function() return "Testname", "Testsurname" end
   _G.GetRealmName = function() return "Test Realm" end
-  _G.UnitLevel = function() return 30 end
+  _G.UnitLevel = function() return S.level or 30 end
   _G.UnitIsDeadOrGhost = function() return S.dead end
   _G.UIParent = new("Frame")
   _G.CreateFrame = function(kind, name, parent) return new(kind, parent, name) end
@@ -200,6 +206,13 @@ function M.reset(opts)
   _G.Enum = { LuaCurveType = { Step = 1 }, UnitIncomingHealClampMode = { MissingHealth = 0 },
     SpellBookSpellBank = { Player = 0 } }
   _G.CurveConstants = { ScaleTo100 = "S100" }
+  _G.wipe = function(t) for k in pairs(t) do t[k] = nil end return t end
+  -- timers run when a test asks (M.runTimers)
+  M.timers = {}
+  _G.C_Timer = { After = function(sec, fn) M.timers[#M.timers + 1] = { at = S.time + sec, fn = fn } end }
+  local handler = function(e) error(e, 0) end
+  _G.geterrorhandler = function() return handler end
+  _G.seterrorhandler = function(h) handler = h end
   -- the series' look: atlases and the game's window frame only when a test asks for them
   _G.C_Texture, _G.NineSliceUtil = nil, nil
   if opts.skin then
@@ -223,7 +236,7 @@ function M.reset(opts)
   local calcMethods = {
     SetIncomingHealOverflowPercent = function(c, o) c.overflow = o end,
     SetIncomingHealClampMode = function(c, m) c.mode = m end,
-    -- clamped as seen in game (probe 0.0.3): only with a heal in flight that passes the line
+    -- clamped: only with a heal in flight that passes the line
     GetIncomingHeals = function(c)
       local inc = S.incoming or 0
       return M.secret(inc), M.secret(0), M.secret(inc),
@@ -232,7 +245,7 @@ function M.reset(opts)
   }
   _G.CreateUnitHealPredictionCalculator = function() return setmetatable({}, { __index = calcMethods }) end
 
-  -- threat and roles (readable in combat in game)
+  -- threat and roles (nil out of combat)
   _G.UnitThreatSituation = function(_, mob)
     if not S.combat then return nil end
     if mob then return S.targetThreat end
@@ -246,6 +259,11 @@ function M.reset(opts)
     GetItemSpell = function(id) local it = S.items[id]; if it and it.spell then return "Use", it.spell end end,
     IsUsableItem = function(id) local it = S.items[id]; return not (it and it.unusable) end,
     GetItemIconByID = function(id) return "icon" .. id end,
+    -- name, ..., the level the item needs (5th value after the name); unknown items: nothing
+    GetItemInfo = function(id)
+      local it = S.items[id]
+      if it then return "Item" .. id, "link", 1, 1, it.minLevel or 0 end
+    end,
   }
   _G.C_Container = { GetItemCooldown = function(id)
     local it = S.items[id]
@@ -318,6 +336,16 @@ function M.login()
   M.fire("ADDON_LOADED", "FullHealthForever")
   M.fire("PLAYER_LOGIN")
   return ns
+end
+
+-- runs the timers that are due (and those they start), moving the clock
+function M.runTimers(maxSteps)
+  for _ = 1, maxSteps or 1000 do
+    local t = table.remove(M.timers, 1)
+    if not t then return end
+    if t.at > M.S.time then M.S.time = t.at end
+    t.fn()
+  end
 end
 
 function M.combat(on)

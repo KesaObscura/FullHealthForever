@@ -1,4 +1,4 @@
-**Don't die in World of Warcraft: Forever (WoW Forever, Classic+).** Your healthstone, healing potion, bandage or defensive spell lights up **only in real danger**: when your health is low **and the heals in flight will not fix it**. From the maker of [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever).
+**Don't die in World of Warcraft: Forever (WoW Forever, Classic+).** Your healthstone, healing potion, bandage or defensive spell lights up **only in real danger**: when your health is low **and the heals being cast on you will not fix it**. From the maker of [Full Mana Forever](https://www.curseforge.com/wow/addons/full-mana-forever).
 
 ![Full Mana Forever and Full Health Forever](https://raw.githubusercontent.com/KesaObscura/FullHealthForever/main/docs/images/full-forever-family.png)
 
@@ -7,25 +7,29 @@
 ## What it does
 
 - **Danger, not "it fits".** A tank at 60 % with a healer casting is fine; a mage at 20 % with nobody healing is not. Each icon lights up when your health is below the line **and** the heals being cast on you will not lift it above. Fewer hints, but right ones.
-- **The line follows the fight:** 35 % while a mob is on you, 25 % while none is, 30 % for tanks. All three adjustable.
+- **The line follows the fight:** 35 % while a mob is on you, 25 % while none is, 30 % for tanks. All three adjustable, and marked on the bar: thick where the icons light up now.
+- **Nothing to look at while you are safe:** as in Full Mana Forever, an icon shows only when it lights up (or show ready icons dimmed, to see what you have).
 - **Health bar with incoming heals and shields,** drawn right after your health.
 - **Shadow: your health a moment ago.** A dark red bar under your health shows where it was 2 seconds ago: the bigger the gap, the faster you are losing health.
 - **Your role decides the order.** Tanks: own defensives first (Shield Wall, Last Stand, Lay on Hands, Frenzied Regeneration ...); paladin tanks never get Divine Shield or Divine Protection, they drop the aggro. Healers: healthstone first, potion last (it shares the cooldown with your mana potion). The role comes from your group, or you pick it.
 - **Aggro warning.** In a group an icon shows when a mob is on you; tanks see when their target is not on them.
 - **Bandages** light up only while no mob is on you (damage stops a bandage) and not within 60 s of the last one.
 - **Hold:** `/fhf hold` (best in a macro) keeps every icon dark until the end of the next fight, for when you want to save a cooldown.
-- Shown only in combat by default, solo / party / raid switches, ready icons dimmed or hidden, shared or own profile per character, **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
+- **The look of the Forever family:** the bar and the icons look like Full Mana Forever's, the bar under or over the icons, its length following them. Unlock the frame to see everything lit while you place it.
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*, markers on the bar, bar color, fade the bar at full health or after a fight, icons counting down before they are ready, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
 
 ## Commands
 
-- `/fhf` help, `/fhf config` settings (also in Esc > Options > AddOns)
+- `/fhf` settings (also in Esc > Options > AddOns), `/fhf help` the commands
 - `/fhf unlock` / `/fhf lock` move the frame (also: right-click in the addon menu at the minimap; a fight locks it)
-- `/fhf hold` no lit icons until the end of the next fight
-- `/fhf reset` frame back to its place, `/fhf profile own | shared`, `/fhf status` (for bug reports)
+- `/fhf hold` no lit icons until the end of the next fight (again: back at once)
+- `/fhf reset` frame back to its place, `/fhf reset size` sizes back, `/fhf scale 50-200` size of the whole frame
+- `/fhf profile own | shared`, `/fhf news` what's new
+- `/fhf status` and `/fhf selftest` (tries every setting for a moment and lists any error, about 15 s; your settings come back at the end): for bug reports
 
 ## Tested so far
 
-- Priest, level 21: solo, in a group and in a 5-player dungeon (test builds 0.0.2 to 0.0.4).
+- Priest, level 21: solo, in a group and in a 5-player dungeon.
 - Not tested yet: other classes, raids, battlegrounds. Tell us how it works for you.
 
 Found a bug? [GitHub issues](https://github.com/KesaObscura/FullHealthForever/issues) or a comment here.

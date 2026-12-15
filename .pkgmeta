@@ -5,6 +5,7 @@ ignore:
   - tools
   - docs
   - .gitignore
+  - .gitattributes
   - .github
   - CLAUDE.md
   - CURSEFORGE.md

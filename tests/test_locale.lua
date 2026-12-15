@@ -43,10 +43,10 @@ test("every key used in the code exists, and every key is used", function()
     local h = assert(io.open(M.ROOT .. f)); code = code .. h:read("*a"); h:close()
   end
   for k in code:gmatch("L%.([%a_][%w_]*)") do ok(en[k], "missing key " .. k) end
-  -- keys built at runtime: grp_<group>, tipGrp_<group>, role*, ht*, help* (in a list)
+  -- keys built at runtime: grp_<group>, tipGrp_<group>, col_<colour>, role*, ht*, help* (in a list)
   for k in pairs(en) do
     local used = code:find("L%." .. k .. "[^%w_]") or code:find('"' .. k .. '"')
-      or k:match("^grp_") or k:match("^tipGrp_")
+      or k:match("^grp_") or k:match("^tipGrp_") or k:match("^col_")
     ok(used, "unused key " .. k)
   end
 end)

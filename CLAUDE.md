@@ -24,10 +24,18 @@ Core.lua -> Options.lua. Settings: `FullHealthForeverDB` (profiles as in Full Ma
 - Other addons: ideas only, never code.
 - Every user-visible text in all 9 locale tables (esMX falls back to esES); every clickable
   control has a tooltip, also while greyed out.
+- **`/fhf selftest` grows with the addon** (as Full Mana Forever): every new setting goes into its
+  steps (`SelfTestSteps` in Core.lua: a switch flips, a choice runs through its values, a number
+  gets its ends; risky combinations as extra steps), or with a reason into `ns.SELFTEST_SKIP`. A
+  test fails otherwise. Features that can break only in a fight: ask the owner to run it in combat.
+- **Look 1:1 with Full Mana Forever** (owner, 29 Nov): whatever both addons have (bar, icons,
+  unlocked frame, settings window and its widgets, profiles and news windows, login lines,
+  commands) looks and works the same; only the colour and the logo differ.
 - Run the tests after every change: `lua5.1 tests/run.lua` must end with `0 failed` (health is
   secret in the mock; GitHub runs the tests on every PR).
 - After every change, hand the owner a test zip built from the committed state:
-  `git archive --format=zip --prefix=FullHealthForever/ -o FullHealthForever-<version>-<hash>.zip HEAD -- . ':!tests' ':!tools' ':!docs' ':!.gitignore' ':!.github' ':!.pkgmeta' ':!CLAUDE.md' ':!CURSEFORGE.md'`
+  `git archive --format=zip --prefix=FullHealthForever/ -o FullHealthForever-<version>-<hash>.zip HEAD -- . ':!tests' ':!tools' ':!docs' ':!.gitignore' ':!.gitattributes' ':!.github' ':!.pkgmeta' ':!CLAUDE.md' ':!CURSEFORGE.md'`
+  (git writes the commit into `Core.lua`, `ns.BUILD`: the login line reads "v0.1.4 (abc1234)")
 - Keep in sync on every user-visible change: `CHANGELOG.md` (headings `**Full Health Forever
   X.Y.Z**`), `README.md` (features, commands), `CURSEFORGE.md`, the version in
   `FullHealthForever.toc` and `ns.VERSION` in `Core.lua` (a test checks both).
