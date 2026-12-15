@@ -10,7 +10,8 @@ The rest of the mana bar's look and options:
   lose health), *at full health, also in combat*, or *after a fight*. The icons never fade.
 - **Show icons before ready**: in danger an icon already shows in the last seconds of its
   cooldown (5 s by default), grey and counting down like the action bar.
-- **What's new** window: a *Do not show again* box (`/fhf news` still shows the news).
+- **What's new** window: the switch *Show what's new after an update* is in the window too
+  (untick it: no more windows after updates; `/fhf news` still shows the news).
 
 **Full Health Forever 0.1.6**
 
