@@ -5,7 +5,7 @@ local L = ns.L
 local E = ns.Engine
 local H = ns.HUD
 
-ns.VERSION = "0.1.5"
+ns.VERSION = "0.1.6"
 -- the commit a zip was built from: git fills it in when it packs the zip (export-subst)
 local build = "$Format:%h$"
 ns.BUILD = build:find("^%$") == nil and build ~= "" and build or nil
@@ -17,7 +17,8 @@ ns.DEFAULTS = {
   role = "auto",
   thrAggro = 0.35, thrNoAggro = 0.25, thrTank = 0.30,
   groups = { stone = true, potion = true, bandage = true, defensive = true },
-  calmIcons = true,
+  calmIcons = false,      -- as the series: an icon shows only when it lights up
+  barMarks = "all",       -- marks of the lines on the bar: all / main (the one in use) / none
   shadowSec = 2,          -- the shadow: health this many seconds ago; 0 = off
   healthText = "percent",
   textScale = 1,          -- size of the health text
@@ -89,7 +90,9 @@ local function Migrate(t)
     if t.iconSize == 40 then t.iconSize = 48 end
     if t.onlyCombat == true then t.onlyCombat = false end
   end
-  t.dbv = 2
+  -- 0.1.6: icons as the series' (only when they light up); dimmed ready icons are a choice
+  if t.dbv == 2 then t.calmIcons = false end
+  t.dbv = 3
 end
 
 function ns.ApplyProfile()
@@ -382,6 +385,7 @@ local function SelfTestSteps()
   add("barLength", 0, 80, 400)
   add("barThickness", 4, 40)
   add("barPosition", "below", "above")
+  add("barMarks", "all", "main", "none")
   add("scale", 0.5, 2)
   for _, g in ipairs(ns.GROUPS) do
     local off = {}

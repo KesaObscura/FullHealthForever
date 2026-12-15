@@ -1,5 +1,15 @@
 # Changelog
 
+**Full Health Forever 0.1.6**
+
+The same look as Full Mana Forever, also when nothing is wrong:
+- **An icon shows only when it lights up**, as the mana icons do: while you are safe only the
+  bar is there, no grey row, no frames, no counts. *Show ready icons dimmed* (Icons) brings the
+  dimmed icons back; it is switched off once for everyone with this update.
+- **Markers on the bar**, as on the mana bar: a thick one at the line where the icons light up
+  now, a thin one at the other line (with or without a mob on you; tanks have one line). New
+  setting *Markers on the bar*: all, only the one in use, none.
+
 **Full Health Forever 0.1.5**
 
 Fixes and the same commands as Full Mana Forever:

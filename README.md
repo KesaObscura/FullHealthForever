@@ -20,7 +20,10 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
   2 seconds ago (adjustable): the bigger the gap, the faster you are losing health.
 - **Danger, not "it fits".** Each icon lights up when your health is below the line **and** the
   heals being cast on you will not lift it above. The line is **35 %** while a mob is on you, **25 %**
-  while none is, **30 %** for tanks (all adjustable).
+  while none is, **30 %** for tanks (all adjustable). Markers on the bar show the lines: thick
+  where the icons light up now, thin at the other one.
+- **Nothing to look at while you are safe**: as in Full Mana Forever, an icon shows only when it
+  lights up (or turn on *Show ready icons dimmed* to see what you have).
 - **Your role decides the order.** Tanks: own defensives first (Shield Wall, Last Stand, Lay on
   Hands ...), and paladin tanks never get Divine Shield or Divine Protection (they drop the
   aggro). Healers: healthstone first, potion last. The role comes from your group, or you set
@@ -31,8 +34,7 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
 - **`/fhf hold`** (handy in a macro): no lit icons until the end of the next fight; a second `/fhf hold` brings them back.
 - **The look of the Forever family**: the bar and the icons look like Full Mana Forever's; unlock
   the frame to see everything lit while you place it.
-- Solo / party / raid switches, *Show only in combat*, *Above other frames*; ready icons can show
-  dimmed; shared or own profile per character (copy, reset, undo); 9 languages.
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*; markers on the bar; shared or own profile per character (copy, reset, undo); 9 languages.
 
 ## Commands
 

@@ -7,7 +7,8 @@
 ## What it does
 
 - **Danger, not "it fits".** A tank at 60 % with a healer casting is fine; a mage at 20 % with nobody healing is not. Each icon lights up when your health is below the line **and** the heals being cast on you will not lift it above. Fewer hints, but right ones.
-- **The line follows the fight:** 35 % while a mob is on you, 25 % while none is, 30 % for tanks. All three adjustable.
+- **The line follows the fight:** 35 % while a mob is on you, 25 % while none is, 30 % for tanks. All three adjustable, and marked on the bar: thick where the icons light up now.
+- **Nothing to look at while you are safe:** as in Full Mana Forever, an icon shows only when it lights up (or show ready icons dimmed, to see what you have).
 - **Health bar with incoming heals and shields,** drawn right after your health.
 - **Shadow: your health a moment ago.** A dark red bar under your health shows where it was 2 seconds ago: the bigger the gap, the faster you are losing health.
 - **Your role decides the order.** Tanks: own defensives first (Shield Wall, Last Stand, Lay on Hands, Frenzied Regeneration ...); paladin tanks never get Divine Shield or Divine Protection, they drop the aggro. Healers: healthstone first, potion last (it shares the cooldown with your mana potion). The role comes from your group, or you pick it.
@@ -15,7 +16,7 @@
 - **Bandages** light up only while no mob is on you (damage stops a bandage) and not within 60 s of the last one.
 - **Hold:** `/fhf hold` (best in a macro) keeps every icon dark until the end of the next fight, for when you want to save a cooldown.
 - **The look of the Forever family:** the bar and the icons look like Full Mana Forever's, the bar under or over the icons, its length following them. Unlock the frame to see everything lit while you place it.
-- Solo / party / raid switches, *Show only in combat*, *Above other frames*, ready icons dimmed or hidden, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*, markers on the bar, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
 
 ## Commands
 

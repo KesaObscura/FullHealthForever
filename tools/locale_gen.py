@@ -304,15 +304,15 @@ add("tipThrTank",
  "坦克用的線：更低，有沒有仇恨都一樣（坦克一直在挨打）。")
 add("optCalm", "Show ready icons dimmed", "Bereite Symbole gedimmt zeigen", "Показывать готовые иконки приглушённо", "Mostrar iconos listos atenuados", "Afficher les icônes prêtes atténuées", "Mostrar ícones prontos esmaecidos", "준비된 아이콘을 흐리게 표시", "淡显已就绪的图标", "淡顯已就緒的圖示")
 add("tipCalm",
- "Without danger, ready icons show dimmed, so you see what you have. Off: only the grey row and the lit icons.",
- "Ohne Gefahr erscheinen bereite Symbole gedimmt, damit du siehst, was du hast. Aus: nur die graue Reihe und leuchtende Symbole.",
- "Без опасности готовые иконки видны приглушённо — видно, что у тебя есть. Выключено: только серый ряд и горящие иконки.",
- "Sin peligro, los iconos listos se ven atenuados para que sepas lo que tienes. Desactivado: solo la fila gris y los iconos iluminados.",
- "Sans danger, les icônes prêtes s'affichent atténuées pour que tu voies ce que tu as. Désactivé : seulement la rangée grise et les icônes allumées.",
- "Sem perigo, os ícones prontos aparecem esmaecidos, para você ver o que tem. Desligado: só a fileira cinza e os ícones acesos.",
- "위험이 없을 때 준비된 아이콘을 흐리게 보여 주어 가진 것을 알 수 있습니다. 끄면 회색 줄과 켜진 아이콘만 보입니다.",
- "没有危险时，已就绪的图标淡淡显示，方便看到你有什么。关闭：只显示灰色一排和亮起的图标。",
- "沒有危險時，已就緒的圖示淡淡顯示，方便看到你有什麼。關閉：只顯示灰色一排和亮起的圖示。")
+ "On: ready icons also show dimmed without danger, and grey while they are not ready, so you see what you have. Off (as Full Mana Forever): an icon shows only when it lights up.",
+ "An: bereite Symbole erscheinen auch ohne Gefahr gedimmt und grau, solange sie nicht bereit sind, damit du siehst, was du hast. Aus (wie Full Mana Forever): ein Symbol erscheint nur, wenn es aufleuchtet.",
+ "Включено: готовые иконки видны приглушённо и без опасности, а не готовые — серыми, так видно, что у тебя есть. Выключено (как в Full Mana Forever): иконка появляется, только когда загорается.",
+ "Activado: los iconos listos se ven atenuados también sin peligro, y en gris mientras no están listos, para que sepas lo que tienes. Desactivado (como Full Mana Forever): un icono aparece solo cuando se ilumina.",
+ "Activé : les icônes prêtes s'affichent atténuées même sans danger, et grises tant qu'elles ne sont pas prêtes, pour que tu voies ce que tu as. Désactivé (comme Full Mana Forever) : une icône n'apparaît que quand elle s'allume.",
+ "Ligado: ícones prontos aparecem esmaecidos também sem perigo, e cinza enquanto não estão prontos, para você ver o que tem. Desligado (como o Full Mana Forever): um ícone só aparece quando acende.",
+ "켜기: 위험이 없어도 준비된 아이콘을 흐리게, 준비되지 않은 아이콘은 회색으로 보여 주어 가진 것을 알 수 있습니다. 끄기 (Full Mana Forever처럼): 아이콘은 켜질 때만 나타납니다.",
+ "开启：没有危险时也淡淡显示已就绪的图标，未就绪的显示为灰色，方便看到你有什么。关闭（和 Full Mana Forever 一样）：图标只在亮起时出现。",
+ "開啟：沒有危險時也淡淡顯示已就緒的圖示，未就緒的顯示為灰色，方便看到你有什麼。關閉（和 Full Mana Forever 一樣）：圖示只在亮起時出現。")
 add("grp_stone", "Healthstone", "Gesundheitsstein", "Камень здоровья", "Piedra de salud", "Pierre de soins", "Pedra de vida", "생명석", "治疗石", "治療石")
 add("grp_potion", "Healing potion", "Heiltrank", "Лечебное зелье", "Poción de sanación", "Potion de soins", "Poção de cura", "치유 물약", "治疗药水", "治療藥水")
 add("grp_bandage", "Bandage", "Verband", "Бинт", "Venda", "Bandage", "Atadura", "붕대", "绷带", "繃帶")
@@ -472,6 +472,56 @@ add("optBarStyle", "Style", "Stil", "Стиль", "Estilo", "Style", "Estilo", "
 add("tipBarStyle", "Full bar: with a dark outline and shadow. No border: the bar alone, for example over a unit frame.", "Volle Leiste: mit dunklem Rahmen und Schatten. Ohne Rahmen: nur die Leiste, zum Beispiel über einem Einheitenfenster.", "Полная: с тёмной рамкой и тенью. Без рамки: только полоса, например поверх рамки персонажа.", "Barra completa: con borde oscuro y sombra. Sin borde: solo la barra, por ejemplo sobre un marco de unidad.", "Barre complète : avec bordure sombre et ombre. Sans bordure : la barre seule, par exemple sur un cadre d'unité.", "Barra completa: com borda escura e sombra. Sem borda: só a barra, por exemplo sobre um quadro de unidade.", "전체 바: 어두운 테두리와 그림자 포함. 테두리 없음: 바만, 예를 들어 유닛 프레임 위에.", "完整生命条：带深色边框和阴影。无边框：只有生命条，例如放在单位框体上。", "完整生命條：帶深色邊框和陰影。無邊框：只有生命條，例如放在單位框架上。")
 add("bsFull", "Full bar", "Volle Leiste", "Полная полоса", "Barra completa", "Barre complète", "Barra completa", "전체 바", "完整生命条", "完整生命條")
 add("bsPlain", "Full bar, no border", "Volle Leiste ohne Rahmen", "Полная без рамки", "Barra completa sin borde", "Barre complète sans bordure", "Barra completa sem borda", "전체 바(테두리 없음)", "完整生命条（无边框）", "完整生命條（無邊框）")
+add("optMarks",
+ "Markers on the bar",
+ "Marken auf der Leiste",
+ "Отметки на полосе",
+ "Marcas en la barra",
+ "Repères sur la barre",
+ "Marcas na barra",
+ "바의 표시선",
+ "生命条上的标记",
+ "生命條上的標記")
+add("tipMarks",
+ "Which markers the bar shows. All: a thick marker at the line where the icons light up now, a thin one at the other line (with or without a mob on you). Only the one in use: the thick marker. None: the bar without markers.",
+ "Welche Marken die Leiste zeigt. Alle: eine dicke Marke an der Linie, an der die Symbole jetzt aufleuchten, eine dünne an der anderen Linie (mit oder ohne Gegner auf dir). Nur die aktive: die dicke Marke. Keine: die Leiste ohne Marken.",
+ "Какие отметки показывает полоса. Все: толстая на линии, где иконки загораются сейчас, тонкая на другой линии (с мобом на тебе или без). Только текущая: толстая. Нет: полоса без отметок.",
+ "Qué marcas muestra la barra. Todas: una marca gruesa en la línea donde los iconos se iluminan ahora y una fina en la otra línea (con o sin un enemigo sobre ti). Solo la actual: la marca gruesa. Ninguna: la barra sin marcas.",
+ "Quels repères la barre affiche. Tous : un repère épais à la ligne où les icônes s'allument maintenant, un fin à l'autre ligne (avec ou sans monstre sur toi). Seulement l'actuel : le repère épais. Aucun : la barre sans repères.",
+ "Quais marcas a barra mostra. Todas: uma marca grossa na linha onde os ícones acendem agora e uma fina na outra linha (com ou sem um monstro em você). Só a atual: a marca grossa. Nenhuma: a barra sem marcas.",
+ "바에 어떤 표시선을 보일지. 전부: 지금 아이콘이 켜지는 기준선에 굵은 선, 다른 기준선(몹이 나를 노릴 때/아닐 때)에 가는 선. 현재 것만: 굵은 선. 없음: 표시선 없는 바.",
+ "生命条显示哪些标记。全部：图标现在会亮起的那条线是粗标记，另一条线（有或没有怪物打你时）是细标记。只显示当前：粗标记。无：没有标记。",
+ "生命條顯示哪些標記。全部：圖示現在會亮起的那條線是粗標記，另一條線（有或沒有怪物打你時）是細標記。只顯示目前：粗標記。無：沒有標記。")
+add("marksAll",
+ "All",
+ "Alle",
+ "Все",
+ "Todas",
+ "Tous",
+ "Todas",
+ "전부",
+ "全部",
+ "全部")
+add("marksMain",
+ "Only the one in use",
+ "Nur die aktive",
+ "Только текущая",
+ "Solo la actual",
+ "Seulement l'actuel",
+ "Só a atual",
+ "현재 것만",
+ "只显示当前",
+ "只顯示目前")
+add("marksNone",
+ "None",
+ "Keine",
+ "Нет",
+ "Ninguna",
+ "Aucun",
+ "Nenhuma",
+ "없음",
+ "无",
+ "無")
 add("optBarThick", "Bar thickness", "Leistendicke", "Толщина полосы", "Grosor de la barra", "Épaisseur de la barre", "Espessura da barra", "바 두께", "生命条粗细", "生命條粗細")
 add("tipBarThick", "Thickness of the health bar.", "Dicke der Gesundheitsleiste.", "Толщина полосы здоровья.", "Grosor de la barra de salud.", "Épaisseur de la barre de santé.", "Espessura da barra de vida.", "생명력 바 두께.", "生命条的粗细。", "生命條的粗細。")
 add("optBarLen", "Bar length", "Leistenlänge", "Длина полосы", "Longitud de la barra", "Longueur de la barre", "Comprimento da barra", "바 길이", "生命条长度", "生命條長度")

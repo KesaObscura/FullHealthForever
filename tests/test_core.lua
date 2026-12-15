@@ -59,7 +59,10 @@ test("danger: below the line with a mob on you lights the potion; above it does 
   eq(bright(ns, "stone"), 1, "healthstone too")
   fight(S, 0.40, 3)
   eq(bright(ns, "potion"), 0, "40 % > 35 %: dark")
-  eq(calm(ns, "potion"), 0.6, "ready icon shown dimmed")
+  eq(calm(ns, "potion"), 0, "as the series: no icon without danger")
+  ns.DB().calmIcons = true
+  M.tick(0.2)
+  eq(calm(ns, "potion"), 0.6, "ready icon shown dimmed when asked for")
 end)
 
 test("danger: a heal in flight that lifts you above the line keeps the icons dark", function()

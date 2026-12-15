@@ -140,6 +140,18 @@ function H.Build()
   bar.gloss:SetPoint("TOPLEFT")
   bar.gloss:SetPoint("TOPRIGHT")
   bar.border = Border(top, bar, "OVERLAY", 0, 0, 0, 1, 1)
+  -- marks of the health lines (as the mana bar's marks): thick where the icons light up now,
+  -- thin at the other line of your role
+  bar.marks = {}
+  for i = 1, 2 do
+    local m = { back = top:CreateTexture(nil, "OVERLAY", nil, 2), front = top:CreateTexture(nil, "OVERLAY", nil, 3) }
+    m.front:SetColorTexture(0.95, 0.95, 0.88, 1)
+    m.back:SetColorTexture(0, 0, 0, 0.85)
+    m.back:SetPoint("TOPLEFT", m.front, "TOPLEFT", -1, 1)
+    m.back:SetPoint("BOTTOMRIGHT", m.front, "BOTTOMRIGHT", 1, -1)
+    m.back:Hide(); m.front:Hide()
+    bar.marks[i] = m
+  end
   -- the text outside the bar, on the side away from the icons; its size by frame scale
   H.textBox = CreateFrame("Frame", nil, f)
   H.textBox:SetSize(120, 14)
@@ -218,32 +230,70 @@ function H.Build()
   return f
 end
 
--- a slot: base (grey), calm (ready, no danger), bright (inside the danger frames, with a glow)
+-- the frame of an icon (as the series): a shadow under it, soft light from the top, the frame
+-- of the game's action buttons, the count. Each layer has its own, so a hidden layer shows
+-- nothing at all
+local function Decor(s, parent)
+  local drop = parent:CreateTexture(nil, "BACKGROUND", nil, -7)
+  drop:SetPoint("TOPLEFT", s, "TOPLEFT", -3, 3)
+  drop:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 3, -3)
+  drop:SetColorTexture(0, 0, 0, 0.45)
+  local over = CreateFrame("Frame", nil, parent)
+  over:SetAllPoints(s)
+  over:SetFrameLevel(parent:GetFrameLevel() + 2)
+  local shine = over:CreateTexture(nil, "ARTWORK", nil, 2)
+  shine:SetPoint("TOPLEFT")
+  shine:SetPoint("TOPRIGHT")
+  shine:SetColorTexture(1, 1, 1, 1)
+  if not pcall(shine.SetGradient, shine, "VERTICAL", CreateColor(1, 1, 1, 0), CreateColor(1, 1, 1, 0.14)) then
+    shine:Hide() -- no hard line without a gradient
+  end
+  s.shines[#s.shines + 1] = shine
+  local border = over:CreateTexture(nil, "OVERLAY", nil, 1)
+  if ns.Skin and ns.Skin.Atlas(border, "UI-HUD-ActionBar-IconFrame") then
+    border:SetPoint("TOPLEFT", s, "TOPLEFT", -1, 1)
+    border:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 2, -2)
+  else
+    border:Hide()
+    Border(over, s, "OVERLAY", 0, 0, 0, 1, 1)
+    Border(over, s, "OVERLAY", 1, 1, 1, 0.12, 0)
+  end
+  if not s.border then s.border = border end
+  local count = over:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+  OutlineFont(count, "NumberFontNormal")
+  count:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", -2, 2)
+  s.counts[#s.counts + 1] = count
+end
+
+-- a slot: base (grey: not ready, or an empty group while unlocked), calm (ready, no danger),
+-- bright (inside the danger frames, with a glow). As the series, by default an icon shows only
+-- when it lights up; "Show ready icons dimmed" shows the others too
 local function Slot(i)
   local s = H.slots[i]
   if s then return s end
   s = CreateFrame("Frame", nil, H.row)
-  s.drop = s:CreateTexture(nil, "BACKGROUND", nil, -7)
-  s.drop:SetPoint("TOPLEFT", -3, 3)
-  s.drop:SetPoint("BOTTOMRIGHT", 3, -3)
-  s.drop:SetColorTexture(0, 0, 0, 0.45)
-  s.base = s:CreateTexture(nil, "BACKGROUND")
-  s.base:SetAllPoints()
+  s.shines, s.counts = {}, {}
+  s.baseFrame = CreateFrame("Frame", nil, s)
+  s.baseFrame:SetAllPoints(s)
+  s.base = s.baseFrame:CreateTexture(nil, "ARTWORK")
+  s.base:SetAllPoints(s)
   if s.base.SetDesaturated then s.base:SetDesaturated(true) end
   s.base:SetAlpha(0.35)
+  Decor(s, s.baseFrame)
   s.calmReady = CreateFrame("Frame", nil, s)
   s.calmReady:SetAllPoints(s)
   s.calmGame = CreateFrame("Frame", nil, s.calmReady)
   s.calmGame:SetAllPoints(s)
   s.calm = s.calmGame:CreateTexture(nil, "ARTWORK")
-  s.calm:SetAllPoints()
+  s.calm:SetAllPoints(s)
   s.calm:SetAlpha(0.6)
+  Decor(s, s.calmGame)
   s.brightReady = CreateFrame("Frame", nil, H.dangerB)
   s.brightReady:SetAllPoints(s)
   s.brightGame = CreateFrame("Frame", nil, s.brightReady)
   s.brightGame:SetAllPoints(s)
   s.bright = s.brightGame:CreateTexture(nil, "ARTWORK")
-  s.bright:SetAllPoints()
+  s.bright:SetAllPoints(s)
   -- the ready glow, red for danger, with the series' calm pulse
   s.glow = s.brightGame:CreateTexture(nil, "OVERLAY")
   s.glow:SetTexture(GLOW_TEX)
@@ -251,34 +301,14 @@ local function Slot(i)
   s.glow:SetVertexColor(1, 0.25, 0.2)
   s.glow:SetPoint("CENTER", s, "CENTER")
   Pulse(s.glow)
-  -- over every layer: soft light from the top, the frame of the game's action buttons, the count
-  local over = CreateFrame("Frame", nil, s)
-  over:SetAllPoints(s)
-  over:SetFrameLevel(H.dangerB:GetFrameLevel() + 4)
-  s.shine = over:CreateTexture(nil, "ARTWORK", nil, 2)
-  s.shine:SetPoint("TOPLEFT")
-  s.shine:SetPoint("TOPRIGHT")
-  s.shine:SetColorTexture(1, 1, 1, 1)
-  if not pcall(s.shine.SetGradient, s.shine, "VERTICAL", CreateColor(1, 1, 1, 0), CreateColor(1, 1, 1, 0.14)) then
-    s.shine:Hide() -- no hard line without a gradient
-  end
-  s.border = over:CreateTexture(nil, "OVERLAY", nil, 1)
-  if ns.Skin and ns.Skin.Atlas(s.border, "UI-HUD-ActionBar-IconFrame") then
-    s.border:SetPoint("TOPLEFT", s, "TOPLEFT", -1, 1)
-    s.border:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", 2, -2)
-  else
-    s.border:Hide()
-    Border(over, s, "OVERLAY", 0, 0, 0, 1, 1)
-    Border(over, s, "OVERLAY", 1, 1, 1, 0.12, 0)
-  end
-  local countHolder = CreateFrame("Frame", nil, s)
-  countHolder:SetAllPoints(s)
-  countHolder:SetFrameLevel(H.dangerB:GetFrameLevel() + 5)
-  s.count = countHolder:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
-  OutlineFont(s.count, "NumberFontNormal")
-  s.count:SetPoint("BOTTOMRIGHT", s, "BOTTOMRIGHT", -2, 2)
+  Decor(s, s.brightGame)
+  s.count = s.counts[1]
   H.slots[i] = s
   return s
+end
+
+local function SetCount(s, text)
+  for _, c in ipairs(s.counts) do c:SetText(text) end
 end
 
 local PLACEHOLDER = {
@@ -332,7 +362,7 @@ function H.Layout(db, entries, slots)
       t:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     end
     s.glow:SetSize(size * 1.9, size * 1.9)
-    s.shine:SetHeight(size * 0.6)
+    for _, sh in ipairs(s.shines) do sh:SetHeight(size * 0.6) end
     s:Show()
     s.brightReady:Show()
   end
@@ -345,6 +375,7 @@ function H.Layout(db, entries, slots)
 
   -- bar under (or over) the icons; the text outside it, on the side away from the icons
   bar:SetSize(len, thick)
+  H.barLen, H.barThick = len, thick
   bar:ClearAllPoints()
   H.textBox:ClearAllPoints()
   H.text:ClearAllPoints()
@@ -437,6 +468,8 @@ function H.Update(db, st)
     H.text:SetText("")
   end
 
+  H.UpdateMarks(db, st)
+
   -- unlocked out of combat: everything that is switched on shows lit (a fight locks the frame)
   local preview = st.unlocked and not st.inCombat
 
@@ -470,19 +503,19 @@ function H.Update(db, st)
       if e.kind == "placeholder" then
         -- unlocked, nothing of this group there: grey, lit only in the preview
         ready = false
-        s.count:SetText("")
+        SetCount(s, "")
       elseif e.kind == "item" then
         ready = E.ItemReady(e.id, st.now)
         if ready and e.group == "bandage" then
           ready = not st.mobOnMe and not (st.bandagedUntil and st.bandagedUntil > st.now)
         end
         local n = E.Count(e.id)
-        s.count:SetText(n > 1 and tostring(n) or "")
+        SetCount(s, n > 1 and tostring(n) or "")
         s.calmGame:SetAlpha(1)
         s.brightGame:SetAlpha(1)
       else
         ready = E.SpellReady(e.name, e.id, st.now)
-        s.count:SetText("")
+        SetCount(s, "")
         if st.inCombat then
           E.ApplySpellCooldown(s.brightGame, e.id)
           E.ApplySpellCooldown(s.calmGame, e.id)
@@ -495,6 +528,8 @@ function H.Update(db, st)
       -- out of combat only a bandage may light up: after a fight you eat, a potion, a
       -- healthstone or a defensive would be wasted
       local mayLight = ready and (st.inCombat or e.group == "bandage")
+      -- grey only with "dimmed" on (not ready yet) or on the unlocked frame
+      s.baseFrame:SetShown((db.calmIcons or st.unlocked) and true or false)
       if preview then
         s.brightGame:SetAlpha(1)
         s.brightReady:SetAlpha(1)
@@ -505,6 +540,38 @@ function H.Update(db, st)
       end
     end
   end
+end
+
+-- one mark at a share of the bar (0..1); it is only moved when its place changes
+local function PlaceMark(m, at, long)
+  local len, thick = H.barLen or 0, H.barThick or 0
+  if m.at ~= at or m.len ~= len or m.thick ~= thick or m.long ~= long then
+    m.at, m.len, m.thick, m.long = at, len, thick, long
+    m.front:ClearAllPoints()
+    m.front:SetSize(long and 3 or 2, thick)
+    m.front:SetPoint("CENTER", H.bar, "LEFT", len * at, 0)
+    m.front:SetAlpha(long and 1 or 0.65)
+  end
+  m.front:Show(); m.back:Show()
+end
+local function HideMark(m) m.front:Hide(); m.back:Hide() end
+
+-- the lines of the role: the one in use now first; marks "all" adds the other one
+function H.UpdateMarks(db, st)
+  local marks = H.bar.marks
+  local used = 0
+  if db.barMarks ~= "none" and st.line then
+    used = 1
+    PlaceMark(marks[1], st.line, true)
+    if db.barMarks ~= "main" and st.role ~= "tank" then
+      local other = st.mobOnMe and db.thrNoAggro or db.thrAggro
+      if other ~= st.line then
+        used = 2
+        PlaceMark(marks[2], other, false)
+      end
+    end
+  end
+  for i = used + 1, #marks do HideMark(marks[i]) end
 end
 
 -- fail closed: something went wrong, nothing may light up

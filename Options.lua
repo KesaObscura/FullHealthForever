@@ -563,6 +563,12 @@ Build = function()
     { value = true, text = L.bsFull }, { value = false, text = L.bsPlain },
   }, function() return DB().barBorder == false and L.bsPlain or L.bsFull end,
   function(v) DB().barBorder = v end, L.tipBarStyle)
+  -- which line marks the bar shows (as the mana bar's marks)
+  local markText = { all = L.marksAll, main = L.marksMain, none = L.marksNone }
+  LabeledDD(L.optMarks, PAD + 4, {
+    { value = "all", text = L.marksAll }, { value = "main", text = L.marksMain }, { value = "none", text = L.marksNone },
+  }, function() return markText[DB().barMarks or "all"] or L.marksAll end,
+  function(v) DB().barMarks = v end, L.tipMarks)
   local thick = Stepper(col, PAD + 4, L.optBarThick, function() return DB().barThickness end,
     function(v) DB().barThickness = v end, { step = 1, lo = 4, hi = 40, fmt = Num, tip = L.tipBarThick })
   c.Row(thick.label, PAD + 4, 28)
