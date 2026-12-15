@@ -10,7 +10,7 @@ Core.lua -> Options.lua. Settings: `FullHealthForeverDB` (profiles as in Full Ma
 
 ## Rules
 
-- **No technical notes in this repository** (owner, 11 Nov, as for Full Mana Forever): what was
+- **No technical notes in this repository** (as for Full Mana Forever): what was
   found out about the game, test results, the owner's decisions, the roadmap and store text
   drafts live in the owner's private repository (folder `FullHealthForever/`, file
   `FHF-CLAUDE.md`). **Before any work, attach that repository (ask the owner if it is not in the
@@ -28,7 +28,7 @@ Core.lua -> Options.lua. Settings: `FullHealthForeverDB` (profiles as in Full Ma
   steps (`SelfTestSteps` in Core.lua: a switch flips, a choice runs through its values, a number
   gets its ends; risky combinations as extra steps), or with a reason into `ns.SELFTEST_SKIP`. A
   test fails otherwise. Features that can break only in a fight: ask the owner to run it in combat.
-- **Look 1:1 with Full Mana Forever** (owner, 29 Nov): whatever both addons have (bar, icons,
+- **Look 1:1 with Full Mana Forever**: whatever both addons have (bar, icons,
   unlocked frame, settings window and its widgets, profiles and news windows, login lines,
   commands) looks and works the same; only the colour and the logo differ.
 - Run the tests after every change: `lua5.1 tests/run.lua` must end with `0 failed` (health is
