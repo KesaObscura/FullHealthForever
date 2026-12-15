@@ -552,6 +552,11 @@ Build = function()
     function(v) DB().iconGap = v end, { step = 2, lo = 0, hi = 24, fmt = Num, tip = L.tipIconGap })
   c.Row(gap.label, PAD + 4, 30)
   c.Row(Check(col, L.optCalm, function() return DB().calmIcons end, function(v) DB().calmIcons = v end, L.tipCalm))
+  -- in danger an icon already shows (grey, counting down) this many seconds before it is ready
+  local cdShow = Stepper(col, PAD + 4, L.optCdShow, function() return DB().cdShow or 0 end,
+    function(v) DB().cdShow = v end, { step = 5, lo = 0, hi = 120, tip = L.tipCdShow,
+      fmt = function(v) return v > 0 and L.secondsFmt:format(v) or L.cdShowOff end })
+  c.Row(cdShow.label, PAD + 4, 30)
   c.y = c.y - 6
 
   c.Row(Header(col, L.secBar), PAD, 26)
@@ -569,6 +574,10 @@ Build = function()
     { value = "all", text = L.marksAll }, { value = "main", text = L.marksMain }, { value = "none", text = L.marksNone },
   }, function() return markText[DB().barMarks or "all"] or L.marksAll end,
   function(v) DB().barMarks = v end, L.tipMarks)
+  local colors = {}
+  for _, bc in ipairs(ns.HUD.COLORS) do colors[#colors + 1] = { value = bc.key, text = L["col_" .. bc.key] } end
+  LabeledDD(L.optBarColor, PAD + 4, colors, function() return L["col_" .. (DB().barColor or "green")] or L.col_green end,
+    function(v) DB().barColor = v end, L.tipBarColor)
   local thick = Stepper(col, PAD + 4, L.optBarThick, function() return DB().barThickness end,
     function(v) DB().barThickness = v end, { step = 1, lo = 4, hi = 40, fmt = Num, tip = L.tipBarThick })
   c.Row(thick.label, PAD + 4, 28)
@@ -617,6 +626,24 @@ Build = function()
   c.Row(Header(col, L.secShow), PAD, 24)
   c.Row(Check(col, L.optOnlyCombat, function() return DB().onlyCombat end, function(v) DB().onlyCombat = v end,
     L.tipOnlyCombat))
+  -- the bar and its text can fade (as the mana bar): how far, then when
+  local fade = Stepper(col, PAD + 4, L.optFade, function() return DB().fadeAlpha or 1 end,
+    function(v) DB().fadeAlpha = v end, { step = 0.1, lo = 0, hi = 1, tip = L.tipFade, scale = 100,
+      fmt = function(v) return v >= 1 and L.fadeOff or ("%d%%"):format(math.floor(v * 100 + 0.5)) end })
+  c.Row(fade.label, PAD + 4, 30)
+  ActiveIf(function() return not DB().onlyCombat end, fade)
+  local fwText = { full = L.fwFull, after = L.fwAfter, combat = L.fwFullCombat }
+  local function FadeWhen()
+    if DB().fadeFull == false then return "after" end
+    return DB().fadeCombat and "combat" or "full"
+  end
+  local fwLabel, fwDD = LabeledDD(L.optFadeWhen, PAD + 30, {
+    { value = "full", text = L.fwFull }, { value = "combat", text = L.fwFullCombat },
+    { value = "after", text = L.fwAfter },
+  }, function() return fwText[FadeWhen()] end, function(v)
+    DB().fadeFull, DB().fadeCombat = v ~= "after", v == "combat"
+  end, L.tipFadeWhen)
+  ActiveIf(function() return not DB().onlyCombat and (DB().fadeAlpha or 1) < 1 end, fwLabel, fwDD)
   local showLabel = Label(col, L.optShowIn .. ":")
   c.Row(showLabel, PAD + 4, 24)
   TipArea(col, showLabel, L.optShowIn, L.tipShowIn)

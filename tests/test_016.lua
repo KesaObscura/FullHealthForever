@@ -91,7 +91,7 @@ test("older settings: dimmed icons off once, as the series", function()
   M.fire("ADDON_LOADED", "FullHealthForever")
   M.fire("PLAYER_LOGIN")
   eq(ns.DB().calmIcons, false, "moved to the series' way")
-  eq(ns.DB().dbv, 3)
+  eq(ns.DB().dbv, 4)
   ns.DB().calmIcons = true
   ns.ApplyProfile()
   eq(ns.DB().calmIcons, true, "a choice made afterwards stays")

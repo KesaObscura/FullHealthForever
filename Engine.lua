@@ -40,6 +40,12 @@ function E.LowCurve(line)
   return StepCurve("low" .. line, { { 0, 1 }, { line, 0 } })
 end
 
+-- alpha 1 below "full" (half a point under the maximum), fade at full (health 0..1)
+function E.FadeCurve(max, fade)
+  local at = 1 - 0.5 / max
+  return StepCurve("fade" .. max .. ":" .. fade, { { 0, 1 }, { at, fade } })
+end
+
 -- alpha 1 while (almost) nothing is left of a cooldown, seconds
 function E.ReadyCurve() return StepCurve("ready", { { 0, 1 }, { 0.1, 0 } }) end
 
@@ -138,6 +144,14 @@ function E.Strongest(list, usable)
   end
 end
 
+-- start, duration of an item's own cooldown while it runs (wand shots ignored), else nil
+function E.ItemCooldownRunning(id, now)
+  local start, dur = ItemCooldown(id)
+  if type(start) ~= "number" or type(dur) ~= "number" or start <= 0 or dur <= ns.ITEM_GCD then return nil end
+  if start + dur <= now then return nil end
+  return start, dur
+end
+
 -- ready now? Short cooldowns from wand shots are ignored
 function E.ItemReady(id, now)
   if Count(id) <= 0 then return false end
@@ -181,7 +195,7 @@ function E.SpellName(id)
 end
 
 -- own cooldowns from own casts: name -> ready time
-local readyAt = {}
+local readyAt, startAt = {}, {}
 E.readyAt = readyAt
 
 function E.OnOwnCast(spellID, now)
@@ -190,6 +204,7 @@ function E.OnOwnCast(spellID, now)
   local base = Call(GetSpellBaseCooldown, spellID)
   if type(base) == "number" and not IsSecret(base) and base / 1000 > ns.SPELL_GCD then
     readyAt[name] = now + base / 1000
+    startAt[name] = now
   end
 end
 
@@ -199,7 +214,17 @@ function E.SyncSpell(name, id, now)
   if type(cd) ~= "table" or IsSecret(cd) then return end
   local start, dur = cd.startTime, cd.duration
   if IsSecret(start) or IsSecret(dur) or type(start) ~= "number" or type(dur) ~= "number" then return end
-  if start > 0 and dur > ns.SPELL_GCD then readyAt[name] = start + dur else readyAt[name] = nil end
+  if start > 0 and dur > ns.SPELL_GCD then
+    readyAt[name], startAt[name] = start + dur, start
+  else
+    readyAt[name], startAt[name] = nil, nil
+  end
+end
+
+-- start, duration of a spell's cooldown by the own timer while it runs, else nil
+function E.SpellCooldownRunning(name, now)
+  local r, s = readyAt[name], startAt[name]
+  if r and s and r > now then return s, r - s end
 end
 
 -- Lua side: ready by the own timer and usable (forms, mana: readable)
@@ -227,4 +252,5 @@ function E.Reset()
   calc = nil
   for k in pairs(curves) do curves[k] = nil end
   for k in pairs(readyAt) do readyAt[k] = nil end
+  for k in pairs(startAt) do startAt[k] = nil end
 end

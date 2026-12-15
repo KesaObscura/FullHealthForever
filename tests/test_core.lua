@@ -223,7 +223,13 @@ test("the bar gets secrets only: health, shadow of the past, heals in flight", f
   eq(M.plain(H.health.value), 500)
   eq(M.plain(H.shadow.value), 800, "shadow 2 s ago")
   ok(M.isSecret(H.incoming.value), "incoming secret")
+  eq(H.text:GetText(), "500 / 1000", "numbers as the mana bar")
+  ns.DB().healthText = "percent"
+  M.tick(0.1)
   eq(H.text:GetText(), "50%", "percent text from the game")
+  ns.DB().healthText = "both"
+  M.tick(0.1)
+  eq(H.text:GetText(), "50%   500 / 1000", "both as the mana bar")
 end)
 
 test("commands: help, status without names, profile own and shared", function()

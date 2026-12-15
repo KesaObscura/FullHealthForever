@@ -5,7 +5,7 @@ local L = ns.L
 local E = ns.Engine
 local H = ns.HUD
 
-ns.VERSION = "0.1.6"
+ns.VERSION = "0.1.7"
 -- the commit a zip was built from: git fills it in when it packs the zip (export-subst)
 local build = "$Format:%h$"
 ns.BUILD = build:find("^%$") == nil and build ~= "" and build or nil
@@ -20,7 +20,13 @@ ns.DEFAULTS = {
   calmIcons = false,      -- as the series: an icon shows only when it lights up
   barMarks = "all",       -- marks of the lines on the bar: all / main (the one in use) / none
   shadowSec = 2,          -- the shadow: health this many seconds ago; 0 = off
-  healthText = "percent",
+  healthText = "value",   -- as the mana numbers: "2932 / 3731" / "percent" / "both" / "off"
+  barColor = "green",
+  fadeAlpha = 1,          -- the bar and its text out of combat (1: no fading)
+  fadeFull = true,        -- fade only while the health is full: back as soon as health is lost
+  fadeCombat = false,     -- with fadeFull: also in combat
+  cdShow = 5,             -- in danger an icon already shows this many seconds before it is ready
+                          -- (grey, counting down); 0: off
   textScale = 1,          -- size of the health text
   threatIcon = true,
   onlyCombat = false,     -- as the series: the bar shows out of combat too
@@ -92,7 +98,9 @@ local function Migrate(t)
   end
   -- 0.1.6: icons as the series' (only when they light up); dimmed ready icons are a choice
   if t.dbv == 2 then t.calmIcons = false end
-  t.dbv = 3
+  -- the health numbers as the mana numbers (the default was the percentage)
+  if (t.dbv == 2 or t.dbv == 3) and t.healthText == "percent" then t.healthText = "value" end
+  t.dbv = 4
 end
 
 function ns.ApplyProfile()
@@ -370,7 +378,7 @@ local function SelfTestSteps()
     for _, v in ipairs({ ... }) do steps[#steps + 1] = { { key, v } } end
   end
   for _, k in ipairs({ "calmIcons", "threatIcon", "onlyCombat", "showSolo", "showParty", "showRaid",
-    "barBorder", "onTop", "showNews" }) do
+    "barBorder", "onTop", "showNews", "fadeFull", "fadeCombat" }) do
     add(k, not db[k])
   end
   add("role", "auto", "tank", "healer", "dps")
@@ -386,6 +394,9 @@ local function SelfTestSteps()
   add("barThickness", 4, 40)
   add("barPosition", "below", "above")
   add("barMarks", "all", "main", "none")
+  for _, c in ipairs(H.COLORS) do add("barColor", c.key) end
+  add("fadeAlpha", 1, 0.3, 0)
+  add("cdShow", 0, 30)
   add("scale", 0.5, 2)
   for _, g in ipairs(ns.GROUPS) do
     local off = {}
@@ -396,6 +407,8 @@ local function SelfTestSteps()
   steps[#steps + 1] = { { "barPosition", "above" }, { "barBorder", false }, { "onTop", true } }
   steps[#steps + 1] = { { "role", "tank" }, { "iconSize", 96 }, { "barLength", 80 } }
   steps[#steps + 1] = { { "shadowSec", 5 }, { "healthText", "both" }, { "textScale", 2 } }
+  steps[#steps + 1] = { { "fadeAlpha", 0 }, { "fadeFull", false }, { "fadeCombat", true } }
+  steps[#steps + 1] = { { "fadeAlpha", 0.3 }, { "fadeFull", true }, { "fadeCombat", true } }
   return steps
 end
 local function Restore(backup)
@@ -596,6 +609,10 @@ local function OnEvent(_, event, a1, a2, a3)
     or event == "PLAYER_LEVEL_UP" or event == "BAG_UPDATE_DELAYED" then
     if not st.inCombat or event == "BAG_UPDATE_DELAYED" then ns.Relayout() end
     ns.UpdateVisibility()
+  elseif event == "UNIT_HEALTH" then
+    -- a secret unit is never compared: checked first
+    if not E.IsSecret(a1) and type(a1) == "string" and a1 ~= "player" then return end
+    H.HealthChanged(GetTime(), db)
   elseif event == "PLAYER_DEAD" or event == "PLAYER_ALIVE" or event == "PLAYER_UNGHOST" then
     ns.UpdateVisibility()
   end
@@ -613,8 +630,8 @@ for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_REGEN_DISABLED", "P
   "BAG_UPDATE_DELAYED", "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
   pcall(ev.RegisterEvent, ev, e)
 end
-if not pcall(ev.RegisterUnitEvent, ev, "UNIT_SPELLCAST_SUCCEEDED", "player") then
-  pcall(ev.RegisterEvent, ev, "UNIT_SPELLCAST_SUCCEEDED")
+for _, e in ipairs({ "UNIT_SPELLCAST_SUCCEEDED", "UNIT_HEALTH" }) do
+  if not pcall(ev.RegisterUnitEvent, ev, e, "player") then pcall(ev.RegisterEvent, ev, e) end
 end
 
 ev:SetScript("OnUpdate", function(_, elapsed)

@@ -34,7 +34,9 @@ casting is not in danger; a mage at 20 % with nobody healing is. Fewer hints, bu
 - **`/fhf hold`** (handy in a macro): no lit icons until the end of the next fight; a second `/fhf hold` brings them back.
 - **The look of the Forever family**: the bar and the icons look like Full Mana Forever's; unlock
   the frame to see everything lit while you place it.
-- Solo / party / raid switches, *Show only in combat*, *Above other frames*; markers on the bar; shared or own profile per character (copy, reset, undo); 9 languages.
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*; markers on the bar; bar
+  color; fade the bar at full health or after a fight; icons shown grey and counting down in the
+  last seconds of their cooldown; shared or own profile per character (copy, reset, undo); 9 languages.
 
 ## Commands
 

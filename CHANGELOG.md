@@ -1,5 +1,16 @@
 # Changelog
 
+**Full Health Forever 0.1.7**
+
+The rest of the mana bar's look and options:
+- **Health numbers under the bar** ("2932 / 3731") by default, as the mana numbers; *Percent* and
+  *Both* ("79%   2932 / 3731") as there. Who had the percentage by default gets the numbers once.
+- **Bar color**: health green, light green, gold or purple.
+- **Fade the bar** out of combat to the opacity you pick: *at full health* (back as soon as you
+  lose health), *at full health, also in combat*, or *after a fight*. The icons never fade.
+- **Show icons before ready**: in danger an icon already shows in the last seconds of its
+  cooldown (5 s by default), grey and counting down like the action bar.
+
 **Full Health Forever 0.1.6**
 
 The same look as Full Mana Forever, also when nothing is wrong:

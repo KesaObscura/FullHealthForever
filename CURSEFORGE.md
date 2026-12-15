@@ -16,7 +16,7 @@
 - **Bandages** light up only while no mob is on you (damage stops a bandage) and not within 60 s of the last one.
 - **Hold:** `/fhf hold` (best in a macro) keeps every icon dark until the end of the next fight, for when you want to save a cooldown.
 - **The look of the Forever family:** the bar and the icons look like Full Mana Forever's, the bar under or over the icons, its length following them. Unlock the frame to see everything lit while you place it.
-- Solo / party / raid switches, *Show only in combat*, *Above other frames*, markers on the bar, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
+- Solo / party / raid switches, *Show only in combat*, *Above other frames*, markers on the bar, bar color, fade the bar at full health or after a fight, icons counting down before they are ready, typed sizes, shared or own profile per character (copy, reset, undo), **9 languages** (English, Deutsch, Русский, Español, Français, Português, 한국어, 简体中文, 繁體中文).
 
 ## Commands
 

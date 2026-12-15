@@ -12,8 +12,20 @@ local FLAT = "Interface\\Buttons\\WHITE8X8"
 local GLOW_TEX = "Interface\\Buttons\\UI-ActionButton-Border"
 local THREAT_TEX = "Interface\\Icons\\Ability_Warrior_Challange"
 
--- health colours: light on top, darker below (as the mana bar's blue)
-H.COLOR = { top = { 0.36, 0.88, 0.36 }, bottom = { 0.08, 0.50, 0.14 } }
+-- bar colours: light on top, darker below (as the mana bar's colours); the first is the default
+H.COLORS = {
+  { key = "green",  top = { 0.36, 0.88, 0.36 }, bottom = { 0.08, 0.50, 0.14 } },
+  { key = "light",  top = { 0.62, 0.95, 0.45 }, bottom = { 0.25, 0.62, 0.15 } },
+  { key = "gold",   top = { 1.00, 0.85, 0.30 }, bottom = { 0.70, 0.45, 0.05 } },
+  { key = "purple", top = { 0.72, 0.52, 1.00 }, bottom = { 0.38, 0.18, 0.78 } },
+}
+H.COLOR = H.COLORS[1]
+local function BarColor(db)
+  for _, c in ipairs(H.COLORS) do
+    if db and c.key == db.barColor then return c end
+  end
+  return H.COLORS[1]
+end
 
 -- outlined text. The game's own outlined font objects keep the whole font family (Latin,
 -- Cyrillic, Korean, Chinese); a font file set by hand would keep only that one file, so text
@@ -87,8 +99,10 @@ local function Pulse(tex)
   ag:Play()
 end
 
-local function PaintBar()
-  local c = H.COLOR
+local function PaintBar(db)
+  local c = BarColor(db)
+  if H.painted == c then return end
+  H.painted = c
   local tex = H.health:GetStatusBarTexture()
   local ok = tex and pcall(function()
     tex:SetGradient("VERTICAL", CreateColor(c.bottom[1], c.bottom[2], c.bottom[3], 1),
@@ -123,7 +137,6 @@ function H.Build()
   H.health = StatusBar(bar, 0.36, 0.88, 0.36)
   H.health:SetAllPoints()
   H.health:SetFrameLevel(H.shadow:GetFrameLevel() + 1)
-  PaintBar()
   -- heals in flight (light blue-green) and shields (white) right after the health
   local clip = CreateFrame("Frame", nil, bar)
   clip:SetAllPoints()
@@ -302,6 +315,23 @@ local function Slot(i)
   s.glow:SetPoint("CENTER", s, "CENTER")
   Pulse(s.glow)
   Decor(s, s.brightGame)
+  -- nearly ready (the last seconds of its cooldown, as the series): in danger the icon already
+  -- shows, grey and counting down like the action bar
+  s.soonReady = CreateFrame("Frame", nil, H.dangerB)
+  s.soonReady:SetAllPoints(s)
+  s.soon = s.soonReady:CreateTexture(nil, "ARTWORK")
+  s.soon:SetAllPoints(s)
+  if s.soon.SetDesaturated then s.soon:SetDesaturated(true) end
+  s.soon:SetVertexColor(0.75, 0.75, 0.75)
+  local okC, cd = pcall(CreateFrame, "Cooldown", nil, s.soonReady, "CooldownFrameTemplate")
+  if okC and cd then
+    cd:SetAllPoints(s)
+    if cd.SetHideCountdownNumbers then cd:SetHideCountdownNumbers(false) end
+    if cd.SetDrawEdge then cd:SetDrawEdge(false) end
+    s.cd = cd
+  end
+  Decor(s, s.soonReady)
+  s.soonReady:SetAlpha(0)
   s.count = s.counts[1]
   H.slots[i] = s
   return s
@@ -357,7 +387,7 @@ function H.Layout(db, entries, slots)
     s:ClearAllPoints()
     s:SetPoint("TOPLEFT", H.row, "TOPLEFT", (i - 1) * (size + gap), 0)
     local tex = Icon(entry)
-    for _, t in ipairs({ s.base, s.calm, s.bright }) do
+    for _, t in ipairs({ s.base, s.calm, s.bright, s.soon }) do
       t:SetTexture(tex)
       t:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     end
@@ -365,11 +395,13 @@ function H.Layout(db, entries, slots)
     for _, sh in ipairs(s.shines) do sh:SetHeight(size * 0.6) end
     s:Show()
     s.brightReady:Show()
+    s.soonReady:Show()
   end
   for i = n + 1, #H.slots do
     H.slots[i].entry = nil
     H.slots[i]:Hide()
     H.slots[i].brightReady:Hide()
+    H.slots[i].soonReady:Hide()
   end
   H.entries = entries
 
@@ -405,6 +437,7 @@ function H.Layout(db, entries, slots)
   local edged = db.barBorder ~= false
   bar.drop:SetShown(edged)
   for _, e in ipairs(bar.border) do e:SetShown(edged) end
+  PaintBar(db)
   H.threat:SetSize(thick + 4, thick + 4)
   H.threat:ClearAllPoints()
   H.threat:SetPoint("RIGHT", bar, "LEFT", -4, 0)
@@ -458,17 +491,19 @@ function H.Update(db, st)
   local abs = E.Call(UnitGetTotalAbsorbs, p)
   if type(abs) == "nil" or not pcall(H.absorb.SetValue, H.absorb, abs) then H.absorb:SetValue(0) end
   local s100 = CurveConstants and CurveConstants.ScaleTo100
+  -- as the mana numbers: "2932 / 3731", "79%", "79%   2932 / 3731"
   if db.healthText == "percent" and s100 then
     Fmt(H.text, "%.0f%%", E.Call(UnitHealthPercent, p, false, s100))
   elseif db.healthText == "value" then
-    Fmt(H.text, "%s / %s", hp, max)
+    Fmt(H.text, "%d / %d", hp, max)
   elseif db.healthText == "both" and s100 then
-    Fmt(H.text, "%s  %.0f%%", hp, E.Call(UnitHealthPercent, p, false, s100))
+    Fmt(H.text, "%.0f%%   %d / %d", E.Call(UnitHealthPercent, p, false, s100), hp, max)
   else
     H.text:SetText("")
   end
 
   H.UpdateMarks(db, st)
+  H.UpdateFade(db, st, max)
 
   -- unlocked out of combat: everything that is switched on shows lit (a fight locks the frame)
   local preview = st.unlocked and not st.inCombat
@@ -525,11 +560,39 @@ function H.Update(db, st)
         end
       end
       s.ready = ready
+      -- nearly ready: its own cooldown ends within cdShow seconds
+      local soonS, soonD
+      local x = db.cdShow or 0
+      if not ready and x > 0 and e.kind ~= "placeholder" then
+        if e.kind == "item" then
+          soonS, soonD = E.ItemCooldownRunning(e.id, st.now)
+          if e.group == "bandage" then
+            local bu = st.bandagedUntil
+            if bu and bu > st.now and (not soonS or bu > soonS + soonD) then
+              soonS, soonD = bu - ns.BANDAGE_LOCK, ns.BANDAGE_LOCK
+            end
+            if st.mobOnMe then soonS = nil end
+          end
+        else
+          soonS, soonD = E.SpellCooldownRunning(e.name, st.now)
+        end
+        if soonS and soonS + soonD - st.now > x then soonS = nil end
+      end
+      local soon = soonS ~= nil and (st.inCombat or e.group == "bandage")
       -- out of combat only a bandage may light up: after a fight you eat, a potion, a
       -- healthstone or a defensive would be wasted
       local mayLight = ready and (st.inCombat or e.group == "bandage")
       -- grey only with "dimmed" on (not ready yet) or on the unlocked frame
       s.baseFrame:SetShown((db.calmIcons or st.unlocked) and true or false)
+      if soon and not preview then
+        if s.cd and (s.cdStart ~= soonS or s.cdDur ~= soonD) then
+          s.cdStart, s.cdDur = soonS, soonD
+          pcall(s.cd.SetCooldown, s.cd, soonS, soonD)
+        end
+        s.soonReady:SetAlpha(1)
+      else
+        s.soonReady:SetAlpha(0)
+      end
       if preview then
         s.brightGame:SetAlpha(1)
         s.brightReady:SetAlpha(1)
@@ -574,11 +637,43 @@ function H.UpdateMarks(db, st)
   for i = used + 1, #marks do HideMark(marks[i]) end
 end
 
+-- the bar and its text can fade (as the mana bar): to fadeAlpha, and with fadeFull only while
+-- the health is full, so they come back as soon as health is lost. "Full" is decided by the
+-- game (a step curve, like the icons). Fully shown in combat (unless "also in combat"), while
+-- the frame is unlocked; back at once, fading out smoothly some time after the last reason
+local FADE_TIME, FADE_WAIT = 1.5, 2.5
+local holdAt, quietFrom = -math.huge, nil
+-- health changed: the fade waits again (the value is never read)
+function H.HealthChanged(now, db)
+  if quietFrom and now >= quietFrom and db and db.fadeFull ~= false then holdAt = now end
+end
+local function SetFade(a)
+  for _, r in ipairs({ H.bar, H.textBox }) do r:SetAlpha(a) end
+end
+function H.UpdateFade(db, st, max)
+  local now = st.now or 0
+  if not quietFrom then quietFrom = now + 2 end
+  local a = tonumber(db.fadeAlpha) or 1
+  if a < 0 then a = 0 end
+  local combatOff = st.inCombat and not (db.fadeCombat and db.fadeFull ~= false)
+  local off = a >= 1 or st.unlocked or combatOff or false
+  if off then holdAt = now end
+  local p = (now - holdAt - FADE_WAIT) / FADE_TIME
+  if p > 1 then p = 1 elseif p < 0 then p = 0 end
+  local v = math.floor((1 - (1 - a) * (1 - (1 - p) * (1 - p))) * 50 + 0.5) / 50
+  if v < a then v = a end
+  if off or db.fadeFull == false or v >= 1 then return SetFade(v) end
+  local curve = E.FadeCurve(max, v)
+  local col = curve and E.Call(UnitHealthPercent, "player", false, curve)
+  if not E.ApplyColor(H.bar, col, 1) then return SetFade(1) end
+  E.ApplyColor(H.textBox, col, 1)
+end
+
 -- fail closed: something went wrong, nothing may light up
 function H.Dark()
   if not H.frame then return end
   H.dangerA:SetAlpha(0)
-  for _, s in ipairs(H.slots) do s.brightReady:SetAlpha(0) end
+  for _, s in ipairs(H.slots) do s.brightReady:SetAlpha(0); s.soonReady:SetAlpha(0) end
 end
 
 function H.SetUnlocked(on)
