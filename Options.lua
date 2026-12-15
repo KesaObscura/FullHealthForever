@@ -1109,7 +1109,13 @@ local function BuildNews(version)
     nwin.lines[#nwin.lines + 1] = line
     y = y - math.max(18, line:GetStringHeight() or 18) - 8
   end
-  y = y - 8
+  y = y - 4
+  -- "Don't show again": the same switch as at the bottom of the settings
+  local again = Check(nwin, L.newsDontShow, function() return ns.DB() and ns.DB().showNews == false end,
+    function(v) if ns.DB() then ns.DB().showNews = not v end end, L.tipNewsDontShow)
+  again:SetPoint("TOPLEFT", nwin, "TOPLEFT", PAD, y)
+  nwin.again = again
+  y = y - 32
   local open = Button(nwin, L.newsSettings, 160)
   open:SetPoint("TOPLEFT", PAD, y)
   open:SetScript("OnClick", function() nwin:Hide(); ns.ToggleOptions(true) end)
@@ -1144,6 +1150,7 @@ function ns.ShowNews(version, force)
   end
   -- waiting news count as seen only once the window really shows (not while it waits for a fight)
   if not force and acct and acct.newsPending == version then acct.newsPending = nil end
+  if nwin.again then nwin.again.Refresh() end
   nwin:Show()
   nwin:Raise()
   return true
