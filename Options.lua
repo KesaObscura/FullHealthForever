@@ -1041,6 +1041,7 @@ end
 -- popup: shown on its own after an update (else only with /fhf news)
 ns.NEWS = {
   ["0.1.4"] = { "news014a", "news014b", "news014c", popup = true },
+  ["0.1.8"] = { "news018a" },
 }
 
 local function VersionParts(v)

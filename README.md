@@ -2,7 +2,7 @@
 
 <img src="docs/images/icon.png" alt="Full Health Forever: red flask with an infinity sign" width="96" align="right">
 
-An addon for **World of Warcraft: Forever** (WoW Forever, "Classic+", client 1.60.1) for every
+An addon for **World of Warcraft: Forever** (WoW Forever, "Classic+", client 1.60.1, also the 1.60.2 test server) for every
 class: tanks, healers, damage dealers and solo players levelling 1-60. Sister of
 [Full Mana Forever](https://github.com/KesaObscura/FullManaForever).
 

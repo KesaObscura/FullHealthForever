@@ -1,6 +1,6 @@
 # Working on Full Health Forever
 
-WoW: Forever addon (client 1.60.1, interface 16001): a health bar with incoming heals and
+WoW: Forever addon (client 1.60.1, interface 16001; the TOC also lists 16002 for the 1.60.2 PTR): a health bar with incoming heals and
 shields; the healthstone, healing potion, bandage or own defensive lights up only in real danger.
 Plain Lua 5.1, no libraries. Second addon of the Forever series with Full Mana Forever and Last
 Breath Forever (same owner, same rules).

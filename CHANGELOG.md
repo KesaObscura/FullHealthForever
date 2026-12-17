@@ -1,5 +1,10 @@
 # Changelog
 
+**Full Health Forever 0.1.8**
+
+- Also loads on the WoW Forever 1.60.2 test server (PTR) without being marked out of date
+- The name *Full Health Forever* in the addon list and the addon menu is now red, like the FHF in the chat
+
 **Full Health Forever 0.1.7**
 
 The rest of the mana bar's look and options:
