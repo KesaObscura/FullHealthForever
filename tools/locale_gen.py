@@ -748,6 +748,16 @@ add("tipNewsSettings", "Opens the settings, where the new options are.", "Öffne
 add("newsOk", "OK", "OK", "ОК", "Aceptar", "OK", "OK", "확인", "确定", "確定")
 add("tipNewsOk", "Closes this window. It does not come back for this version.", "Schließt dieses Fenster. Für diese Version kommt es nicht wieder.", "Закрывает окно. Для этой версии оно больше не появится.", "Cierra esta ventana. No vuelve a salir en esta versión.", "Ferme cette fenêtre. Elle ne revient pas pour cette version.", "Fecha esta janela. Ela não volta nesta versão.", "이 창을 닫습니다. 이 버전에서는 다시 나오지 않습니다.", "关闭此窗口。此版本不会再出现。", "關閉此視窗。此版本不會再出現。")
 add("newsNone", "Nothing new to show for this version.", "Für diese Version gibt es nichts Neues zu zeigen.", "Для этой версии нового нечего показать.", "No hay novedades que mostrar en esta versión.", "Rien de nouveau à afficher pour cette version.", "Nada novo para mostrar nesta versão.", "이 버전에는 보여 줄 새 기능이 없습니다.", "此版本没有可显示的新内容。", "此版本沒有可顯示的新內容。")
+add("news018a",
+ "The addon also loads on the WoW Forever 1.60.2 test server (PTR) and is no longer marked out of date there. Its name in the addon list is red, like the FHF in the chat.",
+ "Das Addon lädt auch auf dem WoW-Forever-Testserver 1.60.2 (PTR) und gilt dort nicht mehr als veraltet. Sein Name in der Addon-Liste ist rot, wie das FHF im Chat.",
+ "Аддон загружается и на тестовом сервере WoW Forever 1.60.2 (PTR) и больше не помечен там как устаревший. Его название в списке модификаций красное, как FHF в чате.",
+ "El addon también carga en el servidor de pruebas 1.60.2 de WoW Forever (PTR) y ya no aparece allí como desactualizado. Su nombre en la lista de addons es rojo, como el FHF del chat.",
+ "L'addon se charge aussi sur le serveur de test 1.60.2 de WoW Forever (PTR) et n'y est plus marqué comme périmé. Son nom dans la liste des addons est rouge, comme le FHF du chat.",
+ "O addon também carrega no servidor de testes 1.60.2 do WoW Forever (PTR) e não aparece mais como desatualizado lá. O nome na lista de addons é vermelho, como o FHF no chat.",
+ "애드온이 WoW Forever 1.60.2 테스트 서버(PTR)에서도 불러와지며, 그곳에서 더 이상 오래된 애드온으로 표시되지 않습니다. 애드온 목록의 이름은 채팅의 FHF처럼 빨간색입니다.",
+ "插件也能在 WoW Forever 1.60.2 测试服（PTR）上加载，并且在那里不再被标记为过期。插件列表中的名称是红色的，和聊天中的 FHF 一样。",
+ "插件也能在 WoW Forever 1.60.2 測試伺服器（PTR）上載入，且在那裡不再被標示為過期。插件列表中的名稱是紅色的，和聊天中的 FHF 一樣。")
 add("news014a",
  "The look of the Forever family: the bar and the icons now look like Full Mana Forever's mana bar, with the bar under the icons and its length following them.",
  "Der Look der Forever-Familie: Leiste und Symbole sehen jetzt aus wie die Manaleiste von Full Mana Forever, die Leiste unter den Symbolen, ihre Länge passt sich ihnen an.",

@@ -66,6 +66,13 @@ test("the game language picks the table, esMX falls back to esES, unknown to Eng
   eq(ns.L.unknown, ns.strings.enUS.unknown)
 end)
 
+test("0.1.8: the TOC names the live client first and the 1.60.2 test server", function()
+  local toc = io.open(M.ROOT .. "FullHealthForever.toc"):read("*a")
+  eq(toc:match("^## Interface: ([^\r\n]*)"), "16001, 16002", "interface line")
+  -- the name in the addon list is red like the FHF chat prefix
+  eq(toc:match("\n## Title: ([^\r\n]*)"), "|cffe0333dFull Health Forever|r", "title colour")
+end)
+
 test("TOC: Notes in every language, version matches ns.VERSION", function()
   M.reset()
   local ns = M.load()

@@ -30,7 +30,7 @@
 ## Tested so far
 
 - Priest, level 21: solo, in a group and in a 5-player dungeon.
-- Not tested yet: other classes, raids, battlegrounds. Tell us how it works for you.
+- Not tested yet: other classes, raids, battlegrounds, the 1.60.2 test server (PTR; the addon loads there without being marked out of date). Tell us how it works for you.
 
 Found a bug? [GitHub issues](https://github.com/KesaObscura/FullHealthForever/issues) or a comment here.
 
